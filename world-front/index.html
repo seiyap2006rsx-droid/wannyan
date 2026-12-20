@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>総力戦 ワールドフロント</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho+B1:wght@400;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 国家の命運を預かる指導者の執務室。重く、静かで、迷わせない
+IDEA: 夜の作戦室の大机に広げた立体の世界地図と、極秘の国家報告書
+PICTURE: 六角マスで組んだ3Dの世界地図。各国が色分けされ、前線と部隊の旗が立つ
+COLOUR/TYPE: 深い墨紺の夜、自国は藍、敵国は朱、決断の金。題字は明朝、本文はゴシック
+LAYOUT: 盤面が常に背景。タイトル→国選び→就任→盤面の順で、上に指標と手順、下に操作
+*/
+:root{--bg:#0e1319;--panel:rgba(15,19,25,.9);--ink:#ece9df;--mut:#a3a7a0;--line:rgba(236,233,223,.14);--own:#6ea6e0;--en:#ef7d6d;--gold:#e9c46a;--good:#7fd09a;--warn:#e9b04f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.5 "BIZ UDPGothic",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","BIZ UDPGothic",sans-serif;margin:0;line-height:1.15}
+#gl,#fx{position:fixed;inset:0;width:100%;height:100%;display:block}#gl{touch-action:none}#fx{pointer-events:none}
+.pn{background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+button{font:inherit;color:var(--ink);background:rgba(236,233,223,.07);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap;transition:background .15s,transform .1s}
+button:active{transform:scale(.97)}button:disabled{opacity:.4;cursor:default}
+button.on{background:var(--ink);color:var(--bg);font-weight:700}
+button.gold{background:linear-gradient(180deg,#f3d58a,#d9ad4c);color:#211804;border:0;font-weight:700;box-shadow:0 4px 18px rgba(233,196,106,.25)}
+button.pri{background:#3f78b4;color:#fff;border:0;font-weight:700}
+button.red{background:#c9513f;color:#fff;border:0;font-weight:700}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=text],input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;width:100%}
+.screen{position:fixed;inset:0;z-index:8;display:none}
+.screen.act{display:block}
+.ok{color:var(--good)!important}.bad{color:var(--en)!important}.wn{color:var(--warn)!important}
+.hint{font-size:12.5px;color:var(--mut);margin:6px 0 0}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+
+/* ---- 注意書き ---- */
+#notice{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;background:#07090c}
+#notice .pn{max-width:520px;padding:28px 24px;text-align:center}
+#notice .mark{font-family:"Shippori Mincho B1",serif;font-size:13px;letter-spacing:.3em;color:var(--gold)}
+#notice h2{font-size:26px;margin:10px 0 14px}
+#notice p{font-size:14.5px;line-height:1.8;color:#d7d4ca;text-align:left}
+
+/* ---- タイトル ---- */
+#title{background:linear-gradient(90deg,rgba(8,11,15,.94) 0%,rgba(8,11,15,.7) 42%,rgba(8,11,15,.1) 75%),linear-gradient(0deg,rgba(8,11,15,.9) 0%,transparent 35%)}
+#title .wrap{position:absolute;left:max(24px,6vw);top:50%;transform:translateY(-52%);width:min(560px,88vw)}
+.kicker{font-size:13px;letter-spacing:.32em;color:var(--gold);font-weight:700}
+.logo{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(64px,13vw,128px);line-height:.95;margin:8px 0 4px;letter-spacing:.02em;background:linear-gradient(180deg,#fff6dc 0%,#e9c46a 55%,#b07f2c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
+.sub{font-family:"Zen Kaku Gothic New";font-weight:700;font-size:clamp(17px,3.6vw,24px);letter-spacing:.12em}
+.tag{font-size:15.5px;line-height:1.75;color:#d7d4ca;margin:18px 0 22px;max-width:30em}
+.menu{display:flex;flex-direction:column;gap:9px;max-width:340px}
+.menu button{min-height:52px;font-size:16px;text-align:left;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
+.menu button small{font-weight:400;font-size:12px;opacity:.75}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.feat{border-top:2px solid var(--gold);padding-top:9px}
+.feat b{display:block;font-family:"Zen Kaku Gothic New";font-size:14.5px;margin-bottom:3px}
+.feat span{font-size:12.5px;color:var(--mut);line-height:1.6}
+.foot{position:absolute;left:max(24px,6vw);right:16px;bottom:max(14px,env(safe-area-inset-bottom));font-size:11.5px;color:#8f938c}
+@media(max-width:700px){#title{background:linear-gradient(0deg,rgba(8,11,15,.97) 0%,rgba(8,11,15,.86) 55%,rgba(8,11,15,.25) 100%)}#title .wrap{top:auto;bottom:62px;transform:none}.feats{grid-template-columns:1fr;gap:6px;margin-top:16px}.feat{border-top:0;border-left:2px solid var(--gold);padding:0 0 0 8px}.feat b{font-size:13.5px;margin:0}.feat span{font-size:12px}.tag{margin:10px 0 14px;font-size:14px}}
+
+/* ---- 国選び ---- */
+#setup{pointer-events:none}#setup .side{pointer-events:auto}
+#setup .side{position:absolute;right:max(10px,2vw);top:max(10px,env(safe-area-inset-top));bottom:max(10px,env(safe-area-inset-bottom));width:min(430px,94vw);display:flex;flex-direction:column;padding:14px}
+.stepper{display:flex;gap:6px;margin-bottom:10px}
+.stepper span{flex:1;font-size:12px;color:var(--mut);border-top:3px solid var(--line);padding-top:5px}
+.stepper span.on{color:var(--ink);border-color:var(--gold);font-weight:700}
+#setup h2{font-size:21px;margin-bottom:4px}
+.list{flex:1;overflow:auto;margin:10px -4px 0;padding:0 4px}
+.cty{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;width:100%;text-align:left;padding:9px 10px;margin-bottom:6px;min-height:58px;white-space:normal}
+.cty.sel{border-color:var(--gold);background:rgba(233,196,106,.12)}
+.badge{grid-row:span 2;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-family:"Zen Kaku Gothic New";font-weight:900;font-size:16px;color:#111}
+.cty b{font-size:15px}.cty small{color:var(--mut);font-size:12px}
+.cty .pw{grid-row:span 2;text-align:right;font-size:12px;color:var(--mut)}
+.cty .pw b{display:block;font-size:14px;color:var(--gold)}
+.detail{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.dgrid div{background:rgba(236,233,223,.05);border-radius:8px;padding:5px 8px;font-size:11.5px;color:var(--mut)}
+.dgrid b{display:block;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:700px){#setup .side{top:auto;height:62vh;left:8px;right:8px;width:auto;bottom:max(8px,env(safe-area-inset-bottom))}}
+
+/* ---- ゲーム ---- */
+#game{pointer-events:none}#game>*{pointer-events:auto}
+#top{position:fixed;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:5;padding:7px 9px}
+.r1{display:flex;align-items:center;gap:8px}
+#date{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:16px;white-space:nowrap;line-height:1.1}
+#date small{display:block;font-weight:500;font-size:11px;color:var(--gold)}
+#kpi{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex:1}
+.k{flex:none;border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-size:11px;color:var(--mut);white-space:nowrap}
+.k b{display:block;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+#steps{display:flex;gap:5px;margin-top:6px;overflow-x:auto;scrollbar-width:none}
+.st{flex:none;display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px;font-size:12.5px;background:transparent;min-height:30px}
+.st i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--line)}
+.st.done i{background:var(--good);color:#10221a}.st.now{border-color:var(--gold)}.st.now i{background:var(--gold);color:#221a05}
+#tip{margin-top:5px;font-size:12.5px;color:var(--gold);line-height:1.35}
+#bot{position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#bot>*{pointer-events:auto}
+#card{padding:10px 12px}
+#card h3{font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#card h3 small{font-family:"BIZ UDPGothic";font-weight:400;font-size:12px;color:var(--mut);white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:3px 10px;margin-top:6px;font-size:12.5px}
+.stats div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);padding:2px 0}
+.stats b{font-variant-numeric:tabular-nums}
+#act{display:flex;gap:6px;padding:6px}#act button{flex:1;padding:0 6px;min-height:50px}#main{flex:1.8!important;font-size:16px}
+#goal{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;line-height:1.35}
+#goal .gl{flex:1;min-width:0}#goal .gl b{color:var(--gold)}#goal button{min-height:34px;padding:0 10px;font-size:12.5px;flex:none}
+.prog{display:flex;gap:4px;margin-top:5px}.prog span{flex:1;height:5px;border-radius:3px;background:var(--line)}.prog span.d{background:var(--good)}.prog span.n{background:var(--gold)}
+#coach{display:none;background:linear-gradient(180deg,rgba(233,196,106,.2),rgba(233,196,106,.08));border:1.5px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:14.5px;line-height:1.55;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#coach .no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#221a05;font-weight:900;font-size:13px;margin-right:6px;vertical-align:1px}
+#coach small{display:block;color:var(--mut);font-size:12px;margin-top:3px}
+.rec{display:flex;gap:8px;align-items:center;background:rgba(127,208,154,.1);border:1px solid rgba(127,208,154,.45);border-radius:10px;padding:8px 10px;margin-top:8px}
+.rec span{flex:1;font-size:13.5px}.rec span small{display:block;color:var(--mut);font-size:12px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.cam{position:fixed;right:8px;top:44%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:5px}
+.cam button{width:42px;padding:0;background:var(--panel);font-size:13px}.cam button.on{background:var(--gold);color:#221a05;font-weight:700}
+.ov{position:fixed;inset:0;z-index:30;background:rgba(6,8,10,.66);display:none;align-items:center;justify-content:center;padding:12px}
+.ov>.pn{width:100%;max-width:620px;max-height:92vh;overflow:auto;padding:18px}
+.ov h1{font-size:clamp(22px,5.5vw,30px);margin-bottom:8px;text-wrap:balance}
+.ov h2{font-size:15px;color:var(--gold);margin:14px 0 6px}
+.ov p,.ov li{font-size:14px}.ov ul{padding-left:1.2em;margin:4px 0}.rep li{margin:3px 0}
+.brief{font-family:"Shippori Mincho B1",serif;font-size:13px;letter-spacing:.25em;color:var(--gold)}
+#sheet{position:fixed;inset:0;z-index:15;background:var(--bg);display:none;flex-direction:column}
+#sheet header{display:flex;align-items:center;gap:6px;padding:max(8px,env(safe-area-inset-top)) 10px 8px;border-bottom:1px solid var(--line)}
+#sheet header h2{font-size:17px;flex:1}
+#stabs{display:flex;gap:4px;overflow-x:auto;padding:8px 10px 0;scrollbar-width:none}#stabs button{flex:none}
+#sbody{flex:1;overflow:auto;padding:10px max(10px,3vw) 30px;max-width:1000px;width:100%;margin:0 auto}
+.box{background:rgba(236,233,223,.04);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.box h3{font-size:15px;margin-bottom:6px}
+.sl{margin:8px 0 12px}.sl .t{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
+.sl .t span{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gold)}.sl p{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+input[type=range]{width:100%;height:30px;accent-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td:first-child,th:first-child{text-align:left;white-space:normal}th{font-size:12px;color:var(--mut);font-weight:400}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0}.meter i{display:block;height:100%}
+.chart{position:relative;height:140px}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.news{list-style:none;margin:0;padding:0}.news li{padding:6px 0 6px 8px;border-bottom:1px solid var(--line);font-size:13.5px}.news small{color:var(--mut);margin-right:6px}
+.chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.chg div{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;color:var(--mut)}.chg b{display:block;font-size:16px;color:var(--ink)}
+#fic{position:fixed;left:50%;transform:translateX(-50%);bottom:2px;z-index:3;font-size:10px;color:rgba(236,233,223,.45);pointer-events:none;white-space:nowrap}
+.ov>.pn.wide{max-width:780px;padding:12px}
+.paper{background:#f2ebdb;color:#1d1a16;border-radius:6px;padding:14px 14px 10px;font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;user-select:text}
+.mast{border-bottom:4px double #1d1a16;padding-bottom:6px;text-align:center}
+.mt{font-size:clamp(30px,8vw,48px);font-weight:800;letter-spacing:.18em;line-height:1.1}
+.md{font-size:11.5px;font-family:"BIZ UDPGothic",sans-serif;display:flex;justify-content:center;gap:10px;color:#4a443a;flex-wrap:wrap}.md span{border:1px solid #8a8070;padding:0 6px;border-radius:3px}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-top:10px;align-items:start}
+.vh{writing-mode:vertical-rl;font-size:clamp(28px,7vw,46px);font-weight:800;line-height:1.15;max-height:480px;order:2}
+.vh span{background:#1d1a16;color:#f2ebdb;padding:10px 6px;display:inline-block}
+.pm{order:1}.pm .sh{font-size:clamp(17px,4.4vw,22px);font-weight:800;border-bottom:1.5px solid #1d1a16;padding-bottom:5px;line-height:1.3}
+.ld{font-size:14.5px;line-height:1.85;margin:6px 0 8px;text-indent:1em}
+.cols{columns:2 150px;column-gap:14px;column-rule:1px solid #b8ad98}
+.cols section{break-inside:avoid;margin-bottom:9px}
+.cols h4{font-size:14px;margin:0 0 3px;border-bottom:1px solid #1d1a16;font-family:"Zen Kaku Gothic New",sans-serif;color:#1d1a16}
+.cols p,.cols li{font-size:13.5px;line-height:1.75;margin:0}.cols ul{padding-left:1.1em;margin:0}
+.cols .ed{background:#e6dcc6;padding:6px 8px}
+.pf{font-size:10.5px;color:#6a6152;border-top:1px solid #1d1a16;margin-top:8px;padding-top:4px;font-family:"BIZ UDPGothic",sans-serif}
+#sbody .paper{max-width:780px;margin:0 auto}
+.pnav{display:flex;gap:4px;overflow-x:auto;margin-bottom:8px;scrollbar-width:none}.pnav button{flex:none;min-height:36px;font-size:13px}
+.mast.sm .mt{font-size:clamp(20px,5vw,28px);letter-spacing:.12em}
+.poll{margin:8px 0 10px;display:grid;gap:6px}.poll div{position:relative;display:flex;justify-content:space-between;font-family:"BIZ UDPGothic",sans-serif;font-size:13px;padding:4px 8px;border:1px solid #b8ad98;border-radius:4px;overflow:hidden}
+.poll i{position:absolute;left:0;top:0;bottom:0;background:rgba(29,26,22,.13);z-index:0}.poll span,.poll b{position:relative;z-index:1}
+.vh4{font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;margin:8px 0 6px;border-bottom:2px solid #1d1a16;color:#1d1a16}
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:10px}
+.voices blockquote{margin:0;background:#e9e0cb;border-left:3px solid #1d1a16;padding:8px 10px;font-size:14px;line-height:1.7}.voices cite{display:block;font-style:normal;font-size:11.5px;color:#5a5244;margin-top:3px;font-family:"BIZ UDPGothic",sans-serif}
+.mt2{width:100%;border-collapse:collapse;margin:6px 0 10px;font-family:"BIZ UDPGothic",sans-serif;font-size:13px;color:#1d1a16}.mt2 td,.mt2 th{border-bottom:1px solid #b8ad98;padding:4px;text-align:right}.mt2 td:first-child,.mt2 th:first-child{text-align:left}.mt2 th{color:#5a5244}
+/* ===== スタイリッシュな表示 ===== */
+:root{--glass:linear-gradient(180deg,rgba(24,29,38,.86),rgba(11,14,19,.9));--edge:rgba(255,255,255,.09);--hi:inset 0 1px 0 rgba(255,255,255,.07);--sh:0 12px 32px rgba(0,0,0,.38)}
+.pn{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--sh),var(--hi);border-radius:18px;backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2)}
+button{border-radius:12px;border-color:var(--edge);background:rgba(255,255,255,.05);letter-spacing:.02em}
+button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+button.gold{background:linear-gradient(135deg,#f6dc94 0%,#e2b552 55%,#c8923a 100%);box-shadow:0 6px 20px rgba(226,181,82,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px}
+#top{padding:9px 12px;border-radius:20px}
+#date{position:relative;padding-left:10px}#date:before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;border-radius:2px;background:linear-gradient(var(--gold),#b07f2c)}
+.k{border:0;background:rgba(255,255,255,.04);border-radius:10px;padding:3px 9px;font-size:10.5px;letter-spacing:.04em}
+.k b{font-size:14.5px;font-weight:700;letter-spacing:0}
+#goal{background:rgba(255,255,255,.035);border-radius:12px;padding:6px 8px 6px 10px}
+#goal .gl:before{content:"◎ ";color:#ff8e7d}
+.prog span{height:4px}.prog span.d{background:linear-gradient(90deg,#5fc98a,#8fe0ae)}
+#act{padding:7px;border-radius:20px}#act button{border-radius:14px;font-weight:700}
+#main{font-size:16px!important;letter-spacing:.04em}
+#card{border-radius:18px;padding:12px 14px}
+#card h3{font-size:16.5px;letter-spacing:.02em}
+.stats div{border-bottom:0;background:rgba(255,255,255,.035);border-radius:8px;padding:4px 8px}
+.stats{gap:5px}
+#coach{border-radius:16px;border:1px solid rgba(233,196,106,.55);background:linear-gradient(135deg,rgba(233,196,106,.18),rgba(20,24,30,.85) 70%);box-shadow:var(--sh)}
+.cam{gap:0;background:var(--glass);border:1px solid var(--edge);border-radius:16px;padding:4px;box-shadow:var(--sh)}
+.cam button{background:transparent;border:0;border-radius:11px;min-height:40px;width:44px}
+.cam button+button{margin-top:2px}
+.rec{border-radius:12px;background:linear-gradient(135deg,rgba(127,208,154,.16),rgba(127,208,154,.04))}
+.ov{background:radial-gradient(ellipse at center,rgba(8,10,14,.55),rgba(4,6,8,.8))}
+.ov>.pn{border-radius:22px}
+.box{border-radius:16px;background:rgba(255,255,255,.035);border-color:var(--edge)}
+#sheet{background:radial-gradient(ellipse at top,#17202b,#0b0f14 70%)}
+#sheet header{border-bottom-color:var(--edge)}
+#stabs button.on{background:linear-gradient(135deg,#f6dc94,#d9a845);color:#221a05;border:0}
+/* チュートリアル */
+.tutb{position:fixed;left:50%;transform:translateX(-50%);top:calc(max(8px,env(safe-area-inset-top)) + 118px);z-index:25;width:min(440px,92vw);display:none;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(34,40,52,.96),rgba(14,17,22,.97));border:1.5px solid var(--gold);box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 0 4px rgba(233,196,106,.12)}
+.tutb .st{font-size:11.5px;letter-spacing:.2em;color:var(--gold);font-weight:700;border:0;padding:0;min-height:0}
+.tutb h3{font-size:17px;margin:4px 0 6px}
+.tutb p{margin:0;font-size:14px;line-height:1.7;color:#dcd9cf}
+.tutb .dots{display:flex;gap:4px;margin:10px 0 0}.tutb .dots i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.12)}.tutb .dots i.on{background:var(--gold)}
+.tut-hl{position:relative;z-index:26;outline:3px solid var(--gold)!important;outline-offset:3px;animation:tutp 1.2s ease-in-out infinite}
+@keyframes tutp{50%{outline-color:rgba(233,196,106,.25)}}
+@media(prefers-reduced-motion:reduce){.tut-hl{animation:none}}
+#err{display:none;position:fixed;inset:auto 10px 10px;z-index:50;background:#5a1c14;padding:12px;border-radius:10px}
+@media(max-width:600px){#rotL,#rotR{display:none}.cam{top:36%}.cam button{width:40px;min-height:38px;font-size:12px}#date{font-size:14px}.k b{font-size:13px}#card{padding:8px 10px}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="fx"></canvas>
+
+<div id="notice"><div class="pn">
+  <div class="mark">ご注意</div>
+  <h2>この作品はフィクションです</h2>
+  <p>本作は実在の国名・都市名を使った架空の戦略シミュレーションです。登場する出来事・数値・政策はすべて創作であり、実在の国家・政府・人物・団体とは一切関係ありません。</p>
+  <p>国境や国力は遊びやすいように大きく簡略化しており、実際とは異なります。また本作は、いかなる戦争・侵略・暴力も肯定したり推奨したりするものではありません。</p>
+  <button class="gold" id="agree" style="margin-top:10px;min-width:220px">理解して進む</button>
+</div></div>
+
+<div id="title" class="screen"><div class="wrap">
+  <div class="kicker">国家戦略シミュレーション</div>
+  <div class="logo">総力戦</div>
+  <div class="sub">ワールドフロント ─ 戦線と国家経済</div>
+  <p class="tag">国を選び、その国の指導者として決断せよ。戦争の行方を決めるのは兵の数だけではない。石油、借金、物価、そして国民の支持。</p>
+  <div class="menu"><button class="gold" id="mNew">新しく始める <small>国を選ぶ</small></button><button id="mCont" style="display:none">続きから <small id="contInfo"></small></button><button id="mTut">チュートリアル <small>はじめての人へ</small></button><button id="mHow">遊び方</button></div>
+  <div class="feats"><div class="feat"><b>立体の世界地図</b><span>約50か国から選べる。六角マスの3D盤面で部隊を動かす。</span></div><div class="feat"><b>国家経済のかじ取り</b><span>動員・軍需・税・国債・輸入。財布が尽きれば戦争も終わる。</span></div><div class="feat"><b>補給と季節と国際社会</b><span>補給線、冬と泥濘、経済制裁。現実の制約が戦場を縛る。</span></div></div>
+</div><div class="foot">本作はフィクションです。実在の国家・人物・団体とは関係ありません。国境と数値は簡略化しています。</div></div>
+
+<div id="setup" class="screen"><div class="side pn">
+  <div class="stepper"><span id="sp1" class="on">1 自分の国</span><span id="sp2">2 侵攻先</span><span id="sp3">3 就任</span></div>
+  <div id="setupBody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
+</div></div>
+
+<div id="game" class="screen">
+  <div id="top" class="pn"><div class="r1"><span id="date"></span><div id="kpi"></div></div><div id="goal"></div></div>
+  <div class="cam"><button id="rotL" aria-label="左に回す">⟲</button><button id="rotR" aria-label="右に回す">⟳</button><button id="zin" aria-label="拡大">＋</button><button id="zout" aria-label="縮小">－</button><button id="home" aria-label="首都へ">首都</button><button id="front" aria-label="前線へ">前線</button><button id="world" aria-label="世界">世界</button><button id="guide" aria-label="ガイド">ガイド</button></div>
+  <div id="bot"><div id="coach"></div><div id="card" class="pn"></div><div id="act" class="pn"><button id="pol"><svg viewBox="0 0 24 24" class="ic"><path d="M4 5h16M4 12h16M4 19h10" /></svg><span>政策・外交</span></button><button id="auto"><svg viewBox="0 0 24 24" class="ic"><path d="M13 3 5 14h6l-1 7 8-11h-6z" /></svg><span>おまかせ</span></button><button id="main" class="gold">次の部隊へ</button></div></div>
+</div>
+<div id="tut" class="tutb"></div><div id="fic">フィクション作品です</div>
+<div id="sheet"><header><h2>政策・経済</h2><button id="help2">遊び方</button><button id="toTitle">タイトルへ</button><button id="closeS">✕ 閉じる</button></header><div id="stabs"></div><div id="sbody"></div></div>
+<div id="ov" class="ov"><div class="pn" id="ovc"></div></div>
+<div id="err">3D表示（WebGL）が使えない環境です。別のブラウザで開いてください。</div>
+<script>
+/* 大陸の輪郭（経度,緯度）— 簡略化 */
+const LAND=[
+[[-168,66],[-162,70],[-156,71.5],[-141,70],[-128,70],[-115,68],[-95,72],[-82,73],[-80,68],[-85,66],[-90,64],[-94,59],[-90,57],[-82,55],[-79,52],[-77,58],[-78,62],[-72,62],[-65,60],[-61,56],[-56,52],[-59,48],[-65,44],[-70,42],[-74,40],[-76,35],[-81,31],[-80,25],[-82,26],[-84,30],[-90,29.5],[-94,29.5],[-97,26],[-97,22],[-95,18.5],[-91,18.5],[-87,21],[-88,16],[-84,15],[-83,10],[-79,9],[-77,8],[-80,7.5],[-84,9],[-87,13],[-92,14.5],[-97,16],[-105,20],[-106,23],[-110,24],[-112,29],[-115,31],[-117,32.5],[-120,34.5],[-122.5,37.5],[-124,42],[-124,47],[-123,49],[-127,51],[-132,54],[-136,58],[-141,60],[-147,61],[-152,59],[-158,57],[-164,55],[-158,58.5],[-162,60],[-165,62],[-165,64.5]],
+[[-73,78],[-60,82],[-30,83],[-20,80],[-18,75],[-22,70],[-32,68],[-40,65],[-43,60],[-48,61],[-53,66],[-55,70],[-60,76]],
+[[-80,73],[-68,70],[-62,66],[-66,63],[-75,65],[-80,70]],[[-95,76],[-80,76],[-75,80],[-90,82],[-100,79]],[[-118,70],[-105,73],[-100,70],[-110,68]],
+[[-85,22],[-80,23],[-74,20],[-78,20]],[[-74,20],[-68.5,19],[-70,18],[-74,18]],
+[[-80,9],[-75,11],[-72,12],[-66,10.5],[-62,10.5],[-58,7],[-52,5],[-50,1],[-44,-2],[-38,-4],[-35,-7],[-35,-9],[-39,-13],[-39,-18],[-41,-22],[-45,-23.5],[-48.5,-26],[-48.5,-28],[-53,-34],[-57,-36],[-57,-38.5],[-62,-39],[-65,-42],[-65,-45],[-68,-50],[-69,-52],[-68.5,-55],[-72,-54],[-75,-50],[-74,-43],[-73.5,-37],[-71.5,-30],[-70.5,-23],[-70,-18],[-75,-15],[-77,-12],[-79.5,-7],[-81,-5],[-80,-2],[-80,1],[-78.5,3],[-77.5,7]],
+[[-9,43],[-9,39],[-9,37],[-6,36],[-2,36.7],[0,38.5],[0.5,40.5],[3,42],[3,43.3],[6,43],[8,44],[10,44],[11,42.5],[13,41.2],[15.5,40],[16,38],[17,39],[18.5,40.2],[16,41.5],[14,42.5],[12.5,44],[12.3,45.5],[13.5,45.5],[15,44.5],[17,43],[19.5,41.8],[19.5,40],[21,38],[22.5,36.5],[23.5,38],[24,40.5],[26,40.8],[26.2,40],[26.8,38.7],[27.3,37],[28,36.7],[30.5,36.3],[32.5,36],[36,36.8],[36,35],[35,33],[34.5,31.5],[34.9,29.5],[35,28],[37,25],[39,21.5],[41,17],[43,13],[45,12.8],[49,14],[52,16],[55.5,17.8],[57.5,19],[59.5,22.5],[56.5,24.5],[56,26.3],[54,24.3],[51.5,24.5],[51,26],[50,26],[48.5,28.5],[48,30],[50,30],[51.5,27.8],[54.5,26.5],[57,25.7],[61.5,25.2],[66.5,25.4],[67.5,24],[70,22.5],[72.8,21],[73,18],[74.5,14],[76.5,8.5],[78,8.2],[80,10.5],[80.3,13.5],[80.2,15.8],[82.3,17],[86,20],[87,21.5],[90,22],[91.8,22.3],[92.3,20.7],[94,18],[94.3,16],[97.5,16.5],[98.5,13],[98.5,10],[98.3,8],[100.3,6.4],[100.3,3.5],[103.5,1.3],[104,2],[103.4,4],[102.2,6.2],[100.5,7.5],[99.9,9.3],[100,13.4],[102.3,12.2],[103,11],[105,8.6],[106.8,10.5],[109.2,11.7],[109,15],[106.5,17.5],[105.7,19],[106.7,20.7],[108,21.5],[110.5,21],[113.5,22.2],[117,23.5],[119.5,26],[121.7,28.5],[121.8,31],[120.7,32.5],[119.2,34.5],[120.5,36.5],[122.5,37],[121,37.8],[119,37.2],[118.5,38.5],[117.7,38.8],[118,39.2],[121,40.8],[121.8,39],[124.3,40],[126,37.8],[126.3,35],[127.5,34.6],[129.3,35.2],[129.5,37],[128.3,38.6],[129.7,41],[130.7,42.3],[133,42.8],[135.5,43.8],[138,46.5],[140.5,48.5],[140.5,52],[141.5,53.5],[137.5,54],[135,54.7],[137,56],[142,59],[147,59.3],[152,59],[155,59.5],[156.5,61.6],[160,61.5],[163,62],[160,60],[162,58],[156,57],[156.5,51],[160,53],[162.5,56],[163.5,58.5],[170,60],[174,62],[179,62.5],[180,65],[180,68.5],[176,69.5],[170,70],[160,69.6],[150,71.5],[140,72.5],[130,71],[128,72.8],[120,73],[113,73.6],[110,76],[105,77.5],[100,76],[95,76],[88,75.5],[82,72.5],[80,73.5],[74,72.8],[72.5,71],[73,68.5],[69,66.6],[68,68.5],[66,69.5],[60,68.5],[57,68.5],[53,68.5],[48,67.6],[44,68.4],[41,67],[40.5,64.6],[37,64],[35,66],[37.5,66.3],[41,67.5],[38,68.5],[33,69.5],[29,70.5],[25,71],[20,70],[16,68.5],[13.5,67],[12.5,65],[10.5,63.5],[7,63],[5,62],[5,59.5],[6,58],[8,58],[10.5,59],[11,58.5],[12,56],[13,55.5],[14.5,56],[16.5,57],[16.8,58.6],[18.5,59.5],[17.5,61],[17.3,62.5],[19,63.5],[21.5,64.6],[22.5,65.8],[25.3,65.4],[24.5,64.7],[21.5,63],[21.5,61],[22.5,60],[25,60.3],[28.5,60.5],[30,60],[28,59.5],[24,59.3],[23.5,58.3],[24.3,57.3],[21.5,57.5],[21,56],[21,55.3],[19.5,54.4],[18.5,54.7],[16,54.3],[14,54],[11,54],[10,54.5],[10.3,55.6],[10.5,57.5],[8.6,57.1],[8,56],[8.6,55],[8.5,53.6],[7,53.5],[5,53],[4,52],[3,51.3],[1.8,51],[1.5,50],[0,49.6],[-1.5,49.7],[-1.8,48.7],[-4.7,48.4],[-4.3,47.8],[-2.2,47.2],[-1.2,46],[-1.5,43.5],[-4,43.5],[-8,43.7]],
+[[-17,21],[-16,24],[-13,27.7],[-9.8,29.5],[-9.5,32.5],[-6.8,34],[-5.5,35.8],[-2,35.1],[1,36.5],[5,36.8],[10,37.3],[11,36.8],[10.2,34],[11.5,33],[15.3,32.3],[20,30.8],[20,32],[23,32.6],[25,31.7],[29,30.9],[32.3,31.3],[34.2,31.2],[34.9,29.5],[32.6,29.8],[32.5,29],[35,24],[37.2,21],[38.5,18],[39.5,15.5],[42.5,12.5],[43.4,11.5],[44,10.5],[51,11.8],[51.2,10.5],[49.5,7],[47,4],[44,1.5],[41.5,-1.7],[39.5,-4.5],[39.2,-8],[40.5,-10.5],[40.5,-15],[37,-17.5],[35.2,-21],[35.5,-24],[32.7,-25.8],[32.5,-28.5],[31,-29.8],[28,-33],[25.5,-34],[22.5,-34],[20,-34.8],[18.3,-34],[17.8,-32],[16.5,-28.6],[15.2,-27],[14.5,-23],[13,-20],[11.8,-17.2],[12.3,-13],[13.8,-10.7],[13,-8.5],[12.2,-6],[11.8,-4.5],[9,-1],[9.5,2.5],[9.7,4],[8.5,4.5],[6,4.3],[4.5,6.3],[2,6.3],[-1,5],[-4,5.2],[-7.5,4.4],[-9.5,5.3],[-11.5,6.8],[-13.2,8.5],[-14.5,10.6],[-16.7,12.4],[-17.2,14.7],[-16.3,19]],
+[[44,-25],[47,-25],[50.3,-15.5],[49.3,-12],[47.5,-14.5],[44.3,-16.5],[43.6,-21.5]],
+[[-5.7,50.1],[1.4,51.2],[1.7,52.7],[0,53.5],[-1.5,55],[-2,56],[-3.5,57.7],[-1.8,57.6],[-3,58.6],[-5,58.6],[-6.2,56.5],[-5,55],[-3,54.6],[-3,53.3],[-4.5,52.8],[-5.2,51.7],[-3.2,51.2]],
+[[-10,51.7],[-6,52],[-6,54],[-7.5,55.2],[-10,54.2]],[[-24,65.5],[-18,66.5],[-13.5,65],[-18,63.4],[-22.5,63.8]],
+[[130,31],[131.5,31.5],[132,33.8],[135,33.5],[136.8,34.3],[139,35],[140.8,35.7],[141,38],[142,39.5],[141.4,41.4],[140,40.8],[139.8,39],[138.5,37.6],[137,37],[136,35.8],[133,35.5],[131,34.4],[129.7,33.4]],
+[[140,41.5],[141.2,41.8],[143.3,42],[145.5,43.3],[144.5,44],[142,45.4],[141.6,45],[141.3,43.2],[140,42.8]],
+[[142,46],[143.5,46.3],[143,49],[144,52.5],[142.8,54.3],[142.2,51.5],[141.8,48]],
+[[120.1,23],[121,22],[122,25.1],[121.2,25.2]],[[108.7,19.2],[110.5,20.1],[111,19.6],[109.5,18.2]],
+[[120,16],[122.3,18.5],[122,16.5],[124,13],[121.5,13.8],[120.6,14.5]],[[122,7],[126.5,6.3],[126.3,9.5],[125,9],[123.5,8.6]],
+[[95.3,5.6],[97.5,5.2],[100.3,2.2],[104,-1],[106,-3],[105.8,-5.8],[103.5,-4.5],[101,-2],[98.5,1.7]],
+[[105.2,-6.8],[106.5,-6],[110,-6.9],[114.5,-7.7],[114.5,-8.7],[111,-8.3],[106.4,-7.4]],
+[[109,1.8],[110.5,1.7],[113,3.2],[115.4,5],[117,7],[119,5],[117.8,1],[116.5,-1.5],[116,-3.8],[114.5,-3.5],[111.5,-3.2],[110,-1.7],[109.1,0]],
+[[119.5,-5.5],[120.5,-1],[121,1.2],[124.8,1.5],[123,-1],[122.5,-4.5],[121,-2.8]],
+[[131,-1.3],[134,-0.8],[138,-1.6],[141,-2.6],[145.7,-5],[147.5,-6.2],[147.5,-8.1],[150,-10.3],[146,-8.4],[143.5,-9],[141,-9.2],[138,-8.4],[137.5,-5],[133.5,-4],[132,-2.8]],
+[[114,-22],[114,-26.5],[115,-30.5],[115,-34.3],[117.8,-35],[123.5,-33.9],[126,-32.3],[131,-31.5],[134.2,-32.7],[136,-35],[137.8,-33.8],[138.5,-35],[140,-38],[144,-38.2],[146.3,-39],[150,-37.5],[151.2,-34],[153,-31],[153.6,-28],[153,-25],[150.8,-23],[149,-20.5],[146.3,-19],[145.4,-15],[143.5,-14],[142.5,-10.7],[141.6,-13],[141.4,-16.5],[140.6,-17.5],[139,-16.8],[135.5,-15],[136.8,-12.2],[132.6,-11.5],[131,-12.2],[129.5,-14.9],[127,-14],[125,-15],[122.2,-17.5],[121,-19.5],[118.5,-20.3],[116.7,-20.6]],
+[[144.6,-40.7],[148.3,-40.9],[148,-43.2],[146,-43.6]],
+[[172.7,-34.5],[174.5,-36],[176,-37.6],[178.5,-37.7],[177,-39.5],[175.2,-41.5],[174.6,-41.2],[174.6,-39.8],[173.8,-39.2],[174.5,-37]],
+[[172.7,-40.5],[174.3,-41.5],[172.8,-43.7],[171,-45.9],[168.4,-46.6],[166.5,-45.8],[168.5,-44],[170.5,-43],[172,-41.5]],
+[[79.8,6],[81.8,7.5],[80.2,9.8],[79.8,8]]];
+const HOLES=[[[27.5,42],[28.5,44],[30,45.5],[31.5,46.6],[33.5,46],[35,45.3],[36.5,45.3],[38,47],[39.3,47],[38,45.8],[37.5,44.8],[39.8,43.4],[41.7,41.8],[40,41],[36,41.5],[34,42],[31,41.2],[29,41.2]],
+[[47,45],[49.5,46.5],[51.5,47],[53,45.5],[51,44.5],[52.5,42],[53,40],[54,37.5],[51,36.7],[49,37.8],[49.5,40.2],[48.5,42],[47.5,43.5]]];
+/* 国：名前,略,肩書,人口(万),GDP(千億ドル),軍事規模,石油自給,鉄鋼自給,食料自給,都市[経度,緯度,名前,特徴(c首都 i工業 o石油 s鉄 f食料)] */
+const NATIONS=[
+['日本','日','内閣総理大臣',12400,42,3,.03,1.1,.4,[[139.7,35.7,'東京','ci'],[135.5,34.7,'大阪','i'],[141.3,43.1,'札幌','f'],[130.4,33.6,'福岡','s']]],
+['アメリカ','米','大統領',33500,270,10,1.1,.9,1.4,[[-77,38.9,'ワシントン','c'],[-74,40.7,'ニューヨーク','i'],[-87.6,41.9,'シカゴ','is'],[-95.4,29.8,'ヒューストン','o'],[-118.2,34,'ロサンゼルス','i'],[-122.3,47.6,'シアトル',''],[-105,39.7,'デンバー','f'],[-84.4,33.7,'アトランタ',''],[-93.3,45,'ミネアポリス','f'],[-112,33.4,'フェニックス',''],[-149.9,61.2,'アンカレッジ','o'],[-98.5,35.5,'オクラホマ','o']]],
+['カナダ','加','首相',4000,21,1,2,1,1.6,[[-75.7,45.4,'オタワ','c'],[-79.4,43.7,'トロント','i'],[-123.1,49.3,'バンクーバー',''],[-114,51,'カルガリー','o'],[-97.1,49.9,'ウィニペグ','f'],[-114.4,62.5,'イエローナイフ',''],[-135,60.7,'ホワイトホース',''],[-94,58.8,'チャーチル',''],[-68.5,63.7,'イカルイト',''],[-95,74,'レゾリュート',''],[-66,53,'ラブラドール','s'],[-105,56,'北部平原','f']]],
+['メキシコ','墨','大統領',12900,17,1,1.2,.8,.9,[[-99.1,19.4,'メキシコシティ','ci'],[-100.3,25.7,'モンテレイ','s'],[-103.3,20.7,'グアダラハラ','f'],[-106,28.6,'チワワ',''],[-111,29,'エルモシージョ',''],[-89.6,21,'メリダ','o']]],
+['ブラジル','伯','大統領',21600,21,2,1.1,1.3,2,[[-47.9,-15.8,'ブラジリア','c'],[-46.6,-23.5,'サンパウロ','i'],[-43.2,-22.9,'リオデジャネイロ','o'],[-60,-3.1,'マナウス',''],[-34.9,-8,'レシフェ','f'],[-51.2,-30,'ポルトアレグレ','f'],[-48.5,-1.5,'ベレン',''],[-56,-15.6,'クイアバ','f'],[-43.9,-19.9,'ベロオリゾンテ','s'],[-67,-9,'リオブランコ','']]],
+['アルゼンチン','亜','大統領',4600,6,1,1.1,.6,2.5,[[-58.4,-34.6,'ブエノスアイレス','ci'],[-64.2,-31.4,'コルドバ','f'],[-68,-39,'ネウケン','o'],[-67.5,-45.9,'コモドロ','o'],[-65.4,-24.8,'サルタ',''],[-69.2,-51.6,'リオガジェゴス','']]],
+['チリ','智','大統領',2000,3,.5,.1,.5,1,[[-70.7,-33.4,'サンティアゴ','c'],[-70.4,-23.6,'アントファガスタ','s'],[-73,-41.5,'プエルトモント','f'],[-70.9,-53.2,'プンタアレナス','']]],
+['コロンビア','哥','大統領',5200,3.6,1,1.5,.4,1,[[-74.1,4.7,'ボゴタ','c'],[-75.6,6.2,'メデジン','i'],[-76.5,3.4,'カリ','f'],[-71,3,'ヤノス','o']]],
+['ペルー','秘','大統領',3400,2.7,.6,.6,.5,.8,[[-77,-12,'リマ','c'],[-71.5,-16.4,'アレキパ','s'],[-73.2,-3.7,'イキトス','o']]],
+['ベネズエラ','委','大統領',2800,1,.8,6,.4,.6,[[-66.9,10.5,'カラカス','c'],[-71.6,10.6,'マラカイボ','o'],[-63.5,8.1,'シウダーボリバル','s']]],
+['イギリス','英','首相',6800,33,3,.7,.5,.6,[[-0.1,51.5,'ロンドン','ci'],[-2.2,53.5,'マンチェスター','is'],[-3.2,55.9,'エディンバラ','o']]],
+['アイルランド','愛','首相',520,5,.2,0,.2,1.5,[[-6.3,53.3,'ダブリン','c']]],
+['フランス','仏','大統領',6800,30,3.5,.02,.8,1.3,[[2.35,48.9,'パリ','ci'],[4.8,45.8,'リヨン','i'],[-0.6,44.8,'ボルドー','f'],[5.4,43.3,'マルセイユ',''],[-1.7,48.1,'レンヌ','f'],[7.7,48.6,'ストラスブール','s']]],
+['ドイツ','独','首相',8400,45,2.5,.03,1.2,.9,[[13.4,52.5,'ベルリン','ci'],[11.6,48.1,'ミュンヘン','i'],[10,53.6,'ハンブルク',''],[7,50.9,'ケルン','is']]],
+['イタリア','伊','首相',5900,22,2.5,.1,.9,.9,[[12.5,41.9,'ローマ','c'],[9.2,45.5,'ミラノ','i'],[14.3,40.8,'ナポリ','f'],[16.6,38.9,'カタンザーロ','']]],
+['スペイン','西','首相',4800,15,1.5,0,.8,1.2,[[-3.7,40.4,'マドリード','c'],[2.2,41.4,'バルセロナ','i'],[-6,37.4,'セビリア','f'],[-2.9,43.3,'ビルバオ','s']]],
+['ポルトガル','葡','首相',1030,2.9,.4,0,.3,.8,[[-9.1,38.7,'リスボン','c'],[-8.6,41.2,'ポルト','']]],
+['オランダ','蘭','首相',1800,11,.6,.4,.6,1.5,[[4.9,52.4,'アムステルダム','ci']]],
+['ポーランド','波','大統領',3700,8,2,.03,1,1.2,[[21,52.2,'ワルシャワ','c'],[19.9,50.1,'クラクフ','s'],[18.6,54.4,'グダニスク',''],[16.9,52.4,'ポズナン','f']]],
+['ウクライナ','宇','大統領',3700,1.8,2.5,.3,1.5,3,[[30.5,50.45,'キーウ','c'],[36.2,50,'ハルキウ','i'],[35,48.5,'ドニプロ','s'],[30.7,46.5,'オデーサ','f'],[24,49.8,'リヴィウ','']]],
+['ロシア','露','大統領',14400,20,7,3,1.4,1.2,[[37.6,55.75,'モスクワ','ci'],[30.3,59.9,'サンクトペテルブルク','i'],[39.7,47.2,'ロストフ','f'],[49.1,55.8,'カザン',''],[60.6,56.8,'エカテリンブルク','s'],[82.9,55,'ノヴォシビルスク','f'],[92.9,56,'クラスノヤルスク',''],[104.3,52.3,'イルクーツク',''],[129.7,62,'ヤクーツク',''],[135,48.5,'ハバロフスク',''],[131.9,43.1,'ウラジオストク',''],[88.2,69.3,'ノリリスク','s'],[73.4,61.3,'スルグト','o'],[150.8,59.6,'マガダン',''],[33,68.97,'ムルマンスク',''],[40.5,64.5,'アルハンゲリスク',''],[158.6,53,'ペトロパブロフスク',''],[177.5,64.7,'アナディリ',''],[44.5,48.7,'ヴォルゴグラード','o'],[73.4,55,'オムスク','f'],[64,67.5,'ヴォルクタ',''],[100,72,'ハタンガ',''],[128.9,71.6,'ティクシ',''],[113.5,52,'チタ',''],[142.7,47,'ユジノサハリンスク','o'],[150,67,'東シベリア',''],[115,62,'ヴィリュイ','']]],
+['トルコ','土','大統領',8500,11,3,.1,.9,1.1,[[32.9,39.9,'アンカラ','c'],[29,41,'イスタンブール','i'],[27.1,38.4,'イズミル','f'],[40.2,37.9,'ディヤルバクル','o']]],
+['ギリシャ','希','首相',1040,2.2,.8,0,.3,.9,[[23.7,38,'アテネ','c'],[22.9,40.6,'テッサロニキ','']]],
+['ルーマニア','羅','大統領',1900,3.4,.7,.6,.6,1.5,[[26.1,44.4,'ブカレスト','co'],[23.6,46.8,'クルージュ','']]],
+['スウェーデン','瑞','首相',1050,6,.8,0,1.5,.9,[[18.1,59.3,'ストックホルム','c'],[20.2,67.9,'キルナ','s'],[12,57.7,'ヨーテボリ','i'],[16,63,'中部','']]],
+['ノルウェー','諾','首相',550,5,.5,8,.5,.6,[[10.75,59.9,'オスロ','c'],[5.3,60.4,'ベルゲン','o'],[19,69.7,'トロムソ',''],[10.4,63.4,'トロンハイム','']]],
+['フィンランド','芬','首相',560,3,.8,0,.6,.9,[[24.9,60.2,'ヘルシンキ','c'],[25.5,65,'オウル',''],[25.7,68,'ラップランド','']]],
+['エジプト','埃','大統領',11200,4,2,1,.4,.6,[[31.2,30,'カイロ','ci'],[32.9,24.1,'アスワン','f'],[27,27,'西部砂漠','o']]],
+['サウジアラビア','沙','国王',3600,11,2,12,.3,.2,[[46.7,24.7,'リヤド','c'],[50.1,26.4,'ダンマーム','o'],[39.2,21.5,'ジッダ',''],[36.6,28.4,'タブーク',''],[44,18,'ナジュラン',''],[50,20,'空白地帯','o']]],
+['イラン','伊朗','大統領',8900,4,3,4,.8,.8,[[51.4,35.7,'テヘラン','ci'],[48.7,31.3,'アフヴァーズ','o'],[59.6,36.3,'マシュハド','f'],[51.7,32.7,'イスファハン','s'],[60.9,29.5,'ザーヘダーン',''],[46.3,38.1,'タブリーズ',''],[56.3,27.2,'バンダレアッバース','o']]],
+['イラク','伊拉','首相',4500,2.5,1.5,8,.2,.5,[[44.4,33.3,'バグダッド','c'],[47.8,30.5,'バスラ','o'],[43.1,36.3,'モスル','o']]],
+['パキスタン','巴','首相',24000,3.5,3,.2,.4,1,[[73,33.7,'イスラマバード','c'],[74.3,31.5,'ラホール','i'],[67,24.9,'カラチ','f'],[67,30.2,'クエッタ','']]],
+['インド','印','首相',143000,37,5,.15,1,1.1,[[77.2,28.6,'ニューデリー','c'],[72.9,19.1,'ムンバイ','i'],[88.4,22.6,'コルカタ','s'],[80.3,13.1,'チェンナイ','i'],[77.6,13,'ベンガルール','i'],[78.5,17.4,'ハイデラバード','f'],[79.1,21.1,'ナーグプル','f'],[72.6,23,'アーメダバード','o'],[81,26.8,'ラクナウ','f'],[91.7,26.1,'グワーハーティー','o'],[75.8,26.9,'ジャイプル','']]],
+['バングラデシュ','孟','首相',17300,4.5,.8,.1,.2,.9,[[90.4,23.8,'ダッカ','c']]],
+['中国','中','国家主席',141000,180,8,.3,1.1,.9,[[116.4,39.9,'北京','ci'],[121.5,31.2,'上海','i'],[113.3,23.1,'広州','i'],[106.5,29.6,'重慶','i'],[114.3,30.6,'武漢','s'],[108.9,34.3,'西安',''],[123.4,41.8,'瀋陽','s'],[126.6,45.8,'ハルビン','f'],[104.1,30.7,'成都','f'],[87.6,43.8,'ウルムチ','o'],[91.1,29.65,'ラサ',''],[102.7,25,'昆明',''],[103.8,36,'蘭州','o'],[108.3,22.8,'南寧',''],[113.6,34.7,'鄭州','f'],[111.7,40.8,'フフホト',''],[76,39.5,'カシュガル',''],[125,46.6,'大慶','o'],[93.5,42.8,'ハミ',''],[120.4,36.1,'青島',''],[85,33,'チャンタン',''],[97,36,'ゴルムド','']]],
+['台湾','台','総統',2300,8,2,0,.8,.4,[[121.5,25,'台北','ci'],[120.3,22.6,'高雄','i']]],
+['韓国','韓','大統領',5200,17,3.5,0,1.3,.4,[[127,37.55,'ソウル','ci'],[129,35.1,'釜山','is']]],
+['ベトナム','越','首相',9900,4,2,.6,.5,1.3,[[105.8,21,'ハノイ','c'],[106.7,10.8,'ホーチミン','i'],[108.2,16,'ダナン','f']]],
+['タイ','泰','首相',7000,5,1.5,.4,.5,1.8,[[100.5,13.75,'バンコク','ci'],[99,18.8,'チェンマイ','f'],[100.5,7,'ソンクラー','']]],
+['マレーシア','馬','首相',3400,4,.8,1.5,.4,.6,[[101.7,3.1,'クアラルンプール','c'],[116,6,'コタキナバル','o'],[110.3,1.5,'クチン','']]],
+['インドネシア','尼','大統領',27800,13,2,.7,.4,1,[[106.8,-6.2,'ジャカルタ','ci'],[112.75,-7.25,'スラバヤ','i'],[98.7,3.6,'メダン','f'],[104.8,-3,'パレンバン','o'],[116.8,-1.2,'バリクパパン','o'],[119.4,-5.1,'マカッサル',''],[140.7,-2.5,'ジャヤプラ',''],[109.3,0,'ポンティアナック','']]],
+['フィリピン','比','大統領',11700,4,1,.1,.2,.8,[[121,14.6,'マニラ','ci'],[125.6,7.1,'ダバオ','f']]],
+['オーストラリア','豪','首相',2700,17,1.5,.7,3,2.5,[[149.1,-35.3,'キャンベラ','c'],[151.2,-33.9,'シドニー','i'],[145,-37.8,'メルボルン','i'],[115.9,-31.95,'パース','s'],[153,-27.5,'ブリスベン','f'],[130.8,-12.5,'ダーウィン','o'],[138.6,-34.9,'アデレード','f'],[133.9,-23.7,'アリススプリングス',''],[118.6,-20.3,'ポートヘッドランド','s'],[145.8,-16.9,'ケアンズ',''],[147.3,-42.9,'ホバート',''],[125,-28,'グレートビクトリア',''],[142,-27,'内陸東部','f']]],
+['ニュージーランド','新','首相',520,2.5,.3,.3,.3,3,[[174.8,-41.3,'ウェリントン','c'],[174.8,-36.85,'オークランド','i'],[172.6,-43.5,'クライストチャーチ','f']]],
+['南アフリカ','南','大統領',6000,4,1,.1,1.5,1.1,[[28.2,-25.7,'プレトリア','cs'],[18.4,-33.9,'ケープタウン','f'],[31,-29.9,'ダーバン','i']]],
+['ナイジェリア','奈','大統領',22300,4,1,3,.2,.9,[[7.5,9.05,'アブジャ','c'],[3.4,6.5,'ラゴス','i'],[7,4.8,'ポートハーコート','o'],[8.5,12,'カノ','f']]],
+['アルジェリア','阿','大統領',4500,2.4,1.5,3,.3,.5,[[3.05,36.75,'アルジェ','c'],[6,31.7,'ハシメサウド','o'],[5.5,22.8,'タマンラセット',''],[-0.6,35.7,'オラン','f'],[1,27,'中部サハラ','']]],
+['エチオピア','衣','首相',12600,1.6,1,0,.1,.8,[[38.75,9,'アディスアベバ','c'],[39.5,13.5,'メケレ',''],[42,6,'オガデン','']]],
+['カザフスタン','哈','大統領',2000,2.6,.8,4,1.2,1.5,[[71.4,51.2,'アスタナ','c'],[76.9,43.25,'アルマトイ','i'],[51.9,47.1,'アティラウ','o'],[57.2,50.3,'アクトベ',''],[73.1,49.8,'カラガンダ','s'],[67.7,47.8,'ジェズカズガン',''],[80,49,'セメイ','f']]],
+['モンゴル','蒙','大統領',340,.2,.2,.2,.5,1,[[106.9,47.9,'ウランバートル','c'],[91.6,48,'ホブド',''],[104.4,43.6,'ダランザドガド',''],[114.5,48,'チョイバルサン','']]]
+];
+const MINORS=[['北朝鮮',125.75,39.5],['ベラルーシ',27.5,53.9],['リトアニア',24,55.3],['ラトビア',25,56.9],['エストニア',25.5,58.8],['デンマーク',9.3,56],['ベルギー',4.4,50.6],['スイス',8,46.8],['オーストリア',14.5,47.5],['チェコ',15.3,49.8],['ハンガリー',19,47.2],['セルビア',20.8,44],['クロアチア',16,45.3],['ボスニア',17.8,44],['ブルガリア',25,42.7],['モルドバ',28.6,47.2],['スロバキア',19.5,48.7],['アルバニア',20,41.2],['ジョージア',44,42],['アルメニア',44.8,40],['アゼルバイジャン',48,40.3],['シリア',38,35],['ヨルダン',36.5,31],['イスラエル',34.9,31.6],['パレスチナ',35.2,32],['クウェート',47.7,29.3],['アラブ首長国連邦',54.5,24],['オマーン',57,21],['イエメン',47,15.5],['アフガニスタン',66,34],['トルクメニスタン',59,39.5],['ウズベキスタン',64,41.5],['キルギス',74.6,41.5],['タジキスタン',71,38.8],['ネパール',84,28.2],['ミャンマー',96,20],['ラオス',103,19],['カンボジア',105,12.5],['スリランカ',80.7,7.8],['パプアニューギニア',145,-6.5],['リビア',17,27],['チュニジア',9.5,34],['スーダン',30,15],['南スーダン',30.5,7.5],['チャド',18.7,15],['ニジェール',9,17],['マリ',-2,17],['モーリタニア',-10.9,20],['セネガル',-14.5,14.5],['ギニア',-11,10.5],['コートジボワール',-5.5,7.5],['ガーナ',-1,7.9],['ブルキナファソ',-1.5,12.3],['カメルーン',12.5,5.5],['中央アフリカ',21,6.6],['コンゴ民主共和国',23.6,-2.9],['コンゴ共和国',15,-1],['ガボン',11.6,-0.8],['アンゴラ',17.9,-12.3],['ザンビア',27.8,-13.1],['タンザニア',34.9,-6.4],['ケニア',37.9,0.3],['ウガンダ',32.3,1.4],['ソマリア',46,5],['エリトリア',39,15.2],['モザンビーク',35.5,-18.7],['マダガスカル',46.9,-18.8],['ジンバブエ',29.9,-19],['ボツワナ',24.7,-22.3],['ナミビア',17.5,-22],['ボリビア',-64.7,-16.3],['パラグアイ',-58.4,-23.4],['ウルグアイ',-56,-32.8],['エクアドル',-78.2,-1.5],['ガイアナ',-59,5],['スリナム',-56,4],['グアテマラ',-90.2,15.5],['ホンジュラス',-86.5,14.8],['ニカラグア',-85,12.9],['パナマ',-80,8.5],['キューバ',-79.5,21.5],['ハイチ',-72.3,19],['ドミニカ共和国',-70.2,18.8],['アイスランド',-19,65],['グリーンランド',-42,72],['西サハラ',-13,25],['ブータン',90.4,27.4]];
+
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,R=Math.random;
+const f0=v=>Math.round(v).toLocaleString('ja-JP'),f1=v=>(Math.round(v*10)/10).toFixed(1),pc=v=>Math.round(v*100)+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const popTxt=p=>p>=10000?f1(p/10000)+'億人':f0(p)+'万人';
+const gdpTxt=g=>g>=10?f1(g/10)+'兆ドル':f0(g*100)+'億ドル';
+
+/* ================= 世界の盤面 ================= */
+const W=360,H=155,SQ3=Math.sqrt(3),DLON=1.0,LAT0=78,DLAT=DLON*1.5/SQ3;
+const TER={pl:{n:'平地',h:.16,c:[.5,.58,.34],mv:1,def:1},fo:{n:'森林',h:.2,c:[.26,.4,.22],mv:2,def:1.25},hi:{n:'丘陵',h:.42,c:[.58,.55,.38],mv:2,def:1.5},
+ mo:{n:'山岳',h:.85,c:[.5,.48,.46],mv:3,def:1.7},de:{n:'砂漠',h:.14,c:[.78,.68,.46],mv:2,def:1},tu:{n:'凍土',h:.15,c:[.6,.64,.6],mv:2,def:1.1},ic:{n:'氷原',h:.3,c:[.88,.92,.95],mv:99,def:1}};
+function inPoly(x,y,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
+const box=(lo,la,a,b,c,d)=>lo>=a&&lo<=b&&la>=c&&la<=d;
+function terrainOf(lo,la,n){
+ if(la>72||(lo>-55&&lo<-22&&la>62))return'ic';
+ if(box(lo,la,75,100,28,37)||box(lo,la,-72,-66,-50,-16)||box(lo,la,-79,-74,-14,4)||box(lo,la,6,15,45.5,47.5)||box(lo,la,40,47,41.5,43.8))return n>.25?'mo':'hi';
+ if(box(lo,la,-121,-105,36,56)||box(lo,la,58,61,50,68)||box(lo,la,36,42,6,14)||box(lo,la,46,58,28,36)||box(lo,la,68,80,37,42)||box(lo,la,100,112,22,32))return n>.55?'mo':'hi';
+ if(box(lo,la,-17,34,15,31.5)||box(lo,la,36,58,16,30)||box(lo,la,88,115,38,46)||box(lo,la,77,90,36.5,42)||box(lo,la,118,145,-31,-19)||box(lo,la,15,24,-28,-20)||box(lo,la,-117,-106,29,37)||box(lo,la,-71,-68,-28,-18)||box(lo,la,52,66,36,45))return n>.85?'hi':'de';
+ if(la>64)return'tu';
+ if((box(lo,la,25,140,52,64)||box(lo,la,-130,-62,48,62))&&n>.3)return'fo';
+ if((box(lo,la,-76,-44,-14,6)||box(lo,la,9,30,-6,6)||box(lo,la,95,152,-9,20))&&n>.2)return'fo';
+ if(n>.78)return'hi';if(n>.62)return'fo';return'pl';}
+const bb=p=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const q of p){a=Math.min(a,q[0]);b=Math.max(b,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[1]);}return[a,b,c,d];},LB=LAND.map(bb),HB=HOLES.map(bb),inB=(B,x,y)=>x>=B[0]&&x<=B[1]&&y>=B[2]&&y<=B[3];
+const tiles=[];const T=(c,r)=>c<0||r<0||c>=W||r>=H?null:tiles[r*W+c];
+const cities=[];const NAT=NATIONS.map((d,i)=>({i,n:d[0],ab:d[1],title:d[2],pop:d[3],gdp:d[4],mil:d[5],oilS:d[6],stS:d[7],foodS:d[8],cities:[]}));
+{const S=rng(31),hs=[];for(let i=0;i<512;i++)hs.push(S());
+ const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,h=(a,b)=>hs[((a*73+b*151)%512+512)%512],s=t=>t*t*(3-2*t);return(h(xi,yi)*(1-s(xf))+h(xi+1,yi)*s(xf))*(1-s(yf))+(h(xi,yi+1)*(1-s(xf))+h(xi+1,yi+1)*s(xf))*s(yf);};
+ for(let r=0;r<H;r++)for(let c=0;c<W;c++){const lon=-180+(c+.5*(r&1))*DLON+DLON/2,lat=LAT0-r*DLAT;
+  const pi=HOLES.some((p,k)=>inB(HB[k],lon,lat)&&inPoly(lon,lat,p))?-1:LAND.findIndex((p,k)=>inB(LB[k],lon,lat)&&inPoly(lon,lat,p)),land=pi>=0;
+  const n=vn(c*.33,r*.33)*.65+vn(c*.9+9,r*.9)*.35;
+  tiles.push({c,r,x:SQ3*(c+.5*(r&1)),z:1.5*r,lon,lat,land,poly:pi,t:land?terrainOf(lon,lat,n):'se',nat:-1,city:-1,coast:false});}}
+const NB=[[[1,0],[-1,0],[0,-1],[-1,-1],[0,1],[-1,1]],[[1,0],[-1,0],[1,-1],[0,-1],[1,1],[0,1]]];
+const nbs=t=>NB[t.r&1].map(([dc,dr])=>T(t.c+dc,t.r+dr)).filter(Boolean);
+const nbl=t=>nbs(t).filter(n=>n.land&&n.poly===t.poly);
+const cube=t=>{const q=t.c-(t.r-(t.r&1))/2;return[q,t.r,-q-t.r];};
+const hd=(a,b)=>{const A=cube(a),B=cube(b);return Math.max(Math.abs(A[0]-B[0]),Math.abs(A[1]-B[1]),Math.abs(A[2]-B[2]));};
+const tileAt=(lon,lat)=>{const r=clamp(Math.round((LAT0-lat)/DLAT),0,H-1),c=Math.round((lon+180-DLON/2)/DLON-.5*(r&1));return T(clamp(c,0,W-1),clamp(r,0,H-1));};
+// 都市
+{const all=[];NAT.forEach((N,ni)=>NATIONS[ni][9].forEach((d,j)=>all.push([ni,d,j])));all.sort((a,b)=>(a[2]?1:0)-(b[2]?1:0));
+for(const[ni,d]of all){const N=NAT[ni];let t=tileAt(d[0],d[1]);if(!t.land||t.city>=0){let b=null,bd=1e9;for(const x of tiles){if(!x.land||x.city>=0)continue;const dd=((x.lon-d[0])*Math.cos(d[1]*Math.PI/180))**2+(x.lat-d[1])**2;if(dd<bd){bd=dd;b=x;}}if(!b||bd>4.5*4.5)continue;t=b;}if(t.t==='ic'||t.t==='mo')t.t='hi';
+ const c={i:cities.length,nat:ni,n:d[2],lon:d[0],lat:d[1],f:d[3],tile:t,cap:d[3].includes('c'),st:0,oil:0,food:0,ind:0};t.city=c.i;cities.push(c);N.cities.push(c.i);}}
+// 資源の配分（絶対量）
+NAT.forEach(N=>{const k=N.gdp/42,cs=N.cities.map(i=>cities[i]);if(!cs.length)return;
+ const dist=(key,tot,flag)=>{const w=cs.filter(c=>c.f.includes(flag));const L=w.length?w:[cs[0]];L.forEach(c=>c[key]+=tot/L.length*(w.length?1:.6));if(w.length)cs.forEach(c=>{if(!c.f.includes(flag))c[key]+=0;});};
+ dist('oil',N.oilS*16*k,'o');dist('st',N.stS*24*k,'s');
+ const fw=cs.map(c=>c.f.includes('f')?2:1),fs=fw.reduce((a,b)=>a+b,0);cs.forEach((c,j)=>c.food=N.foodS*58*k*fw[j]/fs);
+ const iw=cs.map(c=>c.cap?3:c.f.includes('i')?2:.6),is=iw.reduce((a,b)=>a+b,0);cs.forEach((c,j)=>c.ind=k*iw[j]/is);});
+// 領土
+{const seeds=[];cities.forEach(c=>seeds.push({lon:c.lon,lat:c.lat,nat:c.nat}));MINORS.forEach((m,i)=>seeds.push({lon:m[1],lat:m[2],nat:100+i}));
+ for(const t of tiles){if(!t.land)continue;let b=null,bd=1e9;const cl=Math.cos(t.lat*Math.PI/180);
+  for(const s of seeds){const dx=(t.lon-s.lon)*Math.max(.35,cl),dy=t.lat-s.lat,d=dx*dx+dy*dy;if(d<bd){bd=d;b=s;}}
+  t.nat=bd<15*15?b.nat:-1;}
+ for(const c of cities)c.tile.nat=c.nat;
+ for(const t of tiles){if(!t.land)continue;t.coast=nbs(t).some(n=>!n.land);if(t.nat>=0&&t.nat<100){let b=-1,bd=99;for(const ci of NAT[t.nat].cities){const d=hd(t,cities[ci].tile);if(d<bd){bd=d;b=ci;}}t.city=t.city>=0?t.city:-1;t.home=b;}}
+ for(const c of cities){c.port=c.tile.coast;c.tile.home=c.i;}}
+const coastTiles=tiles.filter(t=>t.land&&t.coast);
+const capOf=n=>cities[NAT[n].cities.find(i=>cities[i].cap)??NAT[n].cities[0]];
+NAT.forEach(N=>{const p=N.pop,g=N.gdp;N.k=g/42;N.q=clamp(.8+.25*Math.log10(Math.max(.5,g*1e4/p/2)),.8,1.15);N.tiles=tiles.filter(t=>t.nat===N.i).length;N.n0=Math.min(clamp(Math.round(4+7*Math.sqrt(N.mil)),4,28),Math.max(3,Math.floor(N.tiles*.45)));});
+const MAPW=SQ3*W,MAPH=1.5*H;
+
+/* ================= 部隊・状態 ================= */
+const UT={inf:{n:'歩兵',full:'歩兵軍団',atk:4,def:5,mv:5,cost:15,men:1,oil:.3,rng:1},tank:{n:'戦車',full:'機甲軍団',atk:8,def:5,mv:8,cost:35,men:.6,oil:2,rng:1},art:{n:'砲兵',full:'砲兵軍団',atk:7,def:2,mv:5,cost:22,men:.6,oil:.6,rng:2},para:{n:'空挺',full:'空挺軍団',atk:5,def:3,mv:5,cost:28,men:.4,oil:.5,rng:1}};
+const PRICE={oil:1,st:.8,food:.6},RESN={st:'鉄鋼',oil:'石油',food:'食料'};
+let G=null;
+function nation(cid,side){const C=NAT[cid],S0=Math.max(10,C.pop*.004),LF=C.pop*.45;return{side,cid,name:C.n,k:C.k,kPP:clamp(Math.sqrt(C.k),.25,3.5),q:C.q,n0:C.n0,menPer:S0/C.n0,S0,LF,LF0:LF,pool:S0*.12,pipe:[0,0],mobT:S0*1.15/LF,mi:.15,miT:.15,women:0,womenOn:false,ration:false,pc:false,repr:0,
+ tax:.2,bond:.7,prop:.5,dipl:.5,K:100,Ab:1,Yb:100,P:1,MS:700,debt:400,gold:side?260:380,sup:side?60:64,weary:0,mom:0,PP:20*clamp(Math.sqrt(C.k),.25,3.5),Air:10,Sub:3,air:.15,sub:.05,bomb:0,bombT:'oil',subOn:0,pre:0,occ:'mild',inf:0,infA:0,r:.035,lowSup:0,c0:0,Yp:0,
+ oilDmg:0,railDmg:0,strike:0,goldDone:false,bondCamp:-99,fac:{mil:62,biz:60},cd:{},press:false,martial:false,milQ:1,cnt:{inf:0,tank:0,art:0,para:0},L:{oilR:1,stR:1,foodR:1,liv:1,dom:{st:0,oil:0,food:0},imp:{st:0,oil:0,food:0},need:{st:1,oil:1,food:1},cap:{st:0,oil:0,food:0},sp:{}}};}
+const own=t=>!t.land?-2:(G&&t.home!==undefined&&t.nat>=0&&t.nat<100?G.cown[t.home]:t.nat);
+const sideOf=o=>o===G.pn||(G.allyP&&G.allyP.includes(o))?0:o===G.en||(G.allyE&&G.allyE.includes(o))?1:-1;
+const tSide=t=>t.land?sideOf(own(t)):-1;
+const NN=s=>s?G.E:G.P;
+const unitAt=t=>t&&G.units.find(u=>u.c===t.c&&u.r===t.r);
+const uTile=u=>T(u.c,u.r);
+const passable=(t,side)=>t&&t.land&&TER[t.t].mv<99&&(tSide(t)>=0||(side===0&&G.acc&&G.acc.includes(own(t))));
+const soldiers=N=>N.pool+G.units.filter(u=>u.side===N.side&&!u.ally).reduce((a,u)=>a+UT[u.type].men*N.menPer*u.hp/100,0);
+const cal=m=>(8+m)%12;
+const dateTxt=m=>`${Math.floor((m+8)/12)+1}年目 ${cal(m)+1}月`;
+const season=m=>{const c=cal(m);return c===11||c===0||c===1?['冬',.7]:c===9||c===10||c===2||c===3?['泥濘期',.85]:['',1];};
+function news(t,c){G.news.unshift({m:G.m,t,c:c||''});if(G.news.length>200)G.news.pop();}
+const occupied=s=>cities.filter(c=>G.cown[c.i]===NN(s).cid&&c.nat!==NN(s).cid).length;
+const sideCities=s=>cities.filter(c=>sideOf(G.cown[c.i])===s);
+const ownCities=s=>cities.filter(c=>G.cown[c.i]===NN(s).cid);
+function addUnit(side,type,t){const N=NN(side);if(G.units.filter(u=>u.side===side).length>=40)return null;N.cnt[type]++;
+ if(unitAt(t)||!passable(t)){const alt=nbs(t).find(x=>!unitAt(x)&&passable(x)&&tSide(x)===side)||nbs(t).find(x=>!unitAt(x)&&passable(x));if(!alt)return null;t=alt;}
+ const u={id:G.uid++,xp:5,org:70,side,type,c:t.c,r:t.r,hp:100,mv:UT[type].mv,fort:0,moved:false,done:false,face:0,name:`第${N.cnt[type]}${UT[type].full}`,sup:true};G.units.push(u);return u;}
+function landLinked(){for(const t of tiles){if(!t.land)continue;const s=tSide(t);if(s!==0)continue;if(nbl(t).some(n=>tSide(n)===1&&passable(n)))return true;}return false;}
+function newGame(pn,en,leader,diff){G={m:0,pn,en,leader,diff,allyP:[],allyE:[],acc:[],rel:NAT.map(()=>({p:0,e:0,aid:0,oil:0,cd:-9})),offers:[],cown:cities.map(c=>c.nat),units:[],uid:1,train:[],T:30,sanc:false,aid:false,news:[],hist:[],over:false,peaceAsk:false,ev:{},weather:1,intel:{},rep:null,battles:[],cas:[0,0]};
+ G.P=nation(pn,0);G.E=nation(en,1);if(diff==='easy'){G.E.q*=.85;}if(diff==='hard'){G.E.q*=1.12;G.P.gold-=80;}
+ G.T+=15;G.link=landLinked();initRel();initForces(G.P);initForces(G.E);G.casTot=[0,0];G.pow=[0,0];G.cdef=cities.map(c=>CDMAX(c.i));
+ for(const side of[0,1]){const N=NN(side),mine=tiles.filter(t=>passable(t)&&tSide(t)===side),theirs=tiles.filter(t=>t.land&&tSide(t)===1-side);
+  const samp=theirs.filter((t,i)=>i%Math.max(1,Math.floor(theirs.length/120))===0);
+  const sc=mine.map(t=>({t,d:Math.min(...samp.map(o=>hd(t,o)))+(G.link?0:(t.coast?0:6))}));sc.sort((a,b)=>a.d-b.d);
+  const n=N.n0,types=[];for(let i=0;i<n;i++)types.push(i%5===1?'tank':i%5===3?'art':'inf');
+  const used=new Set();let k=0;const front=Math.round(n*.65);
+  for(const o of sc){if(k>=front)break;if([...used].some(x=>hd(x,o.t)<1))continue;used.add(o.t);const u=addUnit(side,types[k],o.t);if(u)k++;}
+  const cs=sideCities(side).sort((a,b)=>(b.cap?1:0)-(a.cap?1:0));let j=0;while(k<n&&cs.length){const u=addUnit(side,types[k],cs[j%cs.length].tile);k++;j++;if(!u&&j>n*3)break;}
+  G.units.filter(u=>u.side===side).forEach(u=>{u.xp=30;u.org=100;});N.S0=soldiers(N);}
+ news(`${G.leader}が${NAT[pn].n}の${NAT[pn].title}に就任`,'g');news(`${NAT[pn].n}が${NAT[en].n}に宣戦布告。国際社会は強く非難している`,'r');
+ return G;}
+
+/* ================= 移動・補給・視界 ================= */
+function mvCost(u,t){let c=TER[t.t].mv;if(u.type==='tank'&&(t.t==='fo'||t.t==='mo'))c+=1;return c;}
+function zoc(t,side){return nbl(t).some(n=>{const o=unitAt(n);return o&&o.side!==side;});}
+function reach(u){const out=new Map(),st=uTile(u);out.set(st,{c:0,rem:u.mv,prev:null});const q=[st];
+ while(q.length){q.sort((a,b)=>out.get(b).rem-out.get(a).rem);const t=q.shift(),cur=out.get(t);if(cur.rem<=0)continue;
+  for(const n of nbl(t)){if(!passable(n,u.side)||unitAt(n)||cityBlocked(n,u.side))continue;const cost=mvCost(u,n);if(cost>cur.rem&&!(cur.rem===UT[u.type].mv&&cost<=cur.rem+1))continue;
+   let rem=Math.max(0,cur.rem-cost);if(zoc(n,u.side))rem=0;const ex=out.get(n);if(!ex||ex.rem<rem){out.set(n,{c:cur.c+cost,rem,prev:t});q.push(n);}}}
+ return out;}
+function pathTo(map,t){const p=[];let x=t;while(x){p.unshift(x);x=map.get(x).prev;}return p;}
+function attackOpts(u,vis){const res=[];if(u.mv<=0||(u.org??100)<20)return res;
+ if(UT[u.type].rng>=2){if(u.moved)return res;for(const e of G.units)if(e.side!==u.side&&(!vis||vis.has(uTile(e)))&&hd(uTile(u),uTile(e))<=2)res.push({e,from:uTile(u)});for(const c of cities)if(cityBlocked(c.tile,u.side)&&!unitAt(c.tile)&&hd(uTile(u),c.tile)<=2&&(!vis||vis.has(c.tile)))res.push({city:c.i,t:c.tile,from:uTile(u)});return res;}
+ const rm=reach(u);
+ for(const e of G.units){if(e.side===u.side||(vis&&!vis.has(uTile(e))))continue;if(hd(uTile(u),uTile(e))>u.mv+2)continue;let best=null,br=-1;
+  for(const n of nbl(uTile(e))){const r=rm.get(n);if(!r)continue;const rem=n===uTile(u)?u.mv:r.rem;if(rem<=0&&n!==uTile(u))continue;if(rem>br){br=rem;best=n;}}
+  if(best)res.push({e,from:best});}
+ for(const c of cities){const t=c.tile;if(!cityBlocked(t,u.side)||unitAt(t)||(vis&&!vis.has(t)))continue;if(hd(uTile(u),t)>u.mv+2)continue;let best=null,br=-1;for(const n of nbl(t)){const r=rm.get(n);if(!r)continue;const rem=n===uTile(u)?u.mv:r.rem;if(rem<=0&&n!==uTile(u))continue;if(rem>br){br=rem;best=n;}}if(best)res.push({city:c.i,t,from:best});}
+ return res;}
+function landOpts(u){if(u.moved||u.done||u.mv<UT[u.type].mv||UT[u.type].rng>1)return[];const t=uTile(u);if(!t.coast)return[];
+ const port=t.city>=0&&G.cown[t.city]===NN(u.side).cid,R_=port&&seaCtl(u.side)>=.3?120:14;
+ return coastTiles.filter(x=>x!==t&&passable(x)&&!unitAt(x)&&!cityBlocked(x,u.side)&&hd(x,t)<=R_&&(tSide(x)===1-u.side||(tSide(x)===u.side&&(hd(x,t)>2||x.poly!==t.poly))));}
+function land(u,t){const d=hd(uTile(u),t),N=NN(u.side),cost=d>14?3+d*.09:0;if(N.PP<cost)return false;N.PP-=cost;const from=uTile(u);
+ u.anim={pts:[[from.x,from.z,TER[from.t].h],[(from.x+t.x)/2,(from.z+t.z)/2,-.05],[t.x,t.z,TER[t.t].h]],t:0,sp:Math.max(1.5,12/d)};u.c=t.c;u.r=t.r;u.mv=0;u.moved=true;u.done=true;u.fort=0;
+ G.landedThis=true;if(tSide(t)===1-u.side){u.hp-=Math.round(12+20*(1-seaCtl(u.side)));fxText(t,'上陸','#8fd0ff');G.battles.push({side:u.side,t:`${u.side?'敵の':''}${u.name}が${placeName(t)}に上陸`,ok:u.side===0});}
+ if(t.city>=0&&G.cown[t.city]!==N.cid)capture(t.city,u.side);dirty=true;return true;}
+function placeName(t){const ci=t.home>=0?cities[t.home]:null;return ci?ci.n+'付近':TER[t.t].n;}
+function supplyCalc(side){const N=NN(side),ok=new Set();
+ const blocked=t=>{const o=unitAt(t);if(o&&o.side!==side)return true;if(zoc(t,side)&&!(o&&o.side===side))return true;return false;};
+ const src=cities.filter(c=>G.cown[c.i]===N.cid&&(c.cap||c.port)).map(c=>c.tile).filter(t=>!blocked(t));
+ const q=src.slice();src.forEach(t=>ok.add(t));
+ while(q.length){const t=q.shift();for(const n of nbl(t)){if(ok.has(n)||!passable(n,side)||(tSide(n)!==side&&!(side===0&&G.acc.includes(own(n))))||blocked(n))continue;ok.add(n);q.push(n);}}
+ for(const u of G.units)if(u.side===side){const t=uTile(u);let s=ok.has(t)||(t.city>=0&&G.cown[t.city]===N.cid);
+  if(!s){const seen=new Set([t]);let fr=[t];for(let k=0;k<4&&!s;k++){const nx=[];for(const x of fr)for(const n of nbl(x)){if(seen.has(n))continue;seen.add(n);if(ok.has(n)){s=true;break;}if(passable(n)&&!(unitAt(n)&&unitAt(n).side!==side))nx.push(n);}fr=nx;}}
+  u.sup=s;}}
+let VIS=new Set();
+function calcVis(){VIS=new Set();const VR=4;const add=(t0,r)=>{let fr=[t0];VIS.add(t0);for(let k=0;k<r;k++){const nx=[];for(const x of fr)for(const n of nbs(x))if(!VIS.has(n)){VIS.add(n);nx.push(n);}fr=nx;}};
+ for(const t of tiles)if(t.land&&tSide(t)===0)VIS.add(t);for(const u of G.units)if(u.side===0)add(uTile(u),VR);for(const c of sideCities(0))add(c.tile,VR);}
+const seenE=u=>u.side===0||VIS.has(uTile(u))||G.over;
+
+/* ================= 戦闘 ================= */
+function airMul(side){const A=NN(side),B=NN(1-side),a=A.Air*(1-A.bomb)*(1.2-.5*(A.bmbR??.3)),b=B.Air*(1-B.bomb)*(1.2-.5*(B.bmbR??.3));return 1+.15*(a-b)/(a+b+1);}
+function attPow(u){const N=NN(u.side),ty=UT[u.type];return vet(u)*orgF(u)*(N.milQ||1)*ty.atk*(.3+.7*u.hp/100)*(u.sup?1:.6)*(.75+.5*N.sup/100)*N.q*(u.type==='tank'?.4+.6*N.L.oilR:.85+.15*N.L.oilR)*season(G.m)[1]*airMul(u.side)*(1-N.railDmg*.5);}
+function defPow(d,att){const N=NN(d.side),t=uTile(d),ty=UT[d.type];let tb=TER[t.t].def;if(t.city>=0)tb=Math.max(tb,cities[t.city].cap?1.6:1.4);
+ const flank=Math.min(3,nbl(t).filter(n=>{const o=unitAt(n);return o&&o.side!==d.side&&o!==att;}).length);
+ return vet(d)*orgF(d)*(N.milQ||1)*ty.def*(.3+.7*d.hp/100)*(d.sup?1:.7)*(.75+.5*N.sup/100)*N.q*tb*(1+.12*d.fort)/(1+.1*flank)*(d.type==='tank'?.6+.4*N.L.oilR:1);}
+function predict(a,d){let s=attPow(a)/defPow(d,a);if(a.type==='tank'&&(uTile(d).t==='pl'||uTile(d).t==='de'))s*=1.2;const dd=28*Math.pow(s,.7),da=UT[a.type].rng>=2?0:28/Math.pow(s,.7)*(d.type==='art'?.4:1);return{s,dd,da};}
+function fight(a,d,from){const pr=predict(a,d),dd=Math.round(pr.dd*(.8+.4*R())),da=Math.round(pr.da*(.8+.4*R()));
+ if(from&&from!==uTile(a))moveAlong(a,from);
+ d.hp-=dd;a.hp-=da;a.mv=0;a.moved=true;a.done=true;a.fort=0;a.org=Math.max(0,(a.org??100)-25);d.org=Math.max(0,(d.org??100)-dd*.7);a.xp=(a.xp??30)+6;d.xp=(d.xp??30)+4;a.face=Math.atan2(uTile(d).x-uTile(a).x,uTile(d).z-uTile(a).z);
+ const cas=(u,dmg)=>{if(u.ally)return;const N=NN(u.side),m=UT[u.type].men*N.menPer*Math.min(dmg,100)/100*.55;N.LF-=m*.35;G.cas[u.side]+=m;};cas(d,dd);if(da>0)cas(a,da);
+ {const td=uTile(d),ta=uTile(a),tx=[{x:td.x,z:td.z,y:TER[td.t].h,s:'−'+dd,c:'#ff8a70',l:1.6}];if(da)tx.push({x:ta.x,z:ta.z,y:TER[ta.t].h,s:'−'+da,c:'#ffd27a',l:1.6});addVfx(a,d,G.vdelay||0,tx);if(G.vdelay)G.vdelay+=.9;}
+ const pn=a.side?'敵の':'',dn=d.side?'敵の':'';let res=`${pn}${a.name}が${dn}${d.name}を攻撃（${placeName(uTile(d))}）：${a.side?'味方':'敵'}−${dd}／${a.side?'敵':'味方'}−${da}`;
+ if(d.hp<=12){if(d.hp>0){const N=NN(d.side),men=UT[d.type].men*(d.ally?5:N.menPer)*d.hp/100;G.pow=G.pow||[0,0];G.pow[d.side]+=men;}d.hp=0;addGhost(d);G.units=G.units.filter(x=>x!==d);res+=`。${dn}${d.name}壊滅`;if(UT[a.type].rng<2&&a.hp>0)moveAlong(a,uTile(d),true);}
+ else if(d.hp<25||(d.org??100)<15){const back=nbl(uTile(d)).filter(n=>passable(n)&&!unitAt(n)&&tSide(n)===d.side&&!zoc(n,d.side));if(back.length){d.c=back[0].c;d.r=back[0].r;res+=`。${dn}${d.name}は後退`;}}
+ if(a.hp<=12){a.hp=0;addGhost(a);G.units=G.units.filter(x=>x!==a);res+=`。${pn}${a.name}壊滅`;}
+ G.battles.push({side:a.side,t:res,ok:a.side===0?dd>=da:da>dd});}
+const CDMAX=ci=>cities[ci].cap?160:100;
+const cityBlocked=(t,side)=>t.city>=0&&sideOf(G.cown[t.city])===1-side&&(G.cdef?G.cdef[t.city]:0)>0;
+function predictCity(a,ci){const t=cities[ci].tile,dp=3*(cities[ci].cap?1.6:1.4)*Math.max(.6,TER[t.t].def);const s=attPow(a)/dp;return{s,dd:30*Math.pow(s,.7),da:UT[a.type].rng>=2?0:10/Math.pow(s,.6)};}
+function fightCity(a,ci,from){const c=cities[ci],pr=predictCity(a,ci),dd=Math.round(pr.dd*(.8+.4*R())),da=Math.round(pr.da*(.8+.4*R()));
+ if(from&&from!==uTile(a))moveAlong(a,from);a.hp-=da;a.mv=0;a.moved=true;a.done=true;a.fort=0;a.org=Math.max(0,(a.org??100)-20);a.xp=(a.xp??30)+4;
+ G.cdef[ci]=Math.max(0,G.cdef[ci]-dd);a.face=Math.atan2(c.tile.x-uTile(a).x,c.tile.z-uTile(a).z);
+ const tx=[{x:c.tile.x,z:c.tile.z,y:TER[c.tile.t].h,s:'防衛−'+dd,c:'#ff8a70',l:1.6}];if(da)tx.push({x:uTile(a).x,z:uTile(a).z,y:TER[uTile(a).t].h,s:'−'+da,c:'#ffd27a',l:1.6});
+ addVfx(a,{id:-1,type:'city',c:c.tile.c,r:c.tile.r},G.vdelay||0,tx);if(G.vdelay)G.vdelay+=.9;
+ let res=`${a.side?'敵の':''}${a.name}が${c.n}を攻撃：防衛力−${dd}（残り${G.cdef[ci]}）`;
+ if(G.cdef[ci]<=0&&a.hp>0&&UT[a.type].rng<2&&!unitAt(c.tile)){res+=`。${c.n}の守備隊は降伏した`;moveAlong(a,c.tile,true);fxs.push({x:c.tile.x,z:c.tile.z,y:TER[c.tile.t].h+.5,s:'占領',c:a.side?'#ff9a8a':'#9cc8ff',l:2.4,start:NOW+(G.vdelay||0)+1.6,big:1});}
+ else if(G.cdef[ci]<=0)res+=`。${c.n}の防衛線は崩れた（歩兵などで入れば占領）`;
+ if(a.hp<=12){a.hp=0;addGhost(a);G.units=G.units.filter(x=>x!==a);res+=`。${a.name}壊滅`;}
+ G.battles.push({side:a.side,t:res,ok:a.side===0});}
+function moveAlong(u,t,direct){const from=uTile(u);if(t===from)return;let path=[from,t];
+ if(!direct){const rm=reach(u),r=rm.get(t);if(r){path=pathTo(rm,t);u.mv=r.rem;}else u.mv=0;}
+ u.anim={pts:path.map(p=>[p.x,p.z,TER[p.t].h]),t:0,sp:6};u.face=Math.atan2(t.x-from.x,t.z-from.z);u.c=t.c;u.r=t.r;u.moved=true;u.fort=0;
+ if(t.city>=0&&G.cown[t.city]!==NN(u.side).cid)capture(t.city,u.side);if(u.mv<=0)u.done=true;}
+function capture(ci,side){const c=cities[ci],N=NN(side);if(sideOf(G.cown[ci])!==1-side)return;if(G.cdef)G.cdef[ci]=40;const no=sideOf(c.nat)===side?c.nat:N.cid;G.cown[ci]=no;c.capT=G.m;dirty=true;
+ const lost=side===1;news(`${c.n}（${NAT[c.nat].n}）を${lost?'敵に奪われた':(c.nat===no?'奪還':'占領')}${c.oil>3?'（油田）':c.st>3?'（鉄鉱山）':''}`,lost?'r':'b');
+ G.battles.push({side,t:`${c.n}が${NAT[no].n}の支配下に入った`,ok:side===0});
+ if(side===0){G.P.mom+=6;G.E.mom-=8;if(c.nat!==no)G.T+=3;NAT.forEach((X,i)=>{if(i!==G.pn&&i!==G.en&&nearNat(i,c.nat))G.rel[i].p-=2;});}else{G.P.mom-=8;G.E.mom+=6;}
+ if(c.cap){if(c.nat===G.en)finish('win',`${NAT[G.en].n}の首都${c.n}が陥落し、${NAT[G.en].n}は降伏した`);else if(c.nat===G.pn)finish('lose',`首都${c.n}が陥落した`);else allyOut(c.nat);}}
+
+/* ================= 経済 ================= */
+function econ(N,O){const side=N.side,L={};let st=0,oil=0,food=0,ind=0;
+ for(const c of cities){if(G.cown[c.i]!==N.cid)continue;const age=G.m-(c.capT??-99);let f=1;
+  if(c.nat!==N.cid)f=age<2?0:(N.occ==='harsh'?.7:.45);else if(age<2)f=.5;st+=c.st*f;oil+=c.oil*f;food+=c.food*f;ind+=c.nat===N.cid?c.ind:(age>=3?c.ind*.3:0);}
+ const k=N.k;st/=k;oil/=k;food/=k;oil*=1-N.oilDmg;
+ const S=soldiers(N),mob=S/N.LF;food*=clamp(1-1.5*Math.max(0,mob-.035),.45,1)*(side===0?G.weather:1);
+ N.women=clamp(N.women+(N.womenOn?1:-1)/6,0,1);
+ const pipe=N.pipe[0]+N.pipe[1],workers=N.LF*(1+.1*N.women)-S-pipe,l=Math.max(.2,workers/(N.LF0-N.S0));
+ const Kf=N.K/100*ind/k;N.mi+=clamp(N.miT-N.mi,-.06,.04);
+ const A=N.Ab*(1-N.strike)*(N.pc?.95:1)*(1-Math.min(.3,Math.max(0,N.infA-.25)*.2))*(.85+.15*N.L.foodR);
+ const Y0=N.Yb*A*Math.pow(Math.max(.05,Kf),.35)*Math.pow(l,.65);let Mm=Y0*N.mi,C=Y0*(1-N.mi);
+ const uo=G.units.filter(u=>u.side===side&&!u.ally).reduce((a,u)=>a+UT[u.type].oil,0)*12/N.n0;
+ const need={st:Mm*.6+C*.15,oil:Y0*.08+uo+N.Air*.15,food:N.LF/N.LF0*58*(N.ration?.85:1)},dom={st,oil,food};
+ const portOwned=cities.some(c=>c.port&&c.nat===N.cid&&G.cown[c.i]===N.cid);let seaF=portOwned?1:.3;
+ if(side===0&&G.sanc)seaF*=.25;seaF/=1+O.Sub*O.subOn/25;seaF*=.55+.45*seaCtl(side);
+ const cap={oil:35*seaF,st:20*seaF,food:20*seaF};if(side===0){const od=G.rel.filter((r,i)=>r.oil>0).length;cap.oil+=15*od;cap.oil+=G.allyP.reduce((a,i)=>a+Math.min(20,NAT[i].oilS*8),0);cap.st+=G.allyP.length*5;}else{cap.oil+=G.allyE.reduce((a,i)=>a+Math.min(20,NAT[i].oilS*8),0);cap.st+=G.allyE.length*5;}const share=clamp(.5+(N.pre-O.pre)/30,0,1);cap.st+=10*share;cap.oil+=5*share;
+ const imp={st:0,oil:0,food:0};let bill=0;
+ for(const kk of['oil','food','st']){const sh=Math.max(0,need[kk]-dom[kk]);const can=Math.min(sh,cap[kk],Math.max(0,N.gold-bill)/PRICE[kk]);imp[kk]=can;bill+=can*PRICE[kk];}
+ bill+=N.pre;N.gold-=bill;
+ const RR={};for(const kk in need)RR[kk]=need[kk]>0?clamp((dom[kk]+imp[kk])/need[kk],0,1):1;
+ Mm*=.3+.7*RR.st;C*=(.75+.25*RR.st)*(.85+.15*RR.oil);const Y=Mm+C;
+ const expS=.15;let ex=C*expS*(side===0&&G.sanc?.3:1)*(portOwned?1:.3)/(1+O.Sub*O.subOn/25)*.7;
+ const exRes=Math.max(0,dom.oil-need.oil)*.6+Math.max(0,dom.st-need.st)*.3;ex+=exRes*(side===0&&G.sanc?.3:1);N.gold+=ex;if(side===1&&G.aid){N.gold+=20;N.PP+=5*N.kPP;}
+ const ml=Mm*Math.max(.1,1-N.air-N.sub-(N.nav||0));N.PP+=ml*.8*N.kPP;N.Air+=Mm*N.air*.25;N.Sub+=Mm*N.sub*.2;N.Air*=.98;N.Sub*=.99;navyBuild(N,Mm);
+ N.K+=C*.12*.04-N.K*.004;
+ const cons=C*(1-.12-expS)*(1-Math.max(0,N.tax-.2)*.6)*(N.ration?.92:1);if(!N.c0)N.c0=cons;const liv=cons/N.c0;
+ const GDPn=Y*N.P,rev=N.tax*GDPn*(1-.4*Math.max(0,N.tax-.35))*(N.pc?.95:1)*(N.sup<30?.93:1);
+ const sp={proc:Mm*N.P*.9,upk:S/N.S0*5*N.P,base:7*N.P,prop:N.prop/100*GDPn,dipl:N.dipl/100*GDPn,subOps:N.Sub*N.subOn*.03*N.P,occ:occupied(side)*.5*N.P,int:N.debt*N.r/12};
+ const spend=Object.values(sp).reduce((a,b)=>a+b,0),def=spend-rev,camp=G.m-N.bondCamp<4?.25:0;
+ const up=N.r>.15?clamp(1-(N.r-.15)*4+camp,.2,1):1;let bonds=0,print=0;if(def>0){bonds=def*clamp(N.bond+camp*.5,0,1)*up;print=def-bonds;}else bonds=def;
+ N.debt=Math.max(0,N.debt+bonds);const ms0=N.MS;N.MS+=print;
+ const lost=cities.filter(c=>c.nat===N.cid&&G.cown[c.i]!==N.cid).length,dg=N.debt/(GDPn*12);
+ N.r=clamp(.03+Math.max(0,dg-.5)*.08+Math.max(0,N.infA)*.15+lost*.012+(N.sup<30?.03:0)-N.prop*.002,.02,.45);
+ const gY=N.Yp?Y/N.Yp-1:0;N.Yp=Y;
+ let pi=.5*N.inf+.5*(.6*(print/ms0)-.2*gY+Math.max(0,1-liv)*.03*(N.ration?.5:1)+(1-RR.oil)*.01+(1-RR.food)*.03);pi=Math.max(-.01,pi);
+ if(N.pc){N.repr+=pi*.65;pi*=.35;}else if(N.repr>0){if(side===0&&N.repr>.05)news(`価格統制の解除で抑えていた物価が噴き出した（+${pc(N.repr)}）`,'r');pi+=N.repr;N.repr=0;}
+ N.inf=pi;N.P*=1+pi;N.infA=Math.pow(1+pi,12)-1;
+ Object.assign(L,{Y,M:Mm,C,GDPn,rev,sp,spend,def,bonds,print,dom,imp,need,cap,oilR:RR.oil,stR:RR.st,foodR:RR.food,liv,dg,ex,bill,l,Kf,workers,share,up,ppIn:ml*.8*N.kPP});N.L=L;}
+function support(N,cas){const L=N.L;N.weary=N.weary*.97+cas/N.menPer*1.2*(N.press?.6:1);
+ let t=(N.side?58:62)+15*(L.liv-1)-Math.min(25,Math.max(0,N.infA)*30)-(1-L.foodR)*40-N.weary*.5-Math.max(0,N.tax-.25)*40+(N.ration?-4:0)+(N.womenOn?-2:0)+Math.min(10,N.prop*4)+N.mom+(N.pc?2:0)+(N.side?Math.max(0,10-G.m*.5):Math.max(0,6-G.m*.6))+(N.martial?4:0);
+ N.sup=clamp(N.sup+(t-N.sup)*.3,0,100);N.mom*=.7;N.strike=N.sup<30?.1:0;}
+function draft(N){const tgt=N.mobT*N.LF;N.pool+=N.pipe[0];N.pipe=[N.pipe[1],0];const gap=tgt-(soldiers(N)+N.pipe[0]);const cap=Math.max(5,N.S0*.3);if(gap>0)N.pipe[1]=Math.min(cap,gap);else N.pool=Math.max(0,N.pool+Math.max(gap,-cap));}
+function strat(){const P=G.P,E=G.E,out=[];
+ for(const[A,B]of[[P,E],[E,P]]){B.oilDmg=Math.max(0,B.oilDmg-.05);B.railDmg=Math.max(0,B.railDmg*.85-.01);const bm=A.Air*A.bomb*(.5+(A.bmbR??.3)*1.7);if(bm<1)continue;
+  const eff=bm/(bm+B.Air*.6+5);A.Air-=bm*(.04+.1*B.Air/(B.Air+bm+1));
+  if(A.bombT==='ind')B.K-=eff*4;else if(A.bombT==='oil')B.oilDmg=Math.min(.6,B.oilDmg+eff*.25);else if(A.bombT==='rail')B.railDmg=Math.min(.5,B.railDmg+eff*.2);else{B.mom-=eff*3;B.weary-=eff*3;if(A===P)G.T+=2+eff*6;}
+  if(A===P)out.push(eff);else if(eff>.15){news(`敵の空襲で${A.bombT==='ind'?'工場':A.bombT==='oil'?'石油施設':'都市'}に被害`,'r');P.mom-=eff*2;}}
+ if(P.subOn>0){G.T+=P.subOn*2;P.Sub*=1-P.subOn*.04;}if(E.subOn>0)E.Sub*=1-E.subOn*.04;
+ G.T=clamp(G.T+.9+(P.occ==='harsh'?1.5:0)-P.dipl*1.5-.3,0,100);
+ if(!G.sanc&&G.T>=60){G.sanc=true;news('国際社会が経済制裁を発動。海上輸入と輸出が激減','r');G.big=['経済制裁','国際社会があなたの国への経済制裁を発動した。港からの輸入は4分の1、輸出は3割に落ちる。外交工作費を増やし、緊張度を45未満に下げれば解除される。'];}
+ else if(G.sanc&&G.T<45){G.sanc=false;news('国際社会が制裁を解除','b');}
+ if(!G.aid&&G.T>=85){G.aid=true;news(`各国が${NAT[G.en].n}への武器・資金援助を開始`,'r');}else if(G.aid&&G.T<70){G.aid=false;news('各国が援助を停止','b');}
+ return out;}
+function events(){const P=G.P;G.weather=1;const r=R();
+ if(r<.08){G.weather=.8;news('凶作。国内の食料生産が2割落ちた','r');}else if(r<.14){G.weather=1.12;news('豊作で食料に余裕','b');}
+ else if(r<.2&&P.sup<40){P.strike=.15;news('鉱山と工場でストライキ。生産が落ちた','r');}
+ else if(r<.26&&G.T<35&&P.gold<150&&!G.ev.loan){G.ev.loan=1;P.gold+=150;P.debt+=150;news('友好国が借款を供与（外貨+150、債務+150）','b');}
+ else if(r<.3&&G.m>12&&!G.ev.et){G.ev.et=1;G.E.q+=.08;news('敵が新型兵器を投入。敵の戦闘力が上がった','r');}
+ else if(r<.34&&G.m>14&&P.mi>.4&&!G.ev.pt){G.ev.pt=1;P.q+=.07;news('我が国の新型戦車が量産に入った','b');}}
+
+/* ================= 敵AI ================= */
+function enemyEcon(){const E=G.E,m=G.m,lost=cities.filter(c=>c.nat===G.en&&G.cown[c.i]!==G.en).length;
+ E.mobT=Math.min(E.S0/E.LF*(G.diff==='easy'?2.2:3)+.01,E.S0*1.1/E.LF+m*.003+lost*.006);E.miT=Math.min(.45,.15+m*.025);E.tax=Math.min(.35,.2+m*.01);E.bond=E.r<.12?.75:.45;
+ if(E.infA>.4||E.L.liv<.65){E.miT-=.1;}if(E.sup<30)E.miT-=.05;
+ E.bomb=E.Air>25?.3:0;if(E.navy&&cities.some(c=>c.nat===G.en&&c.port))E.nav=seaCtl(1)<.5?.08:.04;E.bombT=m%3===0?'oil':'ind';E.subOn=m>5?.5:0;if(E.infA>.3)E.pc=true;E.ration=E.L.foodR<.9;E.womenOn=m>8;E.prop=1;E.pre=m>2&&E.gold>80?6:0;
+ const mine=ownCities(1);const pu=G.units.filter(u=>u.side===0);
+ for(let k=0;k<4;k++){const ty=E.L.oilR>.8&&R()<.3?'tank':R()<.2?'art':'inf',t=UT[ty],men=t.men*E.menPer;if(E.PP<t.cost||E.pool<men)break;
+  const f=mine.map(c=>({c,d:pu.length?Math.min(...pu.map(u=>hd(uTile(u),c.tile))):(c.cap?0:9)})).sort((a,b)=>a.d-b.d)[0];if(!f)break;
+  E.PP-=t.cost;E.pool-=men;G.train.push({side:1,type:ty,ci:f.c.i,ready:G.m+1});}}
+function aiMoves(S){const O=1-S,N=NN(S),E=N,eu=G.units.filter(u=>u.side===S&&(S===1||u.ally));eu.forEach(u=>{u.mv=UT[u.type].mv-(u.type==='tank'&&N.L.oilR<.5?1:0);u.moved=false;u.done=false;});
+ const sees=t=>tSide(t)===S||G.units.some(u=>u.side===S&&hd(uTile(u),t)<=3);
+ const pv=G.units.filter(u=>u.side===O&&sees(uTile(u)));
+ const myP=eu.reduce((a,u)=>a+attPow(u),0),thP=pv.reduce((a,u)=>a+attPow(u),0)+1;const atkMode=(S===0?myP/thP>1.1:myP/thP>(G.diff==='easy'?1.45:G.diff==='hard'?1.05:1.2))&&season(G.m)[1]>.8;
+ const guard=new Set();
+ for(const c of sideCities(S)){const ct=c.tile;if(!pv.some(p=>hd(uTile(p),ct)<=4)&&!c.cap)continue;const on=unitAt(ct);if(on&&on.side===S){if(eu.includes(on))guard.add(on);continue;}
+  const cand=eu.filter(u=>!guard.has(u)&&u.type==='inf'&&hd(uTile(u),ct)<=3).sort((a,b)=>hd(uTile(a),ct)-hd(uTile(b),ct))[0];if(cand){guard.add(cand);const rm=reach(cand);if(rm.get(ct))moveAlong(cand,ct);}}
+ const order=eu.slice().sort((a,b)=>(a.type==='art'?0:a.type==='tank'?1:2)-(b.type==='art'?0:b.type==='tank'?1:2));let landed=0;
+ for(const u of order){if(!G.units.includes(u)||u.mv<=0||G.over)continue;
+  const opts=attackOpts(u).filter(o=>sees(o.e?uTile(o.e):o.t));let pick=null,ps=0;
+  for(const o of opts){if(o.city!==undefined){const pr=predictCity(u,o.city),sc=pr.dd/(pr.da+5)*.8;if(atkMode&&sc>ps){ps=sc;pick=o;}continue;}const pr=predict(u,o.e),sc=pr.dd/(pr.da+5)*(o.e.hp<40?1.5:1);if((pr.s>=(atkMode?1.05:1.35)||o.e.hp<30)&&sc>ps){ps=sc;pick=o;}}
+  if(pick&&!(guard.has(u)&&pick.from!==uTile(u))){if(pick.city!==undefined)fightCity(u,pick.city,pick.from);else fight(u,pick.e,pick.from);continue;}
+  if(guard.has(u)){u.fort=Math.min(2,u.fort+1);continue;}
+  if(!G.link&&atkMode&&landed<1&&R()<.35&&u.type!=='art'){const lo=landOpts(u).filter(t=>tSide(t)===O&&!nbs(t).some(n=>{const o=unitAt(n);return o&&o.side===O;}));if(lo.length){const t=lo.sort((a,b)=>hd(a,uTile(u))-hd(b,uTile(u)))[0];if(land(u,t)){landed++;continue;}}}
+  const targets=atkMode?[...sideCities(O).map(c=>c.tile),...pv.map(uTile)]:sideCities(S).map(c=>c.tile);if(!targets.length)continue;
+  const here=uTile(u),tg=targets.sort((a,b)=>hd(here,a)-hd(here,b))[0];
+  if(!atkMode&&hd(here,tg)<=2){u.fort=Math.min(2,u.fort+1);continue;}
+  const rm=reach(u);let bt=null,bv=hd(here,tg)*10-TER[here.t].def*2;
+  for(const[t]of rm){if(t===here)continue;const thr=nbs(t).filter(n=>{const o=unitAt(n);return o&&o.side===O;}).length;const v=hd(t,tg)*10-TER[t.t].def*3+thr*(atkMode?2:8);if(v<bv){bv=v;bt=t;}}
+  if(bt)moveAlong(u,bt);else u.fort=Math.min(2,u.fort+1);}
+ if(S===1&&E.sup<15&&!G.peaceAsk&&!G.over){G.peaceAsk=true;G.peaceNow=true;}}
+
+
+/* ================= 外交 ================= */
+const NADJ=new Set();for(const t of tiles){if(!t.land||t.nat<0||t.nat>=100)continue;for(const n of nbl(t))if(n.nat>=0&&n.nat<100&&n.nat!==t.nat)NADJ.add(t.nat*100+n.nat);}
+const nearNat=(a,b)=>NADJ.has(a*100+b)||(capOf(a)&&capOf(b)&&hd(capOf(a).tile,capOf(b).tile)<=24);
+const hash=(a,b)=>{const x=Math.sin(a*12.9898+b*78.233+G.pn*3.7+G.en*1.3)*43758.5453;return x-Math.floor(x);};
+function initRel(){NAT.forEach((X,i)=>{if(i===G.pn||i===G.en)return;const r=G.rel[i];r.p=Math.round(-5+hash(i,1)*45-(nearNat(i,G.pn)?8:0)-15);r.e=Math.round(-5+hash(i,2)*45+(nearNat(i,G.en)?4:0)-5);});}
+const third=()=>NAT.filter(X=>X.i!==G.pn&&X.i!==G.en);
+const stance=i=>G.allyP.includes(i)?['味方で参戦','ok']:G.allyE.includes(i)?['敵側で参戦','bad']:G.rel[i].p-G.rel[i].e>25?['こちら寄り','ok']:G.rel[i].e-G.rel[i].p>25?['敵寄り','bad']:['中立',''];
+function joinWar(i,side,why){const L=side?G.allyE:G.allyP;if(L.includes(i)||sideOf(i)>=0)return;L.push(i);G.rel[i][side?'p':'e']=-100;dirty=true;G.link=landLinked();
+ const X=NAT[i],n=clamp(Math.round(X.n0*.6),2,10),mine=tiles.filter(t=>t.land&&own(t)===i&&TER[t.t].mv<99),opp=tiles.filter(t=>t.land&&tSide(t)===1-side);
+ const samp=opp.filter((t,k)=>k%Math.max(1,Math.floor(opp.length/80))===0);const sc=mine.map(t=>({t,d:samp.length?Math.min(...samp.map(o=>hd(t,o))):0})).sort((a,b)=>a.d-b.d);
+ let k=0;const cnt={inf:0,tank:0,art:0};for(const o of sc){if(k>=n)break;if(unitAt(o.t))continue;const ty=k%4===1?'tank':k%4===3?'art':'inf';cnt[ty]++;
+  G.units.push({id:G.uid++,side,type:ty,c:o.t.c,r:o.t.r,hp:100,mv:UT[ty].mv,fort:1,moved:false,done:false,face:0,name:`${X.n}軍 第${cnt[ty]}${UT[ty].full}`,sup:true,ally:true,nat:i});k++;}
+ news(`${X.n}が${side?NAT[G.en].n+'側で':'わが国の味方として'}参戦（${k}軍団）${why?'：'+why:''}`,side?'r':'b');
+ G.big=[`${X.n}が参戦`,`${why?why+'。':''}${X.n}が${side?NAT[G.en].n+'の側で':'わが国の味方として'}戦争に加わった。${X.n}の領土は${side?'敵':'味方'}の領土として扱われ、${k}個の軍団が${side?'あなたの国に向かってくる':'自動で戦う'}。`];
+ supplyCalc(0);supplyCalc(1);calcVis();}
+function allyOut(i){const s=G.allyP.includes(i)?0:1;G.allyP=G.allyP.filter(x=>x!==i);G.allyE=G.allyE.filter(x=>x!==i);G.units=G.units.filter(u=>!(u.ally&&u.nat===i));G.rel[i].p=s?-40:30;G.rel[i].e=s?30:-60;dirty=true;
+ news(`首都を失った${NAT[i].n}が戦争から離脱`,s?'b':'r');G.big=[`${NAT[i].n}が離脱`,`首都を失った${NAT[i].n}は降伏し、戦争から手を引いた。`];}
+function offer(o){if(G.offers.length<3&&!G.offers.some(x=>x.k===o.k&&x.i===o.i))G.offers.push(o);}
+function diploMonth(){const P=G.P,E=G.E,lostE=cities.filter(c=>c.nat===G.en&&G.cown[c.i]!==G.en).length,lostP=cities.filter(c=>c.nat===G.pn&&G.cown[c.i]!==G.pn).length;
+ for(const X of third()){const r=G.rel[X.i];if(sideOf(X.i)>=0){if(r.aid>0)r.aid--;continue;}
+  r.p=clamp(r.p-G.T*.02,-100,100);r.e=clamp(r.e+.25,-100,100);if(r.aid>0){r.aid--;P.gold+=8*Math.sqrt(X.k)+3;P.PP+=2*Math.sqrt(X.k);}if(r.oil>0)r.oil--;
+  // 敵側での介入
+  const d=r.e-r.p;if(d>45&&G.T>45&&G.allyE.length<3&&(nearNat(X.i,G.pn)||nearNat(X.i,G.en))&&R()<.02+(d-45)/500)joinWar(X.i,1,`${NAT[G.en].n}との関係と国際的な非難の高まりを理由に`);}
+ if(R()>.38||G.m<2)return;
+ const T3=third().filter(X=>sideOf(X.i)<0),pick=a=>a[Math.floor(R()*a.length)];const r=R();
+ if(r<.22&&G.m>3){ // 相手国からの停戦提案
+  if(E.sup<42||lostE>lostP)offer({k:'cease',i:G.en,gold:Math.round(40+lostE*25)});else if(lostP>0||P.sup<35)offer({k:'demand',i:G.en,gold:Math.round(60+lostP*30)});}
+ else if(r<.38&&G.m>8){const m=pick(T3.filter(X=>X.gdp>8&&G.rel[X.i].p>-10&&G.rel[X.i].e>-10));if(m)offer({k:'mediate',i:m.i});}
+ else if(r<.58){const c=pick(T3.filter(X=>G.rel[X.i].p>=25&&(nearNat(X.i,G.en)||X.gdp>30)));if(c)offer({k:'joinbuy',i:c.i,gold:Math.round(60+NAT[c.i].gdp*.8)});}
+ else if(r<.75){const c=pick(T3.filter(X=>G.rel[X.i].e-G.rel[X.i].p>15&&(nearNat(X.i,G.pn)||nearNat(X.i,G.en))));if(c)offer({k:'extort',i:c.i,gold:Math.round(40+NAT[c.i].gdp*.5)});}
+ else if(r<.9){const c=pick(T3.filter(X=>X.oilS>1.2&&G.rel[X.i].p>-25));if(c)offer({k:'oil',i:c.i,gold:Math.round(10+NAT[c.i].gdp*.1)});}
+ else{const c=pick(T3.filter(X=>G.rel[X.i].p>=35&&!G.acc.includes(X.i)&&nearNat(X.i,G.en)));if(c)offer({k:'access',i:c.i});}}
+function badge(i){return`<span class="badge" style="display:inline-grid;width:34px;height:34px;vertical-align:middle;margin-right:8px;background:rgb(${NATC[i].map(v=>Math.round(v*255+30)).join(',')})">${esc(NAT[i].ab)}</span>`;}
+function showOffer(o){if(o.k==='dom'){showDom(o);return;}const X=NAT[o.i],P=G.P,r=G.rel[o.i];let t='',body='',yes=null,yl='受け入れる',nl='断る',no=()=>{};
+ const done=()=>{closeOv();save();render();nextPopup();};
+ if(o.k==='cease'){t='停戦の提案';body=`${X.n}政府が停戦を申し入れてきた。占領した都市（${occupied(0)}）をあなたの国のものと認め、賠償金として外貨${o.gold}を支払うという。`;yes=()=>{P.gold+=o.gold;finish('peace',`${X.n}の停戦提案を受け入れ、賠償金${o.gold}を得た`);};no=()=>{P.mom+=1;news(`${X.n}の停戦提案を拒否`,'g');};}
+ else if(o.k==='demand'){t='降伏の勧告';body=`${X.n}が停戦の条件を示してきた。奪った都市をすべて返し、賠償金として外貨${o.gold}を支払え、という内容だ。受け入れれば戦争は終わるが、国民の評価は厳しい。`;yes=()=>{P.gold-=o.gold;cities.forEach(c=>{if(c.nat===G.en)G.cown[c.i]=G.en;});finish('peace',`${X.n}の条件をのんで停戦し、賠償金${o.gold}を支払った`);};no=()=>{P.mom+=2;news(`${X.n}の降伏勧告を拒否`,'g');};}
+ else if(o.k==='mediate'){t='第三国の仲介';body=`${X.n}が両国の仲介を申し出た。いまの前線のまま停戦しよう、という提案だ。受け入れれば戦争は終わり、${X.n}との関係が良くなる。`;yes=()=>{finish('peace',`${X.n}の仲介で、いまの前線のまま停戦した`);};no=()=>{r.p-=6;news(`${X.n}の仲介を拒否`,'r');};}
+ else if(o.k==='joinbuy'){t='参戦の申し出';body=`${X.n}が「外貨${o.gold}の支援があれば、あなたの国の側で参戦する」と持ちかけてきた。${X.n}の軍が味方として戦い、${X.n}の領土も通れるようになる。ただし国際的な緊張は高まる。`;yes=()=>{if(P.gold<o.gold){showOv('外貨が足りない',`<p>外貨が${o.gold}必要です。</p>`,[['閉じる',done]]);return false;}P.gold-=o.gold;G.T+=6;joinWar(o.i,0,'見返りの支援を受けて');};no=()=>{r.p-=3;};}
+ else if(o.k==='extort'){t='中立の見返り';body=`${X.n}が「外貨${o.gold}を払わなければ、${NAT[G.en].n}の側で参戦する」と迫ってきた。払えば${X.n}は中立を守る。断れば参戦するおそれがある。`;yl='支払う';nl='拒否する';yes=()=>{if(P.gold<o.gold){showOv('外貨が足りない',`<p>外貨が${o.gold}必要です。</p>`,[['閉じる',done]]);return false;}P.gold-=o.gold;r.e-=30;r.p+=10;news(`${X.n}に外貨${o.gold}を支払い、中立を約束させた`,'g');};no=()=>{if(R()<.5&&G.allyE.length<3)joinWar(o.i,1,'要求を拒否されたため');else{r.p-=10;news(`${X.n}の要求を拒否した`,'g');}};}
+ else if(o.k==='oil'){t='石油取引の提案';body=`${X.n}が石油の優先供給を持ちかけてきた。手付けとして外貨${o.gold}を払えば、6か月のあいだ石油の輸入上限が大きく増える。`;yes=()=>{if(P.gold<o.gold){showOv('外貨が足りない',`<p>外貨が${o.gold}必要です。</p>`,[['閉じる',done]]);return false;}P.gold-=o.gold;r.oil=6;r.p+=5;news(`${X.n}と石油取引を結んだ（6か月）`,'b');};no=()=>{};}
+ else if(o.k==='access'){t='通行許可の申し出';body=`${X.n}が、あなたの国の軍に領土の通行を認めると申し出てきた。${X.n}の領土を通って${NAT[G.en].n}を攻められるようになるが、${X.n}は${NAT[G.en].n}から恨まれる。`;yes=()=>{G.acc.push(o.i);r.e-=20;dirty=true;news(`${X.n}が軍の通行を許可`,'b');};no=()=>{};}
+ showOv(t,`<p style="margin-top:0">${badge(o.i)}<b>${esc(X.n)}</b> <span class="hint">関係 ${f0(r.p)}</span></p><p style="line-height:1.8">${body}</p><p class="hint">外交交渉 ── この物語はフィクションです</p>`,[[yl,()=>{if(yes()===false)return;done();}],[nl,()=>{no();done();}]]);}
+function dipAct(i,k){const X=NAT[i],r=G.rel[i],P=G.P;let msg='';
+ if(r.cd===G.m&&k!=='war'){showOv('今月はもう交渉した',`<p>${esc(X.n)}とは来月また交渉できる。</p>`);return;}
+ if(k==='gift'){if(P.gold<25){showOv('外貨が足りない','<p>経済協力には外貨25が必要です。</p>');return;}P.gold-=25;const d=Math.round(10*(1-Math.max(0,r.p)/120));r.p+=d;r.cd=G.m;msg=`${X.n}へ経済協力を行った（関係 +${d}）`;}
+ else if(k==='aid'){r.cd=G.m;if(r.p>=40&&R()<.85){r.aid=6;r.p-=4;msg=`${X.n}が6か月間の支援（外貨と物資）を約束した`;}else{r.p-=3;msg=`${X.n}は支援の要請を断った`;}}
+ else if(k==='acc'){r.cd=G.m;if(r.p>=50&&R()<.8){G.acc.push(i);r.e-=20;dirty=true;msg=`${X.n}が軍の通行を許可した`;}else{r.p-=4;msg=`${X.n}は通行を認めなかった`;}}
+ else if(k==='war'){const ch=joinChance(i);r.cd=G.m;if(R()<ch){joinWar(i,0,'あなたの要請に応えて');save();render();nextPopup();return;}r.p-=6;msg=`${X.n}は参戦を断った`;}
+ else if(k==='neu'){if(P.gold<40){showOv('外貨が足りない','<p>中立化工作には外貨40が必要です。</p>');return;}P.gold-=40;r.e-=15;r.cd=G.m;msg=`${X.n}への中立化工作を行った（敵との関係 −15）`;}
+ news(msg,'g');save();showOv('外交の結果',`<p>${esc(msg)}</p>`);sheetBody();kpi();}
+function airOk(e){if(airLeft()<=0||G.over||G.P.Air*(1-G.P.bomb)<4)return false;const t=uTile(e);return G.units.some(u=>u.side===0&&hd(uTile(u),t)<=10)||sideCities(0).some(c=>hd(c.tile,t)<=10);}
+function joinChance(i){const r=G.rel[i],E=G.E;return clamp((r.p-55)/45+(E.sup<35?.15:0)-(nearNat(i,G.en)?.05:0)-(G.T>60?.1:0),0,.9);}
+function dipTab(B){const P=G.P,list=third().map(X=>({X,s:(sideOf(X.i)>=0?100:0)+(nearNat(X.i,G.en)?40:0)+(nearNat(X.i,G.pn)?30:0)+Math.min(30,X.gdp/5)})).sort((a,b)=>b.s-a.s);
+ const chips=(L,c)=>L.length?L.map(i=>`<span class="pill" style="color:${c};border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin:2px;display:inline-block">${esc(NAT[i].n)}</span>`).join(''):'<span class="hint">なし</span>';
+ B.innerHTML=`<div class="box"><h3>陣営</h3><p class="hint" style="margin:2px 0">味方：${chips(G.allyP,'#8fc0ff')}</p><p class="hint" style="margin:2px 0">敵側：${chips(G.allyE,'#ff8e7d')}</p><p class="hint" style="margin:2px 0">通行許可：${chips(G.acc,'#cfd3c8')}</p>
+ <p class="hint">関係が良い国には支援や参戦を頼める。敵と関係が深い国は、国際的な非難が高まると敵側で参戦することがある。毎月、各国から交渉が持ちかけられることもある。</p>
+ <div class="row"><button id="peace"${G.over||G.m<3?' disabled':''}>${esc(NAT[G.en].n)}に講和を打診する</button></div></div>
+ <div class="box"><h3>各国との関係</h3><p class="hint" style="margin-top:0">青＝あなたの国との関係、赤＝${esc(NAT[G.en].n)}との関係（−100〜100）。国をタップすると交渉できる。</p>
+ ${list.map(({X})=>{const r=G.rel[X.i],st=stance(X.i),op=G.dipOpen===X.i,inWar=sideOf(X.i)>=0;
+  return`<div style="border-top:1px solid var(--line);padding:8px 0"><button data-dn="${X.i}" style="width:100%;display:flex;align-items:center;gap:8px;text-align:left;background:transparent;border:0;padding:0;min-height:44px">${badge(X.i)}<span style="flex:1"><b>${esc(X.n)}</b> <small class="${st[1]}">${st[0]}</small>${nearNat(X.i,G.en)?' <small class="hint">敵の隣国</small>':''}<span style="display:flex;gap:6px;margin-top:3px"><span style="flex:1">${meter((r.p+100)/200,'#6ea6e0')}</span><span style="flex:1">${meter((r.e+100)/200,'#ef7d6d')}</span></span></span><span class="hint" style="min-width:56px;text-align:right">${f0(r.p)} / ${f0(r.e)}</span></button>
+  ${op&&!inWar&&!G.over?`<div class="row"><button data-da="gift">経済協力（外貨25）</button><button data-da="aid"${r.p<40?' disabled':''}>支援を要請${r.p<40?'（関係40〜）':''}</button><button data-da="acc"${r.p<50||G.acc.includes(X.i)?' disabled':''}>通行許可を要請${r.p<50?'（関係50〜）':''}</button><button data-da="war" class="pri"${r.p<55?' disabled':''}>参戦を要請（見込み${pc(joinChance(X.i))}）</button>${r.e>r.p?'<button data-da="neu">中立化工作（外貨40）</button>':''}</div>${r.aid>0?`<p class="hint">支援を受けている（あと${r.aid}か月）</p>`:''}${r.oil>0?`<p class="hint">石油取引中（あと${r.oil}か月）</p>`:''}`:''}
+  ${op&&inWar?`<p class="hint">${G.allyP.includes(X.i)?'味方として戦っている。':'敵側で戦っている。首都を落とせば離脱する。'}</p>`:''}</div>`;}).join('')}</div>`;
+ B.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dn;G.dipOpen=G.dipOpen===i?null:i;sheetBody();});
+ B.querySelectorAll('[data-da]').forEach(b=>b.onclick=()=>dipAct(G.dipOpen,b.dataset.da));
+ $('peace').onclick=()=>{$('sheet').style.display='none';askPeace();};}
+
+/* ================= 政治 ================= */
+function politics(N){const side=N.side;N.fac=N.fac||{mil:62,biz:60};N.cd=N.cd||{};const F=N.fac,L=N.L;
+ const milT=50+(N.mi-.2)*70+(soldiers(N)/N.S0-1)*6+N.mom*1.5+(N.martial?8:0)-(G.peaceTalk&&side===0?6:0);
+ const bizT=58-(N.tax-.2)*120-Math.max(0,N.infA)*45+(L.liv-1)*25-(side===0&&G.sanc?15:0)-(N.martial?10:0)-(N.press?5:0)+(N.gold>300?5:0);
+ F.mil=clamp(F.mil+(milT-F.mil)*.25,0,100);F.biz=clamp(F.biz+(bizT-F.biz)*.25,0,100);
+ if(F.biz<25){N.gold-=8;N.r+=.01;if(side===0)news('財界の不信で資本が国外へ流出（外貨−8）','r');}
+ if(F.biz>70)N.r=Math.max(.02,N.r-.005);
+ N.milQ=F.mil>70?1.05:F.mil<25?.93:1;
+ if(N.martial)N.strike=0;if(N.press&&side===0)G.T+=.5;if(N.martial&&side===0)G.T+=1;
+ if(side===0){if(F.mil<12)N.lowMil=(N.lowMil||0)+1;else N.lowMil=0;
+  if(N.lowMil>=2&&!G.over)finish('lose','軍部のクーデターで政権が倒れた。新政権は停戦を選んだ');
+  else if(F.mil<25&&R()<.5)offer({k:'dom',id:'coup',i:G.pn});}}
+const DOM={
+ demo:{t:'反戦デモが広がる',b:N=>`首都で数万人規模の反戦デモが起きた。「息子を返せ」と書かれた横断幕が並ぶ。支持率は${f0(N.sup)}%。`,o:[['機動隊で鎮圧する',N=>{N.sup-=3;G.T+=4;N.fac.mil+=5;N.weary-=4;return'デモは鎮圧されたが、各国が人権問題として非難した';}],['デモを容認し対話する',N=>{N.sup+=2;N.fac.mil-=6;N.weary-=6;return'政府は対話に応じ、市民の不満はやや和らいだ';}]]},
+ milreq:{t:'軍部が増員を要求',b:N=>`参謀本部が「前線の兵が足りない」として動員の拡大を求めてきた。軍部の満足度は${f0(N.fac.mil)}。`,o:[['要求を受け入れる',N=>{N.mobT+=.006;N.fac.mil+=10;N.fac.biz-=5;N.sup-=2;return'動員目標を引き上げた。工場の人手は減る';}],['要求を退ける',N=>{N.fac.mil-=10;return'軍部は不満を募らせている';}]]},
+ biztax:{t:'財界が減税を要求',b:N=>`経済団体が「重税と物価高で企業がもたない」と減税を求めた。財界の満足度は${f0(N.fac.biz)}。`,o:[['税率を3%下げる',N=>{N.tax=Math.max(.1,N.tax-.03);N.fac.biz+=10;return'減税で財界は歓迎したが、赤字は増える';}],['戦時中だとして拒否する',N=>{N.fac.biz-=10;return'財界の不満が高まった';}]]},
+ noconf:{t:'野党が内閣不信任案を提出',b:N=>`戦争指導への批判が強まり、野党が不信任案を出した。支持率は${f0(N.sup)}%。`,o:[['解散して総選挙で信を問う',N=>{const v=N.sup+R()*24-10;if(v<30){finish('lose','総選挙で与党が大敗し、政権交代。新政権は停戦を選んだ');return'';}N.sup+=6;N.mom+=4;return`総選挙で与党が勝利（得票の目安${f0(v)}%）。政権の基盤が固まった`;}],['数の力で否決する',N=>{N.sup-=5;N.fac.mil+=4;G.T+=1;return'不信任案は否決されたが、強引な国会運営に批判が集まった';}]]},
+ spy:{t:'敵のスパイ網を摘発',b:N=>`防諜機関が${NAT[G.en].n}のスパイ網を突き止めた。`,o:[['公表して国民を引き締める',N=>{N.sup+=3;N.mom+=2;return'国民の結束が強まった';}],['泳がせて偽情報を流す',N=>{G.goodIntel=G.m+6;return'今後6か月、敵の情報の精度が上がる';}]]},
+ weapon:{t:'新兵器の開発計画',b:N=>`技術者たちが新型兵器の開発計画を持ち込んできた。生産力30を投じれば、全部隊の性能が上がる見込みだ。`,o:[['開発に投資する',N=>{if(N.PP<30)return'生産力が足りず、計画は見送られた';N.PP-=30;N.q*=1.05;N.fac.mil+=5;return'新兵器の配備が始まった（戦闘力+5%）';}],['見送る',N=>'計画は見送られた']]},
+ hoard:{t:'生活物資の買い占め騒動',b:N=>`物価の上昇（年率${pc(N.infA)}）を受け、米や燃料の買い占めが起きている。`,o:[['価格統制を始める',N=>{N.pc=true;N.sup+=2;return'価格統制を始めた。闇市には注意が必要だ';}],['市場に任せる',N=>{N.inf+=.01;N.fac.biz+=4;N.sup-=3;return'物価はさらに上がった';}]]},
+ hero:{t:'前線で大きな戦果',b:N=>`わが軍が敵に大きな打撃を与えた。新聞各社が号外を準備している。`,o:[['大々的に宣伝する',N=>{N.sup+=5;N.mom+=3;G.T+=2;return'国中が戦勝に沸いた';}],['控えめに伝える',N=>{N.fac.biz+=3;return'冷静な報道で国際的な評価が保たれた';}]]},
+ coup:{t:'軍部にクーデターの動き',b:N=>`政府の戦争指導に不満を持つ将校たちが不穏な動きを見せている。軍部の満足度は${f0(N.fac.mil)}。このまま放置すれば政権が倒される。`,o:[['軍の要求をのむ（軍需+10%、動員拡大）',N=>{N.miT=Math.min(.75,N.miT+.1);N.mobT+=.008;N.fac.mil+=20;N.fac.biz-=8;return'軍部は矛を収めた';}],['首謀者を粛清する',N=>{N.fac.mil+=8;N.q*=.95;N.sup-=4;return'粛清で将校が減り、軍の戦闘力が落ちた';}]]}
+};
+function domMonth(){const P=G.P;if(R()>.42||G.m<1)return;const c=[];
+ if(P.sup<55)c.push('demo');if(P.fac.mil<55)c.push('milreq');if(P.fac.biz<50||P.tax>.28)c.push('biztax');if(P.sup<40)c.push('noconf');c.push('spy','weapon');if(P.infA>.2)c.push('hoard');if(G.battles.some(b=>b.ok&&b.side===0&&/壊滅/.test(b.t)))c.push('hero');
+ const id=c[Math.floor(R()*c.length)];offer({k:'dom',id,i:G.pn});}
+function showDom(o){const P=G.P,D=DOM[o.id];showOv(D.t,`<p style="margin-top:0" class="hint">国内情勢 ── ${esc(NAT[G.pn].n)}政府への報告</p><p style="line-height:1.8">${esc(D.b(P))}</p><div class="dgrid" style="margin:10px 0"><div>支持率<b>${f0(P.sup)}%</b></div><div>軍部<b>${f0(P.fac.mil)}</b></div><div>財界<b>${f0(P.fac.biz)}</b></div></div>`,
+ D.o.map(([l,fn])=>[l,()=>{const msg=fn(P);P.sup=clamp(P.sup,0,100);P.fac.mil=clamp(P.fac.mil,0,100);P.fac.biz=clamp(P.fac.biz,0,100);if(msg)news(`${D.t}：${msg}`,'g');closeOv();save();render();if(!G.over){if(msg)showOv('決定',`<p>${esc(msg)}</p>`,[['閉じる',()=>{closeOv();nextPopup();}]]);}}]));}
+function polTab(B){const P=G.P,F=P.fac,cd=P.cd;const can=(k,n)=>G.m-(cd[k]??-99)>=n;
+ const g=(l,v,d)=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-weight:700"><span>${l}</span><span class="${v>=60?'ok':v<30?'bad':'wn'}">${f0(v)}</span></div>${meter(v/100,v>=60?'#7fd09a':v<30?'#ef7d6d':'#e9b04f')}<p class="hint" style="margin:2px 0 0">${d}</p></div>`;
+ B.innerHTML=`<div class="g2"><div class="box"><h3>国内の勢力</h3>
+ ${g('国民（支持率）',P.sup,'生活水準・物価・死傷者・戦果で変わる。10を切り続けると政権崩壊')}
+ ${g('軍部',F.mil,'軍需転換・動員・戦果で上がる。25未満でクーデターの動き、12未満が続くと政権が倒される。70超で軍の士気が上がる')}
+ ${g('財界',F.biz,'税・物価・生活水準・制裁で変わる。25未満で資本が国外に逃げる。70超で国債が安く売れる')}</div>
+ <div class="box"><h3>政治の決断</h3>
+ <div class="row">${[['speech','国民への演説',3,'支持率+4'],['medal','軍への勲章授与',4,'軍部+10・外貨−10'],['bizmeet','財界との会合',4,'財界+10・軍部−3'],['reshuf','内閣改造',12,'全勢力+6・支持+3']].map(([k,l,n,d])=>`<button data-pa="${k}" ${!can(k,n)||G.over?'disabled':''} style="flex:1 1 45%;white-space:normal;min-height:56px">${l}<br><small style="font-weight:400;opacity:.75">${d}${can(k,n)?'':`（あと${n-(G.m-cd[k])}か月）`}</small></button>`).join('')}</div>
+ <div class="row" style="margin-top:12px">${tg('press',P.press,'報道統制：実施中','報道統制：しない')}${tg('martial',P.martial,'戒厳令：発令中','戒厳令：出さない')}</div>
+ <p class="hint">報道統制は厭戦気分の広がりを抑えるが、財界と国際社会の評価が下がる。戒厳令はストライキを止め軍部が喜ぶが、財界が離れ、国際的な非難が毎月高まる。</p></div></div>`;
+ B.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{const k=b.dataset.pa;cd[k]=G.m;let m='';
+  if(k==='speech'){const d=Math.max(1,4-P.speeches*.5);P.speeches=(P.speeches||0)+1;P.sup+=d;m=`国民に向けて演説した（支持率+${f1(d)}）`;}
+  else if(k==='medal'){P.fac.mil+=10;P.gold-=10;m='前線の将兵に勲章を授与した（軍部+10）';}
+  else if(k==='bizmeet'){P.fac.biz+=10;P.fac.mil-=3;m='財界の代表と会合を持った（財界+10）';}
+  else{P.fac.mil+=6;P.fac.biz+=6;P.sup+=3;m='内閣を改造し、新しい顔ぶれで戦争指導にあたる';}
+  P.sup=clamp(P.sup,0,100);P.fac.mil=clamp(P.fac.mil,0,100);P.fac.biz=clamp(P.fac.biz,0,100);news(m,'g');save();showOv('決定',`<p>${esc(m)}</p>`);sheetBody();kpi();});
+ for(const k of['press','martial'])$(k).onclick=()=>{P[k]=!P[k];news(k==='press'?(P[k]?'報道統制を開始':'報道統制を解除'):(P[k]?'戒厳令を発令':'戒厳令を解除'),'g');save();sheetBody();};}
+
+/* ================= 新聞 ================= */
+function paper(){const P=G.P,E=G.E,r=G.rep,I=G.intel,EN=NAT[G.en].n,PN=NAT[G.pn].n,a=r.before,b=r.after;
+ const caps=r.news.filter(n=>/を占領|を奪還/.test(n.t)),lost=r.news.filter(n=>/を敵に奪われた/.test(n.t)),joins=r.news.filter(n=>/参戦/.test(n.t));
+ const bigB=r.battles.filter(x=>/壊滅/.test(x.t));
+ let head,sub;
+ if(lost.length){head=`${lost[0].t.split('（')[0].replace('を敵に奪われた','')}陥落`;sub=`${EN}軍の攻勢続く　政府は奪還を誓う`;}
+ else if(caps.length){head=`${caps[0].t.split('（')[0]}を占領`;sub=`わが軍、${EN}領内へ前進　国民は歓呼`;}
+ else if(joins.length){head=joins[0].t.split('（')[0];sub='戦争は新たな局面へ';}
+ else if(r.news.some(n=>/経済制裁を発動/.test(n.t))){head='国際社会が経済制裁';sub='石油と鉄鋼の輸入が激減へ';}
+ else if(bigB.length){head=`${EN}軍の部隊を撃破`;sub='前線で激しい攻防';}
+ else if(P.infA>.4){head=`物価高騰 年率${pc(P.infA)}`;sub='家計を直撃、政府に対策求める声';}
+ else if(r.battles.length){head='前線で激しい攻防';sub=`両軍とも決め手を欠く　${r.battles.length}か所で戦闘`;}
+ else{head='戦線は膠着';sub='嵐の前の静けさか';}
+ const lead=`【${dateTxt(G.m-1)}】${PN}政府は、${EN}との戦争が${G.m}か月目に入ったと発表した。${caps.length?`今月、わが軍は${caps.map(n=>n.t.split('を')[0]).join('、')}を占領した。`:''}${lost.length?`一方、${lost.map(n=>n.t.split('を')[0]).join('、')}が敵の手に落ちた。`:''}政府の支持率は${f0(P.sup)}%と${b.sup>=a.sup?'前月を上回った':'前月を下回った'}。`;
+ const bt=r.battles.slice(0,4).map(x=>`<li>${esc(x.t.replace(/（.*?）/,'').split('：')[0])}${/支配下|降伏|降下|上陸/.test(x.t)?'':x.ok?'。わが方が優勢':'。わが方に損害'}</li>`).join('')||'<li>目立った戦闘はなかった</li>';
+ const es=[];const isup=G.goodIntel>G.m?E.sup:I.sup,ioil=G.goodIntel>G.m?E.L.oilR:I.oil;
+ if(isup<20)es.push(`首都で大規模な反戦デモ。${EN}政権の求心力は急速に低下しているもようだ`);else if(isup<40)es.push(`相次ぐ損害と物価高で、${EN}国民の不満が高まっている`);else es.push(`${EN}国内では政府への支持がなお根強く、徹底抗戦の声が強い`);
+ if(ioil<.7)es.push('燃料不足で戦車部隊の動きが鈍っているとの情報がある');
+ if(I.inf>.3)es.push(`${EN}の通貨は値下がりが続き、闇市が広がっている`);
+ if(E.mobT>E.S0*1.6/E.LF)es.push('新たな動員令で、多くの若者が前線に送られている');
+ if(G.allyE.length)es.push(`${G.allyE.map(i=>NAT[i].n).join('・')}の参戦で、${EN}の士気は持ち直した`);
+ if(E.L.foodR<.9)es.push('配給の量が減らされ、食料の行列が目立つ');
+ const ds=[];const F=P.fac||{mil:60,biz:60};
+ ds.push(F.mil>70?'軍部は政府の戦争指導を高く評価している':F.mil<30?'軍部内で政府への不満がくすぶっている':'軍部と政府の関係はおおむね安定している');
+ ds.push(F.biz<30?'財界からは重税と物価高への悲鳴が上がる':F.biz>70?'財界は戦時景気を歓迎している':'財界は先行きを慎重に見守っている');
+ if(P.ration)ds.push('配給制のもと、食料と燃料の行列が日常の光景になった');if(P.martial)ds.push('戒厳令下、夜間の外出が禁じられている');if(P.press)ds.push('政府の報道統制により、前線の詳しい状況は伝えられていない');
+ if(P.strike>0&&!P.martial)ds.push('工場や鉱山でストライキが起き、生産が落ちている');if(P.L.foodR<.9)ds.push('食料が不足し、配給を求める声が強まっている');
+ const ec=`実質GDP ${f0(P.L.Y)}（開戦時=100）、物価は年率${pc(P.infA)}で${P.infA>.1?'上昇':'安定'}。国債利回りは${f1(P.r*100)}%、外貨準備は${f0(P.gold)}。石油の充足率は${pc(P.L.oilR)}。`;
+ const intl=`国際社会の緊張度は${f0(G.T)}。${G.sanc?'経済制裁が続いている。':''}${G.allyP.length?`${G.allyP.map(i=>NAT[i].n).join('・')}がわが国の側で戦っている。`:''}${G.offers.length?`各国から${G.offers.length}件の交渉が届いている。`:''}`;
+ const edi=P.sup<35?'政府は戦争の目的と見通しを国民に率直に語るべきだ。犠牲に見合う成果は何か、問われている。':P.sup>60?'勝利への道はなお険しい。慢心せず、国民生活への目配りを忘れてはならない。':'長期戦の様相が濃い。財政と国民生活を守りながら戦う知恵が求められる。';
+ const no=G.m;
+ return`<div class="paper"><div class="mast"><div class="mt">${esc(PN)}日報</div><div class="md">第${no}号　${dateTxt(G.m-1)}　<span>架空の新聞です</span></div></div>
+ <div class="pg"><div class="vh"><span>${esc(head)}</span></div><div class="pm"><div class="sh">${esc(sub)}</div><p class="ld">${esc(lead)}</p>
+ <div class="cols"><section><h4>戦況</h4><ul>${bt}</ul></section><section><h4>${esc(EN)}の情勢（特派員）</h4><p>${es.map(esc).join('。')}。</p></section>
+ <section><h4>国内</h4><p>${ds.map(esc).join('。')}。支持率${f0(P.sup)}%（${b.sup>=a.sup?'▲':'▼'}）、軍部${f0(F.mil)}、財界${f0(F.biz)}。</p></section><section><h4>経済</h4><p>${esc(ec)}</p></section>
+ <section><h4>国際</h4><p>${esc(intl)}</p></section><section class="ed"><h4>社説</h4><p>${esc(edi)}</p></section></div></div></div>
+ <div class="pf">この新聞はゲームの中の架空のものです。実在の国家・人物・報道機関とは関係ありません。</div></div>`;}
+function detailReport(){const r=G.rep;const a=r.before,b=r.after;
+ const ch=(l,x,y,fmt,good)=>{const d=y-x,up=d>0,c=Math.abs(d)<1e-3?'':((up===good)?'ok':'bad');return`<div>${l}<b>${fmt(y)} <span class="${c}" style="font-size:12px">${Math.abs(d)<1e-3?'→':up?'▲':'▼'}</span></b></div>`;};
+ const bl=r.battles.length?`<ul class="rep">${r.battles.slice(0,12).map(x=>`<li style="color:${x.ok?'#a9cdfa':'#f4a597'}">${esc(x.t)}</li>`).join('')}</ul>`:'<p class="hint">大きな戦闘はなかった。</p>';
+ showOv(`${dateTxt(G.m-1)}の報告`,`<h2>戦闘の記録</h2>${bl}<h2>国内の数字</h2><div class="chg">${ch('支持率',a.sup,b.sup,v=>f0(v)+'%',true)}${ch('インフレ',a.inf,b.inf,pc,false)}${ch('外貨',a.gold,b.gold,f0,true)}${ch('石油充足',a.oil,b.oil,pc,true)}${ch('生産力',a.PP,b.PP,f0,true)}${ch('自国の都市',a.cities,b.cities,f0,true)}</div><h2>今月の助言</h2><ul class="rep">${tips().slice(0,3).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`,[['今月の指揮へ',()=>{closeOv();nextPopup();}]]);}
+
+/* ================= 軍事の追加 ================= */
+const vet=u=>(u.xp??30)>=70?1.15:(u.xp??30)>=30?1:.9;
+const vetName=u=>(u.xp??30)>=70?'精鋭':(u.xp??30)>=30?'熟練':'新兵';
+const orgF=u=>.5+.5*Math.min(1,(u.org??100)/60);
+function airLeft(){const P=G.P;return Math.min(3,1+Math.floor(P.Air*(1-P.bomb)/25))-(G.airUsed||0);}
+function airStrike(e,side){const A=NN(side),B=NN(1-side),pw=A.Air*(1-A.bomb);if(pw<4)return false;const cost=2+B.Air/(A.Air+1)*2;A.Air=Math.max(0,A.Air-cost);
+ const dmg=Math.round((8+R()*12)*clamp(pw/(pw+B.Air*.5+3),.4,1.3));e.hp-=dmg;e.org=Math.max(0,(e.org??100)-20);const t=uTile(e);airStrikeFx(t.x,t.z,TER[t.t].h,side);
+ fxs.push({x:t.x,z:t.z,y:TER[t.t].h,s:'−'+dmg,c:'#ffb36b',l:1.6,start:NOW+1.4});
+ const msg=`${side?'敵の':''}航空隊が${side?'':'敵の'}${e.name}を空爆：戦力−${dmg}`;G.battles.push({side,t:msg,ok:side===0});
+ if(e.hp<=12){e.hp=0;addGhost(e);G.units=G.units.filter(x=>x!==e);G.battles.push({side,t:`${e.name}は空爆で壊滅`,ok:side===0});}return true;}
+function dropOpts(u){if(u.type!=='para'||u.moved||u.done||u.mv<UT.para.mv)return[];const t0=uTile(u);return tiles.filter(t=>t.land&&!unitAt(t)&&passable(t,0)&&!cityBlocked(t,0)&&hd(t,t0)<=9&&hd(t,t0)>1);}
+function paraDrop(u,t){u.c=t.c;u.r=t.r;u.mv=0;u.moved=true;u.done=true;u.fort=0;u.org=Math.max(0,(u.org??100)-20);u.drop=NOW;
+ if(t.city>=0&&sideOf(G.cown[t.city])===1)capture(t.city,0);G.battles.push({side:0,t:`${u.name}が${placeName(t)}に降下`,ok:true});dirty=true;}
+
+/* ================= 三軍の戦力 ================= */
+const EQ={inf:{t:20,g:140},tank:{t:380,g:70},art:{t:0,g:480},para:{t:0,g:30}};
+const SHIP={cv:{n:'空母',p:8,c:16},bb:{n:'戦艦',p:5,c:12},ca:{n:'巡洋艦',p:2,c:5},dd:{n:'駆逐艦',p:1,c:2}};
+const SHIPROT=['dd','dd','ca','dd','cv','dd','ca','bb'];
+function initForces(N){const C=NAT[N.cid],coast=cities.some(c=>c.nat===N.cid&&c.port);const base=coast?C.mil*Math.pow(C.gdp,.35)/3:0;
+ N.navy={cv:Math.round(base*.15),bb:Math.round(base*.2),ca:Math.round(base*.6),dd:Math.round(base*2.2)};N.navPts=0;N.nav=coast?.05:0;N.rot=0;
+ N.Air=4+3*C.mil;N.Sub=coast?C.mil*1.2:0;N.bmbR=.3;if(!coast){N.sub=0;}N.navLost={};N.navSunk={};}
+const NP=N=>N.navy?N.navy.cv*8+N.navy.bb*5+N.navy.ca*2+N.navy.dd:0;
+const seaCtl=side=>{const a=NP(NN(side)),b=NP(NN(1-side));return a+b<=0?.5:a/(a+b);};
+function forces(N){const ar={men:soldiers(N),tanks:0,guns:0,corps:0},eqS=N.menPer/8;
+ for(const u of G.units){if(u.side!==N.side||u.ally)continue;const e=EQ[u.type];ar.tanks+=e.t*u.hp/100*eqS;ar.guns+=e.g*u.hp/100*eqS;ar.corps++;}
+ const sc=25*N.kPP,air={ftr:N.Air*(1-(N.bmbR??.3))*sc,bmb:N.Air*(N.bmbR??.3)*sc*.6,trn:N.Air*.1*sc*.5};
+ const nv=Object.assign({ss:N.Sub*N.kPP*2},N.navy||{cv:0,bb:0,ca:0,dd:0});return{ar,air,nv};}
+function navyBuild(N,Mm){if(!N.navy||N.nav<=0)return;N.navPts+=Mm*N.nav*.3*N.kPP;let g=0;while(g++<20){const k=SHIPROT[N.rot%SHIPROT.length];if(N.navPts<SHIP[k].c)break;N.navPts-=SHIP[k].c;N.navy[k]++;N.rot++;}}
+function navalClash(){const P=G.P,E=G.E,a=NP(P),b=NP(E);if(a<=0||b<=0)return;const hot=G.landedThis||!G.link||P.subOn>0||E.subOn>0;if(!hot&&R()>.25)return;
+ const lose=(N,ratio)=>{const out={};let n=Math.round((1+R()*2)*ratio*(.6+R()*.8));while(n-->0){const pool=['dd','dd','dd','ca','ca','bb','cv'].filter(k=>N.navy[k]>0);if(!pool.length)break;const k=pool[Math.floor(R()*pool.length)];N.navy[k]--;out[k]=(out[k]||0)+1;}return out;};
+ const lp=lose(P,b/(a+b)*1.6),le=lose(E,a/(a+b)*1.6),txt=o=>Object.entries(o).map(([k,v])=>`${SHIP[k].n}${v}隻`).join('・')||'なし';
+ const sea=nearSea();G.navalLog={lp,le,sea};const m=`海戦（${sea}）：わが方の損失 ${txt(lp)}／敵の損失 ${txt(le)}`;news(m,Object.keys(le).length>=Object.keys(lp).length?'b':'r');G.battles.push({side:0,t:m,ok:Object.keys(le).length>=Object.keys(lp).length});}
+function nearSea(){const c=capOf(G.en);const lat=c.lat,lon=c.lon;return`${NAT[G.en].n}${lat>0?'北':'南'}方の海域`;}
+function milTab(B){const P=G.P,E=G.E,fp=forces(P),fe=forces(E),gi=G.goodIntel>G.m,ns=v=>gi?v:v*(.85+((G.m*7919+Math.round(v))%30)/100);
+ const n0=v=>f0(v),row=(l,a,b,u)=>`<tr><td>${l}</td><td>${n0(a)}${u}</td><td>約${n0(ns(b))}${u}</td></tr>`,sc=seaCtl(0);
+ B.innerHTML=`<div class="g2"><div class="box"><h3>陸軍</h3><table><tr><th></th><th>${esc(NAT[G.pn].n)}</th><th>${esc(NAT[G.en].n)}（推定）</th></tr>${row('兵員',fp.ar.men,fe.ar.men,'万人')}${row('軍団',fp.ar.corps,fe.ar.corps,'')}${row('戦車',fp.ar.tanks,fe.ar.tanks,'両')}${row('火砲',fp.ar.guns,fe.ar.guns,'門')}${row('予備兵',P.pool,E.pool,'万人')}</table>
+ <p class="hint">戦車と火砲は各軍団の戦力（%）に比例して減る。新しい軍団は都市で編成する。</p></div>
+ <div class="box"><h3>空軍</h3><table><tr><th></th><th>自国</th><th>相手（推定）</th></tr>${row('戦闘機',fp.air.ftr,fe.air.ftr,'機')}${row('爆撃機',fp.air.bmb,fe.air.bmb,'機')}${row('輸送機',fp.air.trn,fe.air.trn,'機')}</table>
+ ${sl('air','空軍への生産配分',Math.round(P.air*100),0,50,5,v=>v+'%','軍需生産のうち航空機に回す割合')}${sl('bmbR','爆撃機の比率',Math.round((P.bmbR??.3)*100),10,70,5,v=>v+'%','爆撃機が多いほど戦略爆撃が効くが、戦闘機が減り前線の制空権が弱まる')}</div>
+ <div class="box"><h3>海軍</h3><table><tr><th></th><th>自国</th><th>相手（推定）</th></tr>${Object.keys(SHIP).map(k=>row(SHIP[k].n,P.navy[k],E.navy[k],'隻')).join('')}${row('潜水艦',fp.nv.ss,fe.nv.ss,'隻')}</table>
+ <p class="hint">制海権 <b class="${sc>=.55?'ok':sc<.4?'bad':'wn'}">${pc(sc)}</b>：高いほど上陸作戦の損害が減り、海上輸入が守られる。30%未満だと遠くへの上陸作戦はできない。</p>
+ ${P.nav>0||P.navy.dd>0?sl('nav','海軍への生産配分',Math.round(P.nav*100),0,40,5,v=>v+'%','艦艇を建造する（駆逐艦・巡洋艦・空母・戦艦の順に回す）'):'<p class="hint">海に面した港がないため、海軍は持てない。</p>'}
+ ${P.Sub>0||P.sub>0?sl('sub','潜水艦への生産配分',Math.round(P.sub*100),0,40,5,v=>v+'%','潜水艦は相手の海上輸入を断つ（経済戦タブで作戦の強度を決める）'):''}</div>
+ <div class="box"><h3>軍需生産のまとめ</h3><p class="hint" style="margin-top:0">航空機${pc(P.air)}・海軍${pc(P.nav)}・潜水艦${pc(P.sub)}、残り${pc(Math.max(0,1-P.air-P.nav-P.sub))}が軍団の生産力（月+${f0(P.L.ppIn||0)}）。</p>
+ ${G.navalLog?`<p class="hint">直近の海戦：${esc(G.navalLog.sea)}</p>`:''}<p class="hint">損失の累計：戦死傷 ${f0((G.casTot||[0,0])[0])}万人、捕虜 ${f0((G.pow||[0,0])[0])}万人</p></div></div>`;
+ const cap=()=>{const s=P.air+P.nav+P.sub;if(s>.8){const k=.8/s;P.air*=k;P.nav*=k;P.sub*=k;}};
+ bind('air',v=>v+'%',v=>{P.air=v/100;cap();});bind('bmbR',v=>v+'%',v=>P.bmbR=v/100);bind('nav',v=>v+'%',v=>{P.nav=v/100;cap();});bind('sub',v=>v+'%',v=>{P.sub=v/100;cap();});}
+// 港の艦隊（3D）
+function fleetSpots(side){const N=NN(side);if(!N.navy)return[];const n=Math.min(6,Math.ceil((N.navy.cv*3+N.navy.bb*2+N.navy.ca+N.navy.dd*.4)/3));if(!n)return[];
+ const ports=ownCities(side).filter(c=>c.port);const p=ports.find(c=>c.cap)||ports[0];if(!p)return[];const out=[];const seen=new Set([p.tile]);let fr=[p.tile];
+ for(let k=0;k<4&&out.length<n;k++){const nx=[];for(const t of fr)for(const q of nbs(t)){if(seen.has(q))continue;seen.add(q);nx.push(q);if(!q.land&&out.length<n)out.push(q);}fr=nx;}return out;}
+function shipModel(a,x,z,f,C,kind,S){const y=-.02+Math.sin(NOW*1.3+x)*.02;const gray=[.5,.53,.56],dk=[.3,.32,.35];
+ bxr(a,x,y,z,0,0,0,.09*S,.04*S,.42*S,gray,f);bxr(a,x,y,z,0,.03*S,.4*S,.05*S,.03*S,.05*S,gray,f);
+ if(kind==='cv'){bxr(a,x,y,z,0,.08*S,0,.13*S,.01*S,.44*S,[.42,.42,.4],f);bxr(a,x,y,z,.11*S,.1*S,.05*S,.025*S,.06*S,.06*S,dk,f);}
+ else{bxr(a,x,y,z,0,.08*S,0,.045*S,.05*S,.09*S,dk,f);for(const oz of[.2,-.2])bxr(a,x,y,z,0,.08*S,oz*S,.04*S,.02*S,.04*S,dk,f);bxr(a,x,y,z,0,.17*S,0,.012*S,.06*S,.012*S,dk,f);}
+ bxr(a,x,y,z,0,.085*S,-.36*S,.04*S,.005*S,.03*S,C.base,f);
+ if(R()<.02)part(x,y+.3,z,0,.25,0,1.6,.06,[.35,.35,.35],'smoke',1.2);}
+function drawFleets(a){for(const side of[0,1]){const sp=fleetSpots(side);const N=NN(side),C=UC[side];const kinds=[...Array(N.navy.cv).fill('cv'),...Array(N.navy.bb).fill('bb'),...Array(N.navy.ca).fill('ca'),'dd','dd','dd'];
+ sp.forEach((t,i)=>{if(side===1&&!VIS.has(t))return;const p=proj(t.x,0,t.z);if(!p||p[0]<-80||p[0]>innerWidth+80)return;shipModel(a,t.x,t.z,.6+i*.7,C,kinds[i%kinds.length],2.4);});}}
+
+/* ================= 新聞（複数ページ） ================= */
+const JOBS=[['会社員',24,60],['主婦',28,70],['工場勤務',20,60],['農家',30,75],['大学生',18,23],['商店主',35,72],['教師',25,62],['看護師',23,60],['年金生活者',66,88],['運転手',25,65],['漁師',30,70],['公務員',24,60],['技術者',25,60],['元兵士',30,80]];
+function voices(){const P=G.P,rg=rng(G.m*977+G.pn*31),pick=a=>a[Math.floor(rg()*a.length)],out=[];const towns=ownCities(0).filter(c=>c.nat===G.pn).map(c=>c.n);
+ const who=()=>{const j=pick(JOBS);return`${pick(towns.length?towns:[NAT[G.pn].n])}・${j[0]}・${j[1]+Math.floor(rg()*(j[2]-j[1]))}歳`;};
+ const pool=[];
+ if(P.sup>60)pool.push('政府の判断を信じている。ここで引くわけにはいかない','勝利の知らせが届くたびに町が明るくなる');
+ if(P.sup<45)pool.push('何のための戦争なのか、もう一度説明してほしい','息子が前線にいる。一日も早く帰ってきてほしい','ニュースは勝ったとしか言わないが、本当なのか');
+ if(P.infA>.15)pool.push(P.infA>.6?'米の値段がこの半年で倍近くになった。給料は上がらない':'食料品の値段が毎月のように上がっている。給料は据え置きだ','闇市でしか手に入らない物が増えた');
+ if(P.ration)pool.push('配給の列に毎朝並んでいる。子どもに十分食べさせられない');
+ if(P.martial)pool.push('夜は外に出られない。息苦しい毎日だ');if(P.press)pool.push('本当のことが新聞に載っていない気がする');
+ if(G.sanc)pool.push('輸入品が店から消えた。薬が手に入らないのが一番つらい');
+ if((G.casTot||[0])[0]>5)pool.push('近所でも戦死の知らせが届くようになった');
+ if(occupied(0)>0)pool.push('占領地の話を聞くと誇らしい気持ちと不安が半々だ');
+ if(P.fac.biz<35)pool.push('税金が重すぎて店を閉めるかどうか迷っている');
+ if(P.mobT>P.S0*1.8/P.LF)pool.push('工場の仲間がみんな兵隊にとられて、人手が足りない');
+ if(P.L.oilR<.8)pool.push('ガソリンがなくてトラックが動かせない');
+ pool.push('早く平和が戻ってほしい。それだけだ','国のために自分にできることをしたい');
+ const used=new Set();for(let i=0;i<5&&used.size<pool.length;i++){let q;do{q=pick(pool);}while(used.has(q));used.add(q);out.push({q,w:who()});}return out;}
+function worldNews(){const out=[],rel=G.rel,pv=G.relPrev||rel;const list=third().map(X=>({X,s:(sideOf(X.i)>=0?100:0)+(nearNat(X.i,G.en)?40:0)+(nearNat(X.i,G.pn)?30:0)+Math.min(30,X.gdp/5)+Math.abs(rel[X.i].p-(pv[X.i]?pv[X.i].p:rel[X.i].p))*3})).sort((a,b)=>b.s-a.s).slice(0,8);
+ for(const{X}of list){const r=rel[X.i],d=r.p-(pv[X.i]?pv[X.i].p:r.p);let h,b;
+  if(G.allyP.includes(X.i)){h=`${X.n}軍、わが軍と共に戦闘継続`;b=`${X.n}政府は「同盟の約束を果たす」と表明。${G.units.filter(u=>u.ally&&u.nat===X.i).length}個軍団が前線にある。`;}
+  else if(G.allyE.includes(X.i)){h=`${X.n}、${NAT[G.en].n}側で兵力を増派`;b=`${X.n}は${NAT[G.en].n}への支援を強めている。${G.units.filter(u=>u.ally&&u.nat===X.i).length}個軍団がわが国に対峙している。`;}
+  else if(r.aid>0){h=`${X.n}から支援物資が到着`;b=`${X.n}の支援はあと${r.aid}か月続く見通し。`;}
+  else if(r.oil>0){h=`${X.n}、わが国への石油輸出を拡大`;b='港には石油タンカーが相次いで入港している。';}
+  else if(r.e-r.p>30){h=`${X.n}外相、わが国の侵攻を強く非難`;b=`${X.n}は${NAT[G.en].n}との連携を深めており、参戦を警戒する声もある。`;}
+  else if(r.p-r.e>25){h=`${X.n}首脳、わが国の立場に理解`;b=`関係の改善が続けば、支援や参戦も期待できる。`;}
+  else if(d<-3){h=`${X.n}、わが国への批判を強める`;b='国際的な非難の高まりが影響しているとみられる。';}
+  else if(X.gdp>80){h=`${X.n}、両国に自制を求める`;b='大国として仲介に乗り出す可能性も取りざたされている。';}
+  else{h=`${X.n}は中立を維持`;b='両国の動向を慎重に見守っている。';}
+  out.push({h,b,i:X.i,st:stance(X.i)});}
+ return out;}
+function paperPages(){const P=G.P,E=G.E,r=G.rep,EN=NAT[G.en].n,PN=NAT[G.pn].n;const front=paper();
+ const mast=(sub)=>`<div class="mast sm"><div class="mt">${esc(PN)}日報</div><div class="md">${dateTxt(G.m-1)}　${sub}　<span>架空の新聞です</span></div></div>`;
+ const wn=worldNews();
+ const p2=`<div class="paper">${mast('2面　国際・各国の動向')}<div class="pm"><div class="sh">国際緊張${f0(G.T)}　${G.sanc?'経済制裁つづく':'各国の思惑が交錯'}</div>
+ <p class="ld">${esc(`国際社会の緊張度は${f0(G.T)}。${G.sanc?'主要国による経済制裁が続き、わが国の貿易は大きく落ち込んでいる。':'制裁の発動にはまだ至っていない。'}${G.allyP.length?`味方として${G.allyP.map(i=>NAT[i].n).join('・')}が参戦している。`:'わが国の側で参戦した国はまだない。'}${G.allyE.length?`一方、${G.allyE.map(i=>NAT[i].n).join('・')}は${EN}の側に立った。`:''}`)}</p>
+ <div class="cols">${wn.map(w=>`<section><h4>${esc(w.h)}</h4><p>${esc(w.b)}<br><small style="color:#6a6152">関係 ${f0(G.rel[w.i].p)}・${w.st[0]}</small></p></section>`).join('')}</div></div>
+ <div class="pf">この新聞はゲームの中の架空のものです。各国の動きは実在の外交関係とは関係ありません。</div></div>`;
+ const vs=voices(),yes=clamp(P.sup+(R()-.5)*6,3,97),cont=clamp(P.sup*.8+P.fac.mil*.2-(P.weary||0)*.2,3,95);
+ const soc=[];if(P.ration)soc.push(['配給制の暮らし','米・砂糖・燃料が切符制に。早朝から配給所に長い列ができている。']);if(P.infA>.15)soc.push(['闇市が拡大',`物価は年率${pc(P.infA)}で上昇。公定価格の数倍で品物が売り買いされている。`]);
+ if(r.news.some(n=>/空襲/.test(n.t)))soc.push(['空襲の被害','工場や住宅地に被害が出た。子どもたちの地方への疎開が進む。']);if(P.martial)soc.push(['戒厳令下の街','夜間外出禁止令が出され、主要駅には兵士が立つ。']);
+ soc.push(['戦死傷者の累計',`開戦以来の戦死傷者は推計${f0((G.casTot||[0])[0])}万人、捕虜は${f0((G.pow||[0])[0])}万人にのぼる。`]);
+ const p3=`<div class="paper">${mast('3面　社会・国民の声')}<div class="pm"><div class="sh">世論調査　内閣支持 ${f0(yes)}%</div>
+ <div class="poll"><div><span>内閣を支持する</span><b>${f0(yes)}%</b><i style="width:${yes}%"></i></div><div><span>戦争の継続に賛成</span><b>${f0(cont)}%</b><i style="width:${cont}%"></i></div><div><span>早期の停戦を望む</span><b>${f0(100-cont)}%</b><i style="width:${100-cont}%"></i></div></div>
+ <h4 class="vh4">国民の声</h4><div class="voices">${vs.map(v=>`<blockquote>「${esc(v.q)}」<cite>（${esc(v.w)}）</cite></blockquote>`).join('')}</div>
+ <div class="cols">${soc.map(s=>`<section><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p></section>`).join('')}</div></div>
+ <div class="pf">登場する人物・発言はすべて架空です。</div></div>`;
+ const fp=forces(P),fe=forces(E),sc=seaCtl(0),nl=G.navalLog&&r.news.some(n=>/海戦/.test(n.t));
+ const t3=(a,b,c,u)=>`<tr><td>${a}</td><td>${f0(b)}${u}</td><td>約${f0(c)}${u}</td></tr>`;
+ const p4=`<div class="paper">${mast('4面　軍事')}<div class="pm"><div class="sh">三軍の戦力　制海権${pc(sc)}</div>
+ <p class="ld">${esc(`今月の戦闘は${r.battles.length}件。わが軍は${fp.ar.corps}個軍団、戦車${f0(fp.ar.tanks)}両、戦闘機${f0(fp.air.ftr)}機を擁する。${nl?`${G.navalLog.sea}で海戦があった。`:''}`)}</p>
+ <table class="mt2"><tr><th></th><th>${esc(PN)}</th><th>${esc(EN)}（推定）</th></tr>${t3('兵員',fp.ar.men,fe.ar.men,'万')}${t3('戦車',fp.ar.tanks,fe.ar.tanks,'両')}${t3('火砲',fp.ar.guns,fe.ar.guns,'門')}${t3('戦闘機',fp.air.ftr,fe.air.ftr,'機')}${t3('爆撃機',fp.air.bmb,fe.air.bmb,'機')}${Object.keys(SHIP).map(k=>t3(SHIP[k].n,P.navy[k],E.navy[k],'隻')).join('')}${t3('潜水艦',fp.nv.ss,fe.nv.ss,'隻')}</table>
+ <div class="cols"><section><h4>主な戦闘</h4><ul>${r.battles.slice(0,6).map(x=>`<li>${esc(x.t.split('：')[0])}</li>`).join('')||'<li>なし</li>'}</ul></section><section><h4>識者の見方</h4><p>${esc(sc<.4?'制海権を握られており、上陸作戦や海上輸送は危険が大きい。海軍の増強が急務だ。':fp.air.ftr<fe.air.ftr*.8?'空の劣勢が地上部隊の損害を広げている。戦闘機の増産が必要だろう。':fp.ar.tanks<fe.ar.tanks*.7?'機甲戦力で劣る。平地での決戦は避け、丘陵や都市で守るべきだ。':'戦力は拮抗ないし優勢。補給線を保ちつつ、包囲で敵を降伏させる好機だ。')}</p></section></div></div>
+ <div class="pf">数値は推定を含みます。この新聞は架空のものです。</div></div>`;
+ return[front,p2,p3,p4];}
+const PAGEN=['1面','2面 国際','3面 国民の声','4面 軍事'];
+function showPaper(pages,i,onClose){$('ovc').classList.add('wide');$('ovc').innerHTML=`<div class="pnav">${pages.map((_,k)=>`<button data-pg="${k}" class="${k===i?'on':''}">${PAGEN[k]}</button>`).join('')}</div>${pages[i]}<div class="row" style="margin-top:12px">${i>0?'<button id="pprev">◀ 前の面</button>':''}${i<pages.length-1?'<button class="gold" id="pnext" style="flex:1">次の面 ▶</button>':''}<button ${i===pages.length-1?'class="gold" style="flex:1"':''} id="pgo">${onClose?'今月の指揮へ':'閉じる'}</button>${onClose?'<button id="pdet">数字で見る</button>':''}</div>`;
+ $('ov').style.display='flex';$('ovc').scrollTop=0;$('ovc').querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>showPaper(pages,+b.dataset.pg,onClose));
+ if($('pprev'))$('pprev').onclick=()=>showPaper(pages,i-1,onClose);if($('pnext'))$('pnext').onclick=()=>showPaper(pages,i+1,onClose);
+ $('pgo').onclick=()=>{$('ovc').classList.remove('wide');closeOv();if(onClose)onClose();};if($('pdet'))$('pdet').onclick=()=>{$('ovc').classList.remove('wide');detailReport();};}
+function showReport(){if(!G.rep)return;const pages=paperPages();G.paper=pages;showPaper(pages,0,()=>nextPopup());}
+
+/* ================= ターン ================= */
+function startPlayerTurn(){const P=G.P;G.cas=[0,0];G.battles=[];G.airUsed=0;G.vdelay=0;sel=null;hlTiles=[];buildHL();
+ G.units.filter(u=>u.side===0&&!u.ally).forEach(u=>{u.mv=UT[u.type].mv-(u.type==='tank'&&P.L.oilR<.5?1:0);u.moved=false;u.done=false;});G.units.filter(u=>u.ally&&u.side===0).forEach(u=>{u.done=true;u.mv=0;});supplyCalc(0);supplyCalc(1);calcVis();}
+let busy=false;
+function endTurn(){if(G.over||busy)return;busy=true;const P=G.P,E=G.E,before={sup:P.sup,inf:P.infA,gold:P.gold,oil:P.L.oilR,PP:P.PP,cities:sideCities(0).length};
+ G.units.filter(u=>u.side===0&&!u.ally).forEach(u=>{if(!u.moved)u.fort=Math.min(2,u.fort+1);});
+ G.vdelay=.4;enemyEcon();aiMoves(1);aiMoves(0);enemyAir();G.vdelay=0;supplyCalc(0);supplyCalc(1);
+ for(const u of G.units.slice()){const N=NN(u.side);if(!u.sup){u.org=Math.max(0,(u.org??100)-12);const adj=nbl(uTile(u)).filter(n=>{const o=unitAt(n);return o&&o.side!==u.side;}).length;
+   if(u.org<25&&adj>=2){G.units=G.units.filter(x=>x!==u);const men=UT[u.type].men*(u.ally?5:N.menPer)*u.hp/100;G.pow=G.pow||[0,0];G.pow[u.side]+=men;const m=`${u.side?'敵の':''}${u.name}が包囲され降伏（捕虜${f0(men)}万人）`;news(m,u.side?'b':'r');G.battles.push({side:1-u.side,t:m,ok:u.side===1});continue;}
+   u.hp-=10;if(u.side===0&&u.hp>0)G.battles.push({side:1,t:`${u.name}は補給が切れて消耗（戦力−10）`,ok:false});if(u.hp<=0){G.units=G.units.filter(x=>x!==u);news(`${u.side?'敵の':''}${u.name}が補給切れで壊滅`,u.side?'b':'r');}continue;}
+  u.org=Math.min(100,(u.org??100)+(u.moved?12:30));
+  if(u.ally){u.hp=Math.min(100,u.hp+10);continue;}
+  if(u.hp<100){const t=uTile(u),h=Math.min(100-u.hp,t.city>=0?25:15)*(u.moved?.5:1),men=UT[u.type].men*N.menPer*h/100,f=N.pool>=men?1:N.pool/Math.max(.001,men);u.hp+=h*f;N.pool-=men*f;N.PP=Math.max(0,N.PP-h*f*.04);}}
+ G.relPrev=G.rel.map(r=>({p:r.p,e:r.e}));G.cdef=G.cdef.map((v,i)=>Math.min(CDMAX(i),v+12));draft(P);draft(E);const bom=strat();navalClash();G.landedThis=false;events();diploMonth();G.casTot=G.casTot||[0,0];G.casTot[0]+=G.cas[0];G.casTot[1]+=G.cas[1];econ(P,E);econ(E,P);support(P,G.cas[0]);support(E,G.cas[1]);politics(P);politics(E);domMonth();
+ if(bom.length&&bom[0]>.05)news(`戦略爆撃：敵の${{ind:'工場',oil:'石油施設',rail:'鉄道',city:'都市'}[P.bombT]}に打撃（効果 ${pc(bom[0])}）`,'b');
+ G.m++;
+ for(const q of G.train.slice()){if(q.ready>G.m)continue;G.train=G.train.filter(x=>x!==q);if(G.cown[q.ci]!==NN(q.side).cid)continue;const u=addUnit(q.side,q.type,cities[q.ci].tile);if(u&&q.side===0)news(`${u.name}が${cities[q.ci].n}で編成を完了`,'b');}
+ const L=P.L;if(L.oilR<.8)news(`石油が不足（充足率${pc(L.oilR)}）`,'r');if(L.foodR<.9)news(`食料が不足（充足率${pc(L.foodR)}）`,'r');if(P.gold<40)news('外貨準備が底をつきかけている','r');
+ G.hist.push({m:G.m,sup:P.sup,esup:E.sup,inf:P.infA,einf:E.infA,Y:L.Y,eY:E.L.Y,n:G.units.filter(u=>u.side===0).length,en:G.units.filter(u=>u.side===1).length});
+ G.intel={Y:E.L.Y*(.85+R()*.3),sup:clamp(E.sup+(R()-.5)*16,0,100),oil:clamp(E.L.oilR+(R()-.5)*.2,0,1),inf:E.infA*(.8+R()*.4),n:G.units.filter(u=>u.side===1).length};
+ if(P.sup<10)P.lowSup++;else P.lowSup=0;
+ if(!G.over){if(P.lowSup>=2)finish('lose','支持率が崩壊し、政権が倒れた。新政府は即時停戦を受け入れた');else if(P.infA>3)finish('lose','ハイパーインフレで通貨が紙くずになり、経済が崩壊した');else if(G.m>=60)finish(occupied(0)>=occupied(1)?'peace':'lose','5年が過ぎ、両国とも力尽きて停戦した');}
+ const bt=G.battles.slice();startPlayerTurn();
+ G.rep={before,after:{sup:P.sup,inf:P.infA,gold:P.gold,oil:P.L.oilR,PP:P.PP,cities:sideCities(0).length},battles:bt,news:G.news.filter(n=>n.m>=G.m-1).slice(0,8)};
+ G.battles=[];save();render();
+ const endAt=VFX.reduce((m,e)=>Math.max(m,e.t0+e.dur),NOW);const fe=VFX.find(e=>e.side===1);if(fe)cam.goal={tx:fe.dx,tz:fe.dz+5,d:Math.max(22,Math.min(cam.d,32))};
+ G.enemyPhase=VFX.length>0;coach();setTimeout(()=>{G.enemyPhase=false;busy=false;render();if(!G.over)showReport();},G.fast?0:Math.min(9000,(endAt-NOW)*1000+500));}
+function enemyAir(){const E=G.E,pw=E.Air*(1-E.bomb);if(pw<15)return;const tg=G.units.filter(u=>u.side===0&&G.units.some(e=>e.side===1&&hd(uTile(e),uTile(u))<=6)).sort((a,b)=>a.hp-b.hp);for(let i=0;i<Math.min(tg.length,R()<.6?1:2);i++)airStrike(tg[i],1);}
+function askPeace(){const E=G.E,occ=occupied(0),lost=occupied(1);
+ if((E.sup<35&&occ>=2)||E.sup<22||(occ===0&&lost===0&&E.sup<45&&G.m>6))finish('peace','講和交渉が成立した');
+ else{G.P.mom-=3;news('講和の打診は拒否された。弱腰だとの批判','r');showOv('講和は拒否された','<p>相手はまだ戦えると考えている。相手の支持率をさらに下げるか、都市を奪ってから再び打診しよう。</p>');render();}}
+function finish(kind,why){if(G.over)return;G.over=true;const P=G.P,E=G.E,occ=occupied(0),lost=occupied(1),L=P.L,dg=L.dg||0;
+ let v=kind==='win'?'完全勝利':kind==='lose'?'敗北':'';
+ if(kind==='peace'){const ec=(dg<1?1:0)+(P.infA<.2?1:0)+(L.liv>.8?1:0);v=occ>lost?(ec>=2?'経済を保った勝利':'代償の大きい勝利'):occ===lost?(ec>=2?'引き分けの講和':'消耗だけの講和'):'不利な講和';}
+ const row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
+ G.endHTML=[v,`<p>${esc(why)}。期間 ${G.m}か月。</p><table><tr><th></th><th>${esc(NAT[G.pn].n)}</th><th>${esc(NAT[G.en].n)}</th></tr>${row('奪った都市',occ,lost)}${row('支持率',f0(P.sup)+'%',f0(E.sup)+'%')}${row('物価（開戦時=1）',f1(P.P),f1(E.P))}${row('債務／年間GDP',pc(dg),pc(E.L.dg||0))}${row('生活水準',pc(L.liv||1),pc(E.L.liv||1))}${row('残った軍団',G.units.filter(u=>u.side===0).length,G.units.filter(u=>u.side===1).length)}</table><p class="hint">戦争に勝っても、借金と物価高は戦後の国民生活に重くのしかかる。この物語はフィクションです。</p>`];
+ save();setTimeout(showEnd,60);}
+function showEnd(){if(!G||!G.endHTML)return;showOv(G.endHTML[0],G.endHTML[1],[['タイトルへ戻る',()=>{closeOv();try{localStorage.removeItem('wfront5');}catch(e){}goTitle();}],['盤面を見る',closeOv]]);}
+function save(){if(!G)return;try{const g=Object.assign({},G);g.units=G.units.map(u=>{const x=Object.assign({},u);delete x.anim;return x;});g.capT=cities.map(c=>c.capT??-99);localStorage.setItem('wfront5',JSON.stringify(g));}catch(e){}}
+function load(){try{const s=localStorage.getItem('wfront5');if(s){const g=JSON.parse(s);if(g&&g.units&&g.cown&&g.P)return g;}}catch(e){}return null;}
+
+/* ================= WebGL ================= */
+const cv=$('gl'),fxc=$('fx'),fx=fxc.getContext('2d');const gl=cv.getContext('webgl',{antialias:true});
+if(!gl){$('err').style.display='block';throw new Error('no webgl');}
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;};
+const prog=gl.createProgram();
+gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 M;uniform vec3 L;uniform float E;varying vec3 vc;varying float vd;void main(){gl_Position=M*vec4(p,1.);float d=max(dot(n,L),0.);vc=E>.5?c:c*(.52+.6*d);vd=gl_Position.w;}'));
+gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 vc;varying float vd;uniform vec3 F;uniform float A;uniform vec2 FD;void main(){float f=clamp((vd-FD.x)/(FD.y-FD.x),0.,1.);gl_FragColor=vec4(mix(vc,F,f*.55),A);}'));
+gl.linkProgram(prog);gl.useProgram(prog);
+const loc={p:gl.getAttribLocation(prog,'p'),n:gl.getAttribLocation(prog,'n'),c:gl.getAttribLocation(prog,'c'),M:gl.getUniformLocation(prog,'M'),L:gl.getUniformLocation(prog,'L'),F:gl.getUniformLocation(prog,'F'),A:gl.getUniformLocation(prog,'A'),FD:gl.getUniformLocation(prog,'FD'),E:gl.getUniformLocation(prog,'E')};
+const BG=[.055,.075,.1];
+const mkBuf=()=>({b:gl.createBuffer(),n:0});
+function upload(B,arr){gl.bindBuffer(gl.ARRAY_BUFFER,B.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.DYNAMIC_DRAW);B.n=arr.length/9;}
+function drawB(B,a){if(!B.n)return;gl.bindBuffer(gl.ARRAY_BUFFER,B.b);for(const[k,o]of[['p',0],['n',12],['c',24]]){gl.enableVertexAttribArray(loc[k]);gl.vertexAttribPointer(loc[k],3,gl.FLOAT,false,36,o);}gl.uniform1f(loc.A,a);gl.drawArrays(gl.TRIANGLES,0,B.n);}
+function tri(a,p1,p2,p3,c,nn){let n=nn;if(!n){const ux=p2[0]-p1[0],uy=p2[1]-p1[1],uz=p2[2]-p1[2],vx=p3[0]-p1[0],vy=p3[1]-p1[1],vz=p3[2]-p1[2];n=[uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx];const l=Math.hypot(n[0],n[1],n[2])||1;n=[n[0]/l,n[1]/l,n[2]/l];if(n[1]<0)n=[-n[0],-n[1],-n[2]];}
+ for(const p of[p1,p2,p3])a.push(p[0],p[1],p[2],n[0],n[1],n[2],c[0],c[1],c[2]);}
+const corner=(x,z,rad,i)=>{const a=Math.PI/180*(60*i+30);return[x+rad*Math.cos(a),z+rad*Math.sin(a)];};
+function hexTop(a,x,z,y,rad,c){for(let i=0;i<6;i++){const p=corner(x,z,rad,i),q=corner(x,z,rad,i+1);tri(a,[x,y,z],[p[0],y,p[1]],[q[0],y,q[1]],c,[0,1,0]);}}
+function hexSide(a,x,z,y0,y1,rad,c){for(let i=0;i<6;i++){const p=corner(x,z,rad,i),q=corner(x,z,rad,i+1),mx=(p[0]+q[0])/2-x,mz=(p[1]+q[1])/2-z,l=Math.hypot(mx,mz),n=[mx/l,0,mz/l];tri(a,[p[0],y0,p[1]],[q[0],y0,q[1]],[q[0],y1,q[1]],c,n);tri(a,[p[0],y0,p[1]],[q[0],y1,q[1]],[p[0],y1,p[1]],c,n);}}
+function bx(a,cx,cy,cz,sx,sy,sz,c,ry){const co=Math.cos(ry||0),si=Math.sin(ry||0),P=(x,y,z)=>[cx+x*co+z*si,cy+y,cz-x*si+z*co];
+ const v=[P(-sx,0,-sz),P(sx,0,-sz),P(sx,0,sz),P(-sx,0,sz),P(-sx,sy*2,-sz),P(sx,sy*2,-sz),P(sx,sy*2,sz),P(-sx,sy*2,sz)],dk=c.map(x=>x*.78);
+ for(const q of[[4,5,6,7,1],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]){const up=q[4]===1;tri(a,v[q[0]],v[q[1]],v[q[2]],up?c:dk,up?[0,1,0]:null);tri(a,v[q[0]],v[q[2]],v[q[3]],up?c:dk,up?[0,1,0]:null);}}
+function cone(a,cx,cy,cz,r,h,seg,c){for(let i=0;i<seg;i++){const a1=i/seg*6.283,a2=(i+1)/seg*6.283;tri(a,[cx+Math.cos(a1)*r,cy,cz+Math.sin(a1)*r],[cx+Math.cos(a2)*r,cy,cz+Math.sin(a2)*r],[cx,cy+h,cz],c);}}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+function hsl(h,s,l){const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return l-a*Math.max(-1,Math.min(k-3,9-k,1));};return[f(0),f(8),f(4)];}
+const NATC=NAT.map((N,i)=>hsl((i*67)%360,.42,.56));const MINC=MINORS.map((m,i)=>hsl((i*41+20)%360,.12,.5));
+const PC=[.27,.55,.95],EC=[.95,.33,.27];
+let selMode=null;// {pick, target}
+function natCol(o){if(G&&!selMode){if(o===G.pn)return PC;if(o===G.en)return EC;if(G.allyP.includes(o))return[.45,.72,.95];if(G.allyE.includes(o))return[.95,.58,.45];}if(selMode){if(o===selMode.pick)return PC;if(o===selMode.target)return EC;}
+ if(o<0)return[.42,.43,.42];if(o>=100)return MINC[o-100];return NATC[o];}
+const staticB=mkBuf(),dynB=mkBuf(),hlB=mkBuf(),seaB=mkBuf();let dirty=true;
+{const a=[];const y=-.05;tri(a,[-30,y,-30],[MAPW+30,y,-30],[MAPW+30,y,MAPH+30],[.09,.17,.25],[0,1,0]);tri(a,[-30,y,-30],[MAPW+30,y,MAPH+30],[-30,y,MAPH+30],[.09,.17,.25],[0,1,0]);upload(seaB,a);}
+function buildStatic(){const a=[];const dr=rng(5);
+ for(const t of tiles){if(!t.land)continue;const d=TER[t.t],o=own(t);let c=mix(d.c,natCol(o),t.t==='ic'?.08:.42);
+  const occ=G&&!selMode&&t.nat!==o&&o>=0&&o<100;if(occ)c=mix(c,[1,1,1],.08);
+  const j=(dr()-.5)*.045;c=c.map(v=>v+j);const y=d.h;hexTop(a,t.x,t.z,y,.99,c);{const sc=c.map(v=>v*.62);for(const n of nbs(t)){const nh=n.land?TER[n.t].h:-.4;if(nh>=y-.005)continue;const ang=Math.atan2(n.z-t.z,n.x-t.x)*180/Math.PI,i0=Math.round((ang-30)/60),p=corner(t.x,t.z,.99,i0),q=corner(t.x,t.z,.99,i0+1),mx=(p[0]+q[0])/2-t.x,mz=(p[1]+q[1])/2-t.z,l=Math.hypot(mx,mz),nn=[mx/l,0,mz/l];tri(a,[p[0],nh,p[1]],[q[0],nh,q[1]],[q[0],y,q[1]],sc,nn);tri(a,[p[0],nh,p[1]],[q[0],y,q[1]],[p[0],y,p[1]],sc,nn);}}
+  if(t.t==='fo'&&dr()<.2)for(let k=0;k<2;k++)cone(a,t.x+(dr()-.5)*.9,y,t.z+(dr()-.5)*.9,.2,.5,5,mix([.16,.3,.15],natCol(o),.15));
+  if(t.t==='mo'){cone(a,t.x,y,t.z,.72,.85,6,c.map(v=>v*.95));cone(a,t.x+.04,y+.52,t.z,.3,.35,6,[.92,.93,.95]);}
+  if(t.t==='hi')cone(a,t.x-.25,y,t.z+.1,.42,.22,7,c.map(v=>v*.95));
+  if(t.city>=0){const ci=cities[t.city],big=ci.cap,rr=rng(t.city+9),roof=natCol(o).map(v=>v*.85),wall=[.88,.86,.8];const n=big?8:4;
+   for(let k=0;k<n;k++){const ang=k/n*6.283+rr(),rad=k===0?0:.22+rr()*.35,cx=t.x+Math.cos(ang)*rad,cz=t.z+Math.sin(ang)*rad,s=.09+rr()*.05,hh=.1+rr()*.1+(big&&k===0?.45:0);bx(a,cx,y,cz,s,hh,s,wall,ang);bx(a,cx,y+hh*2,cz,s*1.1,.035,s*1.1,roof,ang);}}
+  for(const n of nbs(t)){if(!n.land)continue;const on=own(n);if(on===o)continue;const ang=Math.atan2(n.z-t.z,n.x-t.x)*180/Math.PI,i0=Math.round((ang-30)/60);
+   const so=G&&!selMode?sideOf(o):-1,sn=G&&!selMode?sideOf(on):-1,front=so>=0&&sn>=0&&so!==sn;const w=front?.8:.9,yy=y+.02;
+   const p=corner(t.x,t.z,.99,i0),q=corner(t.x,t.z,.99,i0+1),pi=corner(t.x,t.z,w,i0),qi=corner(t.x,t.z,w,i0+1),bc=front?(so===0?[.5,.75,1]:[1,.5,.42]):[.12,.13,.14];
+   tri(a,[p[0],yy,p[1]],[q[0],yy,q[1]],[qi[0],yy,qi[1]],bc,[0,1,0]);tri(a,[p[0],yy,p[1]],[qi[0],yy,qi[1]],[pi[0],yy,pi[1]],bc,[0,1,0]);}}
+ upload(staticB,a);dirty=false;}
+/* ================= 3D 部隊と演出 ================= */
+const UC=[{base:[.3,.55,.95],body:[.4,.47,.3],dark:[.24,.28,.18],hel:[.3,.36,.22]},{base:[.95,.33,.27],body:[.5,.48,.44],dark:[.27,.26,.25],hel:[.36,.35,.33]},{base:[.55,.8,1],body:[.44,.5,.36],dark:[.27,.31,.22],hel:[.33,.38,.27]},{base:[1,.62,.5],body:[.53,.5,.45],dark:[.3,.29,.27],hel:[.4,.38,.35]}];
+const SKIN=[.86,.7,.56],METAL=[.3,.31,.32],WOOD=[.45,.32,.2];
+let NOW=0;
+function unitPos(u){const t=uTile(u);let p;if(u.anim){const pts=u.anim.pts,k=Math.min(pts.length-1,u.anim.t*u.anim.sp),i=Math.floor(k),f=k-i,a=pts[i],b=pts[Math.min(pts.length-1,i+1)];p=[a[0]+(b[0]-a[0])*f,Math.max(a[2],b[2],0),a[1]+(b[1]-a[1])*f];}else p=[t.x,TER[t.t].h,t.z];
+ if(u.drop){const k=clamp((NOW-u.drop)/1.6,0,1);p[1]+=(1-k)*(1-k)*4;if(k>=1)delete u.drop;}return p;}
+// 回転つき箱：ローカルで rx（ピボット高さ py）→ ry
+function bxr(a,cx,cy,cz,ox,oy,oz,sx,sy,sz,c,ry,rx,py){const co=Math.cos(ry),si=Math.sin(ry),cr=Math.cos(rx||0),sr=Math.sin(rx||0),P_=py||0;
+ const P=(x,y,z)=>{const yy=y-P_,y2=P_+yy*cr-z*sr,z2=yy*sr+z*cr,X=x+ox,Z=z2+oz;return[cx+X*co+Z*si,cy+oy+y2,cz-X*si+Z*co];};
+ const v=[P(-sx,0,-sz),P(sx,0,-sz),P(sx,0,sz),P(-sx,0,sz),P(-sx,sy*2,-sz),P(sx,sy*2,-sz),P(sx,sy*2,sz),P(-sx,sy*2,sz)],dk=c.map(x=>x*.74);
+ for(const q of[[4,5,6,7,1],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]){const up=q[4]===1;tri(a,v[q[0]],v[q[1]],v[q[2]],up?c:dk,up?[0,1,0]:null);tri(a,v[q[0]],v[q[2]],v[q[3]],up?c:dk,up?[0,1,0]:null);}}
+// 兵士1人（S=縮尺）
+function soldier(a,x,y,z,f,C,S,walk,ph,aim,kneel,simple,run,fall){
+ if(simple){bxr(a,x,y,z,0,0,0,.035*S,.1*S,.03*S,C.body,f);return;}
+ if(fall){const k=clamp(fall,0,1);const sink=Math.max(0,fall-2.2)*.08*S;bxr(a,x,y-sink,z,0,0,0,.05*S,.03*S*(1-k*.4),.03*S,C.body,f,-k*1.45,0);bxr(a,x,y-sink,z,0,.01*S,(.06+.08*k)*S,.02*S,.02*S,.02*S,SKIN,f);bxr(a,x,y-sink,z,.05*S,.01*S,.1*S,.006*S,.006*S,.05*S,WOOD,f,.3);return;}
+ const sp=run?1.6:1,sw=walk?Math.sin(ph*sp)*(run?.95:.65):0,bob=walk?Math.abs(Math.sin(ph*sp))*(run?.02:.012)*S:Math.sin(NOW*2+ph)*.003*S,kn=kneel?.045*S:0,lean=run?.35:0;
+ bxr(a,x,y,z,-.022*S,0,0,.016*S,.04*S-kn/2,.016*S,C.dark,f,sw,.08*S);bxr(a,x,y,z,.022*S,0,0,.016*S,.04*S-kn/2,.016*S,C.dark,f,-sw,.08*S);
+ const yb=.08*S-kn+bob,tw=walk?0:Math.sin(NOW*.7+ph)*.15;bxr(a,x,y+yb,z,0,0,0,.036*S,.045*S,.022*S,C.body,f+tw,lean,0);
+ bxr(a,x,y+yb,z,0,.09*S,lean*.03*S,.019*S,.02*S,.019*S,SKIN,f+tw*1.6);bxr(a,x,y+yb,z,0,.122*S,lean*.03*S,.026*S,.008*S,.026*S,C.hel,f+tw*1.6);
+ if(aim){const rc=Math.max(0,Math.sin(NOW*14+ph))*.012*S;bxr(a,x,y+yb,z,.03*S,.06*S,.03*S-rc,.006*S,.006*S,.055*S,WOOD,f,0,.06*S);bxr(a,x,y+yb,z,.05*S,.04*S,.02*S-rc,.011*S,.03*S,.011*S,C.body,f,-1.3,.07*S);bxr(a,x,y+yb,z,-.05*S,.04*S,.02*S,.011*S,.03*S,.011*S,C.body,f,-1.1,.07*S);}
+ else{bxr(a,x,y+yb,z,.03*S,.055*S,.0,.006*S,.006*S,.05*S,WOOD,f,-1.1,.06*S);bxr(a,x,y+yb,z,.05*S,.02*S,0,.011*S,.035*S,.011*S,C.body,f,-sw*.8,.08*S);bxr(a,x,y+yb,z,-.05*S,.02*S,0,.011*S,.035*S,.011*S,C.body,f,sw*.8,.08*S);}}
+function tankModel(a,x,y,z,f,C,S,turret,recoil,moving,simple){
+ bxr(a,x,y,z,0,0,0,.17*S,.045*S,.25*S,C.dark,f);if(simple){bxr(a,x,y,z,0,.09*S,0,.13*S,.04*S,.18*S,C.body,f);return;}
+ // 履帯の動き
+ const sh=moving?((NOW*1.6)%1):0;for(const s of[-1,1])for(let k=0;k<5;k++){const zz=(-.22+(k+sh)*.1)*S;if(zz>.24*S)continue;bxr(a,x,y,z,s*.15*S,.0,zz,.03*S,.048*S,.012*S,[.12,.12,.12],f);}
+ bxr(a,x,y,z,0,.09*S,0,.14*S,.04*S,.21*S,C.body,f);bxr(a,x,y,z,0,.09*S,.2*S,.13*S,.025*S,.03*S,C.body,f,.5,.09*S);
+ bxr(a,x,y,z,0,.17*S,-.02*S,.09*S,.04*S,.1*S,C.body,turret);bxr(a,x,y,z,0,.25*S,-.04*S,.03*S,.012*S,.03*S,C.dark,turret);
+ const rl=(.08-recoil*.06)*S;const tx=x+Math.sin(turret)*(.1*S+rl),tz=z+Math.cos(turret)*(.1*S+rl);bxr(a,tx,y,tz,0,.2*S,.1*S,.018*S,.018*S,.14*S,C.dark,turret);}
+function gunModel(a,x,y,z,f,C,S,recoil,simple){bxr(a,x,y,z,0,0,0,.1*S,.03*S,.07*S,C.dark,f);if(simple)return;
+ for(const s of[-1,1]){bxr(a,x,y,z,s*.1*S,0,0,.012*S,.055*S,.055*S,[.15,.15,.15],f);bxr(a,x,y,z,s*.05*S,0,-.18*S,.012*S,.012*S,.12*S,C.dark,f+s*.25);}
+ bxr(a,x,y,z,0,.07*S,.03*S,.09*S,.05*S,.008*S,C.body,f);bxr(a,x,y,z,0,.08*S,.02*S-recoil*.05*S,.022*S,.022*S,.2*S,METAL,f,-.45,.08*S);}
+function planeModel(a,x,y,z,f,C,S){bxr(a,x,y,z,0,0,0,.04*S,.035*S,.28*S,C.body,f);bxr(a,x,y,z,0,.03*S,.02*S,.34*S,.008*S,.07*S,C.body,f);bxr(a,x,y,z,0,.04*S,-.24*S,.12*S,.006*S,.04*S,C.body,f);bxr(a,x,y,z,0,.05*S,-.25*S,.006*S,.06*S,.04*S,C.dark,f);
+ const pr=NOW*40;bxr(a,x,y,z,0,.03*S,.29*S,.09*S*Math.abs(Math.cos(pr)),.006*S,.004*S,[.15,.15,.15],f);}
+// ---- 戦闘演出・粒子 ----
+const VFX=[],PART=[],FLY=[];
+const unitById=id=>G&&G.units.find(u=>u.id===id);
+function addVfx(a,d,delay,res){const ta=uTile(a),td=T(d.c,d.r);const ev={aid:a.id,did:d.id,ax:ta.x,az:ta.z,ay:TER[ta.t].h,dx:td.x,dz:td.z,dy:TER[td.t].h,type:a.type,dtype:d.type,t0:NOW+delay,dur:1.7,lastF:0,lastE:0,texts:res,side:a.side,started:false};VFX.push(ev);return ev;}
+function part(x,y,z,vx,vy,vz,life,size,col,kind,grow){PART.push({x,y,z,vx,vy,vz,l:life,L:life,s:size,c:col,k:kind,g:grow||0});if(PART.length>900)PART.splice(0,PART.length-900);}
+function explode(x,y,z,s){for(let i=0;i<9;i++)part(x,y+.1,z,(R()-.5)*1.6*s,R()*1.8*s,(R()-.5)*1.6*s,.35+R()*.4,(.07+R()*.08)*s*2,R()<.5?[1,.62,.15]:[1,.85,.35],'fire',1.5);
+ for(let i=0;i<7;i++)part(x+(R()-.5)*.3*s,y+.15,z+(R()-.5)*.3*s,(R()-.5)*.25,.35+R()*.35,(R()-.5)*.25,1.6+R()*1.4,(.08+R()*.06)*s*2,[.3,.29,.28],'smoke',1.6);
+ for(let i=0;i<5;i++)part(x,y+.1,z,(R()-.5)*2*s,1+R()*1.5,(R()-.5)*2*s,.8,.03*s,[.25,.2,.15],'debris');}
+function muzzle(x,y,z){part(x,y,z,0,.05,0,.07,.06,[1,.9,.5],'fire',2);}
+function tracer(x0,y0,z0,x1,y1,z1,arc,col){PART.push({k:'tr',x0,y0,z0,x1,y1,z1,l:arc?.9:.22,L:arc?.9:.22,arc,c:col||[1,.85,.45]});}
+function airStrikeFx(tx,tz,ty,side){const sgn=side?-1:1;FLY.push({x0:tx-8,z0:tz+sgn*14,x1:tx+8,z1:tz-sgn*14,y:3.2,t0:NOW,dur:2.4,side,tx,tz,ty,dropped:false});}
+function stepFx(dt){
+ for(let i=VFX.length-1;i>=0;i--){const e=VFX[i],k=(NOW-e.t0)/e.dur;if(k<0)continue;
+  if(!e.started){e.started=true;if(e.texts)for(const t of e.texts)fxs.push({...t,start:NOW+e.dur*.6});}
+  if(k>1){explode(e.dx,e.dy,e.dz,1.1);VFX.splice(i,1);continue;}
+  const ay=e.ay+.35,dy=e.dy+.3;
+  if(e.type==='inf'||e.type==='para'){if(NOW-e.lastF>.07){e.lastF=NOW;const ox=(R()-.5)*.6,oz=(R()-.5)*.6;muzzle(e.ax+ox,ay,e.az+oz);tracer(e.ax+ox,ay,e.az+oz,e.dx+(R()-.5)*.6,dy,e.dz+(R()-.5)*.6);}}
+  else if(e.type==='tank'){if(NOW-e.lastF>.45){e.lastF=NOW;muzzle(e.ax,ay+.15,e.az);tracer(e.ax,ay+.15,e.az,e.dx,dy,e.dz,false,[1,.75,.3]);setTimeout(()=>explode(e.dx+(R()-.5)*.5,e.dy,e.dz+(R()-.5)*.5,.8),200);}}
+  else if(e.type==='art'){if(NOW-e.lastF>.4){e.lastF=NOW;muzzle(e.ax,ay+.2,e.az);for(let s=0;s<3;s++)part(e.ax,ay+.2,e.az,(R()-.5)*.2,.5,(R()-.5)*.2,1.2,.1,[.75,.73,.7],'smoke',1.4);tracer(e.ax,ay+.2,e.az,e.dx+(R()-.5)*.6,e.dy,e.dz+(R()-.5)*.6,true,[1,.7,.3]);setTimeout(()=>explode(e.dx+(R()-.5)*.6,e.dy,e.dz+(R()-.5)*.6,1),850);}}
+  if(e.dtype!=='art'&&e.type!=='art'&&NOW-e.lastE>.16){e.lastE=NOW;muzzle(e.dx,dy,e.dz);tracer(e.dx+(R()-.5)*.4,dy,e.dz+(R()-.5)*.4,e.ax+(R()-.5)*.5,ay,e.az+(R()-.5)*.5,false,[1,.6,.4]);}}
+ for(let i=FLY.length-1;i>=0;i--){const f=FLY[i],k=(NOW-f.t0)/f.dur;if(k>1){FLY.splice(i,1);continue;}if(!f.dropped&&k>.45){f.dropped=true;for(let b=0;b<4;b++)setTimeout(()=>explode(f.tx+(R()-.5)*.8,f.ty,f.tz+(R()-.5)*.8,1.2),150+b*120);}}
+ for(let i=PART.length-1;i>=0;i--){const p=PART[i];p.l-=dt;if(p.l<=0){PART.splice(i,1);continue;}if(p.k==='tr')continue;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.k==='debris'){p.vy-=5*dt;if(p.y<0)p.y=0;}if(p.k==='fire'){p.vy-=.5*dt;p.vx*=.96;p.vz*=.96;}if(p.k==='smoke'){p.vx*=.98;p.vz*=.98;}}}
+function busyFx(){return VFX.length>0||FLY.length>0;}
+const fireB=mkBuf(),smokeB=mkBuf();
+function buildFx(){const fa=[],sa=[];
+ for(const p of PART){if(p.k==='tr'){const k=1-p.l/p.L,x=p.x0+(p.x1-p.x0)*k,z=p.z0+(p.z1-p.z0)*k,y=p.arc?p.y0+(p.y1-p.y0)*k+Math.sin(k*Math.PI)*2.2:p.y0+(p.y1-p.y0)*k;const dx=p.x1-p.x0,dz=p.z1-p.z0;bxr(fa,x,y,z,0,0,0,.012,.012,.09,p.c,Math.atan2(dx,dz));continue;}
+  const k=1-p.l/p.L,s=p.s*(1+p.g*k);if(p.k==='fire'){const f=1-k*.7;bxr(fa,p.x,p.y-s,p.z,0,0,0,s,s,s,p.c.map(v=>v*f),p.x*7);}else bxr(sa,p.x,p.y-s,p.z,0,0,0,s,s,s,p.k==='smoke'?p.c.map(v=>v+k*.25):p.c,p.z*5);}
+ upload(fireB,fa);upload(smokeB,sa);}
+const GHOST=[];
+function addGhost(u,big){const t=uTile(u);GHOST.push({x:t.x,y:TER[t.t].h,z:t.z,type:u.type,side:u.side+(u.ally?2:0),f:u.face,t0:NOW+(G.vdelay||0)+1.5});
+ fxs.push({x:t.x,z:t.z,y:TER[t.t].h+.4,s:'壊滅',c:'#ffd36b',l:2.2,start:NOW+(G.vdelay||0)+1.5,big:1});}
+const UVIS=new Map();
+function buildDyn(){const a=[];if(!G||selMode){upload(dynB,a);return;}const simple=cam.d>66,W_=innerWidth,H_=innerHeight;
+ const fighting=new Map();for(const e of VFX){if(NOW<e.t0)continue;const k=(NOW-e.t0)/e.dur;fighting.set(e.aid,{x:e.dx,z:e.dz,r:(NOW-e.t0)%.45<.12,att:true,k,melee:e.type!=='art'});if(e.did>=0)fighting.set(e.did,{x:e.ax,z:e.az,r:false,att:false,k});}
+ for(const u of G.units){if(u.side===1&&!seenE(u))continue;const[x,y,z]=unitPos(u);const sp=proj(x,y,z);if(!sp||sp[0]<-80||sp[0]>W_+80||sp[1]<-80||sp[1]>H_+80)continue;
+  const C=UC[u.side+(u.ally?2:0)],fi=fighting.get(u.id),walk=!!u.anim;let f=u.face;if(fi)f=Math.atan2(fi.x-x,fi.z-z);
+  hexTop(a,x,z,y+.05,.52,C.base);hexSide(a,x,z,y,y+.05,.52,C.base.map(v=>v*.65));const yy=y+.05,S=2.3;
+  let V=UVIS.get(u.id);if(!V){V={n:Math.ceil(u.hp/25),falls:[]};UVIS.set(u.id,V);}
+  if(u.type==='inf'||u.type==='para'){const n=Math.max(1,Math.ceil(u.hp/25));const form=[[-.18,.12],[.18,.12],[0,-.14],[-.3,-.12],[.3,-.12]];
+   const co=Math.cos(f),si=Math.sin(f);
+   if(n<V.n){for(let i=n+1;i<=Math.min(V.n,4);i++){const o=form[i]||[0,0];V.falls.push({ox:o[0],oz:o[1],t0:NOW+(fi?fi.k<.6?.6:0:0),f});}V.n=n;}else if(n>V.n)V.n=n;
+   // 突撃：攻撃側は敵に向かって前進して戻る
+   let cx=0,cz=0,run=false;if(fi&&fi.att&&fi.melee){const k=fi.k,d=Math.sin(Math.min(1,k*1.4)*Math.PI)*.5,dx=fi.x-x,dz=fi.z-z,l=Math.hypot(dx,dz)||1;cx=dx/l*d;cz=dz/l*d;run=k<.55;}
+   for(let i=0;i<n+1&&i<5;i++){const o=form[i],jx=fi&&!fi.att?Math.sin(NOW*30+i)*.01:0,X=x+o[0]*co+o[1]*si+cx+jx,Z=z-o[0]*si+o[1]*co+cz;
+    const kneel=!!fi&&!run&&(fi.att?i%2===0:true);soldier(a,X,yy,Z,f,C,S,walk||run,NOW*9+i*1.7,!!fi&&!run,kneel,simple,run);
+    if(fi&&fi.r&&!run&&!simple&&i<2)muzzle(X+Math.sin(f)*.22,yy+.3-(kneel?.1:0),Z+Math.cos(f)*.22);}
+   for(let j=V.falls.length-1;j>=0;j--){const fl=V.falls[j],tt=NOW-fl.t0;if(tt<0)continue;if(tt>3.5){V.falls.splice(j,1);continue;}const c2=Math.cos(fl.f),s2=Math.sin(fl.f);soldier(a,x+fl.ox*c2+fl.oz*s2,yy,z-fl.ox*s2+fl.oz*c2,fl.f,C,S,false,0,false,false,simple,false,tt/.45);}
+   if(u.drop&&!simple){const k=clamp((NOW-u.drop)/1.6,0,1);if(k<1){cone(a,x,yy+.9,z,.55,.35,8,[.9,.9,.85]);}}}
+  else if(u.type==='tank'){const tur=fi?f:u.face,bob=u.anim?Math.sin(NOW*18)*.012:0,rock=fi&&fi.r?-.02:0;tankModel(a,x,yy+bob,z+rock,u.face,C,S,tur,fi&&fi.r?1:0,!!u.anim,simple);
+   if(u.anim&&R()<.4)part(x-Math.sin(u.face)*.4,yy+.05,z-Math.cos(u.face)*.4,(R()-.5)*.3,.2,(R()-.5)*.3,.9,.07,[.55,.48,.38],'smoke',1.8);}
+  else{gunModel(a,x,yy,z,f,C,S,fi&&fi.r?1:0,simple);if(!simple){const co=Math.cos(f),si=Math.sin(f),ld=fi?Math.sin(NOW*6):0;for(const[k,o]of[[0,[-.2,-.22]],[1,[.2,-.25]]].map((v,i)=>[i,v[1]]))soldier(a,x+o[0]*co+o[1]*si,yy,z-o[0]*si+o[1]*co+(k?ld*.03:0),f,C,S*.9,!!fi&&k===1,NOW*6,false,!!fi&&k===0,false);}}}
+ // 残骸
+ for(let i=GHOST.length-1;i>=0;i--){const g=GHOST[i],tt=NOW-g.t0;if(tt<0)continue;if(tt>5){GHOST.splice(i,1);continue;}const C=UC[g.side];
+  if(g.type==='tank'){tankModel(a,g.x,g.y+.05-Math.max(0,tt-4)*.2,g.z,g.f,{base:C.base,body:[.18,.16,.14],dark:[.1,.1,.1]},2.3,g.f+.6,0,false,false);if(R()<.3)part(g.x,g.y+.5,g.z,(R()-.5)*.2,.5,(R()-.5)*.2,2,.12,[.18,.17,.16],'smoke',1.8);if(R()<.15)part(g.x,g.y+.3,g.z,0,.4,0,.4,.08,[1,.55,.15],'fire',1);}
+  else for(let k=0;k<3;k++){const o=[[-.15,.1],[.15,.05],[0,-.15]][k];soldier(a,g.x+o[0],g.y+.05,g.z+o[1],g.f+k,C,2.3,false,0,false,false,false,false,Math.min(tt/.45,1)+(tt>3?tt-1.0:0));}}
+ for(const fl of FLY){const k=(NOW-fl.t0)/fl.dur;if(k<0)continue;const x=fl.x0+(fl.x1-fl.x0)*k,z=fl.z0+(fl.z1-fl.z0)*k;planeModel(a,x,fl.y,z,Math.atan2(fl.x1-fl.x0,fl.z1-fl.z0),UC[fl.side],3);
+  if(k>.35&&k<.6)part(x,fl.y-.2,z,0,-3,0,.4,.04,[.2,.2,.2],'debris');}
+ if(G.P.navy)drawFleets(a);
+ upload(dynB,a);}
+
+let hlTiles=[];function buildHL(){const a=[];for(const h of hlTiles){hexTop(a,h.t.x,h.t.z,TER[h.t.t].h+.05,.9,h.c);}upload(hlB,a);}
+function persp(fov,asp,n,f){const t=1/Math.tan(fov/2),nf=1/(n-f);return[t/asp,0,0,0,0,t,0,0,0,0,(f+n)*nf,-1,0,0,2*f*n*nf,0];}
+function look(e,c,u){let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]];let l=Math.hypot(...z);z=z.map(v=>v/l);let x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]];l=Math.hypot(...x);x=x.map(v=>v/l);const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+ return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1];}
+function mul(a,b){const o=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s;}return o;}
+const cam={tx:MAPW/2,tz:MAPH/2,d:60,yaw:0,tyaw:0,pitch:.95,goal:null};let MVP=null,dpr=1;
+function flyTo(t,d,off){cam.goal={tx:t.x,tz:t.z+(d||14)*(off??.18),d:d||cam.d};}
+function resize(){dpr=Math.min(window.devicePixelRatio||1,2);for(const c of[cv,fxc]){c.width=innerWidth*dpr;c.height=innerHeight*dpr;}gl.viewport(0,0,cv.width,cv.height);}
+addEventListener('resize',resize);resize();
+function proj(x,y,z){const m=MVP,cx=m[0]*x+m[4]*y+m[8]*z+m[12],cy=m[1]*x+m[5]*y+m[9]*z+m[13],cw=m[3]*x+m[7]*y+m[11]*z+m[15];if(cw<=.1)return null;return[(cx/cw+1)/2*innerWidth,(1-cy/cw)/2*innerHeight,cw];}
+
+/* ================= 2D表示 ================= */
+const fxs=[];const fxText=(t,s,c)=>fxs.push({x:t.x,z:t.z,y:TER[t.t].h,s,c,l:1.6});const fxBoom=t=>fxs.push({x:t.x,z:t.z,y:TER[t.t].h,boom:1,l:.6});
+let pulse=0;
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function draw2D(){const c=fx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,innerWidth,innerHeight);c.textAlign='center';c.textBaseline='middle';
+ const far=cam.d>84,inGame=G&&!selMode&&screen==='game';
+ // 国名
+ if(far||!inGame){for(const N of NAT){const cp=capOf(N.i);if(!cp)continue;const p=proj(cp.tile.x,.5,cp.tile.z);if(!p||p[0]<-50||p[0]>innerWidth+50||p[1]<0||p[1]>innerHeight)continue;
+   const hi=(selMode&&(N.i===selMode.pick||N.i===selMode.target))||(G&&!selMode&&sideOf(N.i)>=0);const big=N.tiles>360;if(!hi&&!big&&cam.d>170)continue;if(!hi&&cam.d>290&&N.tiles<1000)continue;
+   c.font=`${hi?900:700} ${hi?15:big?13:11}px "Zen Kaku Gothic New",sans-serif`;c.lineWidth=4;c.strokeStyle='rgba(6,8,10,.85)';c.strokeText(N.n,p[0],p[1]);c.fillStyle=hi?'#fff':'rgba(236,233,223,.85)';c.fillText(N.n,p[0],p[1]);}}
+ if(!inGame)return;
+ // 都市
+ for(const ci of cities){const o=G.cown[ci.i];if(sideOf(o)<0)continue;if(far&&!ci.cap)continue;const t=ci.tile,p=proj(t.x,TER[t.t].h+.15,t.z+.62);if(!p||p[0]<-60||p[0]>innerWidth+60||p[1]<0||p[1]>innerHeight)continue;
+  const sc=clamp(16/p[2],.7,1.2),label=(ci.cap?'★':'')+ci.n,res=[ci.oil>2?'油':'',ci.st>3?'鉄':'',ci.ind>.25*NAT[ci.nat].k?'工':''].filter(Boolean).join('');
+  c.font=`700 ${Math.round(12*sc)}px "BIZ UDPGothic",sans-serif`;const tw=c.measureText(label).width,rw=res?res.length*11*sc+6:0,w=tw+rw+14;
+  c.fillStyle='rgba(8,10,13,.82)';rr(c,p[0]-w/2,p[1]-9*sc,w,18*sc,5);c.fill();c.fillStyle=sideOf(o)===1?'#ff9a8a':'#9cc8ff';c.fillRect(p[0]-w/2,p[1]-9*sc,3,18*sc);
+  c.fillStyle='#ece9df';c.textAlign='left';c.fillText(label,p[0]-w/2+8,p[1]+.5);if(res){c.font=`700 ${Math.round(10*sc)}px sans-serif`;c.fillStyle='#e9c46a';c.fillText(res,p[0]-w/2+10+tw,p[1]+.5);}c.textAlign='center';
+  if(G.cdef&&G.cdef[ci.i]<CDMAX(ci.i)||sideOf(o)===1&&!far){const k=G.cdef[ci.i]/CDMAX(ci.i);c.fillStyle='rgba(0,0,0,.7)';c.fillRect(p[0]-w/2,p[1]+10*sc,w,4);c.fillStyle=k>.5?'#cfd3c8':k>0?'#e9b04f':'#ef7d6d';c.fillRect(p[0]-w/2,p[1]+10*sc,w*k,4);}
+  const tr=G.train.filter(q=>q.ci===ci.i&&q.side===0).length;if(tr){c.fillStyle='#e9c46a';c.font='700 11px sans-serif';c.fillText(`編成中×${tr}`,p[0],p[1]+16*sc);}}
+ // 部隊
+ for(const u of G.units){if(u.side===1&&!seenE(u))continue;const[x,y,z]=unitPos(u),p=proj(x,y+1.15,z);if(!p||p[0]<-40||p[0]>innerWidth+40||p[1]<-40||p[1]>innerHeight+40)continue;
+  const sc=clamp(15/p[2],.65,1.25),w=38*sc,h=24*sc,X=p[0],Y=p[1],ready=u.side===0&&!u.ally&&!u.done&&u.mv>0&&!G.over,isSel=sel&&sel.u===u;
+  if(ready){c.strokeStyle=`rgba(233,196,106,${.55+.45*Math.sin(pulse*5)})`;c.lineWidth=4;rr(c,X-w/2-4,Y-h/2-4,w+8,h+8,7);c.stroke();}
+  if(isSel){c.strokeStyle='#fff';c.lineWidth=3;rr(c,X-w/2-5,Y-h/2-5,w+10,h+10,8);c.stroke();}
+  c.fillStyle=u.ally?(u.side?'#ffc2b4':'#c8e2ff'):u.side?'#ff8e7d':'#8fc0ff';c.strokeStyle='#0b0e12';c.lineWidth=2.5;
+  if(u.side){c.beginPath();c.moveTo(X,Y-h*.66);c.lineTo(X+w*.62,Y);c.lineTo(X,Y+h*.66);c.lineTo(X-w*.62,Y);c.closePath();}else rr(c,X-w/2,Y-h/2,w,h,5);c.fill();c.stroke();
+  c.beginPath();c.lineWidth=2;c.strokeStyle='#0b0e12';const gw=u.side?w*.28:w*.36,gh=u.side?h*.26:h*.34;
+  if(u.type==='inf'){c.moveTo(X-gw,Y-gh);c.lineTo(X+gw,Y+gh);c.moveTo(X-gw,Y+gh);c.lineTo(X+gw,Y-gh);}else if(u.type==='tank')c.ellipse(X,Y,gw*.8,gh*.62,0,0,6.283);else{c.moveTo(X+4,Y);c.arc(X,Y,4,0,6.283);}c.stroke();
+  c.font=`900 ${Math.round(10*sc)}px "Zen Kaku Gothic New",sans-serif`;c.fillStyle='#fff';c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.75)';const lab=(u.ally?NAT[u.nat].ab+'・':u.side?'敵':'')+UT[u.type].n;c.strokeText(lab,X,Y-h/2-8*sc);c.fillText(lab,X,Y-h/2-8*sc);
+  c.fillStyle='rgba(0,0,0,.7)';c.fillRect(X-w/2,Y+h/2+3,w,5);c.fillStyle=u.hp>60?'#7fd09a':u.hp>30?'#e9b04f':'#ef7d6d';c.fillRect(X-w/2,Y+h/2+3,w*u.hp/100,5);if(sc>.8){c.font='700 9px sans-serif';c.fillStyle='#fff';c.textAlign='left';c.fillText(Math.round(u.hp)+'%',X+w/2+3,Y+h/2+6);c.textAlign='center';}
+  if(!u.sup){c.font='700 10px sans-serif';c.fillStyle='#ff8e7d';c.fillText('補給切れ',X,Y+h/2+15);}else if(u.fort>0&&u.side===0&&!ready){c.font='700 10px sans-serif';c.fillStyle='#cfd3c8';c.fillText('陣地',X,Y+h/2+15);}}
+ {const cp=capOf(G.en).tile,p=proj(cp.x,.5,cp.z),W_=innerWidth,H_=innerHeight,m=60;if(p){const on=p[0]>6&&p[0]<W_-6&&p[1]>90&&p[1]<H_-150;
+  if(!on){const cx=W_/2,cy=H_/2,dx=p[0]-cx,dy=p[1]-cy,k=Math.min((W_/2-m)/Math.abs(dx||1),(H_/2-160)/Math.abs(dy||1)),ax=cx+dx*k,ay=cy+dy*k,an=Math.atan2(dy,dx);
+   c.save();c.translate(ax,ay);c.rotate(an);c.fillStyle='rgba(239,125,109,.95)';c.beginPath();c.moveTo(16,0);c.lineTo(-8,-10);c.lineTo(-8,10);c.closePath();c.fill();c.restore();
+   c.font='700 12px "BIZ UDPGothic",sans-serif';c.lineWidth=4;c.strokeStyle='rgba(0,0,0,.8)';const lx=ax-Math.cos(an)*30,ly=ay-Math.sin(an)*22;c.strokeText('目標 '+capOf(G.en).n,lx,ly);c.fillStyle='#ffb3a6';c.fillText('目標 '+capOf(G.en).n,lx,ly);}
+  else{c.font='900 13px "Zen Kaku Gothic New",sans-serif';c.lineWidth=4;c.strokeStyle='rgba(0,0,0,.8)';c.strokeText('目標',p[0],p[1]-38);c.fillStyle='#ffb3a6';c.fillText('目標',p[0],p[1]-38);}}}
+ for(let i=fxs.length-1;i>=0;i--){const f=fxs[i];if(f.start&&f.start>NOW)continue;const p=proj(f.x,f.y+1.6+(1.6-f.l)*.8,f.z);f.l-=1/60;if(f.l<=0){fxs.splice(i,1);continue;}if(!p)continue;
+  if(f.boom){c.fillStyle=`rgba(255,170,80,${f.l*1.4})`;c.beginPath();c.arc(p[0],p[1]+24,(1-f.l/.6)*36+6,0,6.283);c.fill();}else{c.font=f.big?'900 26px "Zen Kaku Gothic New",sans-serif':'900 18px sans-serif';c.lineWidth=4;c.strokeStyle='rgba(0,0,0,.7)';c.strokeText(f.s,p[0],p[1]);c.fillStyle=f.c;c.fillText(f.s,p[0],p[1]);}}}
+
+/* ================= ループ ================= */
+let last=performance.now(),screen='notice';
+const angD=(a,b)=>{let d=a-b;while(d>Math.PI)d-=6.2832;while(d<-Math.PI)d+=6.2832;return d;};
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;pulse+=dt;NOW=now/1000;stepFx(dt);
+ if(screen==='title'||screen==='notice'){cam.tx+=dt*3;if(cam.tx>MAPW-20)cam.tx=20;cam.tz=MAPH*.45+Math.sin(now/9000)*6;cam.d=66;cam.pitch=.78;}
+ if(cam.goal){const g=cam.goal,k=Math.min(1,dt*3.5);cam.tx+=(g.tx-cam.tx)*k;cam.tz+=(g.tz-cam.tz)*k;cam.d+=(g.d-cam.d)*k;if(Math.abs(g.tx-cam.tx)<.05&&Math.abs(g.d-cam.d)<.05)cam.goal=null;}
+ cam.d=clamp(cam.d,5,360);cam.tx=clamp(cam.tx,0,MAPW);cam.tz=clamp(cam.tz,0,MAPH);cam.yaw+=angD(cam.tyaw,cam.yaw)*Math.min(1,dt*8);
+ const cp=Math.cos(cam.pitch),eye=[cam.tx+Math.sin(cam.yaw)*cp*cam.d,Math.sin(cam.pitch)*cam.d,cam.tz+Math.cos(cam.yaw)*cp*cam.d];
+ MVP=mul(persp(.85,innerWidth/innerHeight,.5,600),look(eye,[cam.tx,0,cam.tz],[0,1,0]));
+ if(G)for(const u of G.units)if(u.anim){u.anim.t+=dt;if(u.anim.t*u.anim.sp>=u.anim.pts.length-1)delete u.anim;}
+ if(dirty)buildStatic();buildDyn();
+ gl.clearColor(...BG,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ gl.uniformMatrix4fv(loc.M,false,new Float32Array(MVP));gl.uniform3f(loc.L,-.45,.8,.35);gl.uniform3f(loc.F,...BG);gl.uniform2f(loc.FD,cam.d*1.3,cam.d*3.4);
+ gl.uniform1f(loc.E,0);gl.disable(gl.BLEND);drawB(seaB,1);drawB(staticB,1);drawB(dynB,1);
+ buildFx();gl.uniform1f(loc.E,1);gl.enable(gl.BLEND);gl.depthMask(false);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);drawB(smokeB,.55);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);drawB(fireB,.95);gl.depthMask(true);gl.disable(gl.BLEND);gl.uniform1f(loc.E,0);
+ if(hlB.n){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawB(hlB,.42+.12*Math.sin(pulse*4));gl.depthMask(true);}
+ draw2D();}
+
+/* ================= 入力 ================= */
+let sel=null;const ptrs=new Map();let pinch=null,multi=false;
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(_){}ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,drag:false,btn:e.button});cam.goal=null;
+ if(ptrs.size===2){multi=true;const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),a:Math.atan2(b.y-a.y,b.x-a.x)};}});
+cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(Math.hypot(p.x-p.sx,p.y-p.sy)>8)p.drag=true;
+ if(ptrs.size===1&&!multi&&p.drag){if(p.btn===2){cam.tyaw-=dx*.008;cam.yaw=cam.tyaw;}else pan(dx,dy);}
+ else if(ptrs.size===2&&pinch){const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y),an=Math.atan2(b.y-a.y,b.x-a.x);if(d>10)cam.d*=pinch.d/d;cam.tyaw-=angD(an,pinch.a);cam.yaw=cam.tyaw;pinch={d,a:an};}});
+function upP(e){const p=ptrs.get(e.pointerId);if(!p)return;ptrs.delete(e.pointerId);if(!p.drag&&!multi&&e.type==='pointerup'&&p.btn!==2)tap(p.x,p.y);if(!ptrs.size){multi=false;pinch=null;}}
+cv.addEventListener('pointerup',upP);cv.addEventListener('pointercancel',upP);
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.goal=null;cam.d*=Math.exp(e.deltaY*.0012);},{passive:false});
+function pan(dx,dy){const s=cam.d*.0021,c=Math.cos(cam.yaw),n=Math.sin(cam.yaw);cam.tx-=(c*dx+n*dy)*s;cam.tz-=(-n*dx+c*dy)*s;}
+addEventListener('keydown',e=>{if(screen!=='game'||$('sheet').style.display==='flex'||$('ov').style.display==='flex')return;const k=e.key.toLowerCase(),s=40;if(k==='w'||k==='arrowup')pan(0,s);if(k==='s'||k==='arrowdown')pan(0,-s);if(k==='a'||k==='arrowleft')pan(s,0);if(k==='d'||k==='arrowright')pan(-s,0);if(k==='q')cam.tyaw+=Math.PI/3;if(k==='e')cam.tyaw-=Math.PI/3;if(k==='enter')mainAct();if(k===' '){e.preventDefault();nextUnit();}});
+function inv4(m){const a=m,o=new Array(16);const b00=a[0]*a[5]-a[1]*a[4],b01=a[0]*a[6]-a[2]*a[4],b02=a[0]*a[7]-a[3]*a[4],b03=a[1]*a[6]-a[2]*a[5],b04=a[1]*a[7]-a[3]*a[5],b05=a[2]*a[7]-a[3]*a[6],b06=a[8]*a[13]-a[9]*a[12],b07=a[8]*a[14]-a[10]*a[12],b08=a[8]*a[15]-a[11]*a[12],b09=a[9]*a[14]-a[10]*a[13],b10=a[9]*a[15]-a[11]*a[13],b11=a[10]*a[15]-a[11]*a[14];let d=b00*b11-b01*b10+b02*b09+b03*b08-b04*b07+b05*b06;if(!d)return null;d=1/d;
+ o[0]=(a[5]*b11-a[6]*b10+a[7]*b09)*d;o[1]=(a[2]*b10-a[1]*b11-a[3]*b09)*d;o[2]=(a[13]*b05-a[14]*b04+a[15]*b03)*d;o[3]=(a[10]*b04-a[9]*b05-a[11]*b03)*d;o[4]=(a[6]*b08-a[4]*b11-a[7]*b07)*d;o[5]=(a[0]*b11-a[2]*b08+a[3]*b07)*d;o[6]=(a[14]*b02-a[12]*b05-a[15]*b01)*d;o[7]=(a[8]*b05-a[10]*b02+a[11]*b01)*d;o[8]=(a[4]*b10-a[5]*b08+a[7]*b06)*d;o[9]=(a[1]*b08-a[0]*b10-a[3]*b06)*d;o[10]=(a[12]*b04-a[13]*b02+a[15]*b00)*d;o[11]=(a[9]*b02-a[8]*b04-a[11]*b00)*d;o[12]=(a[5]*b07-a[4]*b09-a[6]*b06)*d;o[13]=(a[0]*b09-a[1]*b07+a[2]*b06)*d;o[14]=(a[13]*b01-a[12]*b03-a[14]*b00)*d;o[15]=(a[8]*b03-a[9]*b01+a[10]*b00)*d;return o;}
+function pickTile(x,y){const I=inv4(MVP);if(!I)return null;const nx=x/innerWidth*2-1,ny=1-y/innerHeight*2;const un=(z)=>{const v=[nx,ny,z,1],o=[0,0,0,0];for(let i=0;i<4;i++)o[i]=I[i]*v[0]+I[4+i]*v[1]+I[8+i]*v[2]+I[12+i]*v[3];return[o[0]/o[3],o[1]/o[3],o[2]/o[3]];};
+ const p0=un(-1),p1=un(1);let best=null;for(const hy of[.25,0]){const k=(hy-p0[1])/(p1[1]-p0[1]);if(!(k>0))continue;const wx=p0[0]+(p1[0]-p0[0])*k,wz=p0[2]+(p1[2]-p0[2])*k;const r0=Math.round(wz/1.5);let bd=1e9;
+  for(let r=r0-1;r<=r0+1;r++)for(let dc=-1;dc<=1;dc++){const c=Math.round(wx/SQ3-.5*(r&1))+dc,t=T(c,r);if(!t)continue;const d=(t.x-wx)**2+(t.z-wz)**2;if(d<bd){bd=d;best=t;}}if(best&&bd<1.3)return best;}return best;}
+function pickFlag(x,y){let best=null,bd=28;for(const u of G.units){if(u.side===1&&!seenE(u))continue;const[ux,uy,uz]=unitPos(u),p=proj(ux,uy+1.15,uz);if(!p)continue;const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=u;}}return best;}
+function tap(x,y){if(screen==='setup'){const t=pickTile(x,y);if(t&&t.land&&t.nat>=0&&t.nat<100)setupTap(t.nat);return;}
+ if(screen!=='game'||busy||!G)return;const fu=pickFlag(x,y),t=fu?uTile(fu):pickTile(x,y);if(!t)return;const u=unitAt(t);
+ if(sel&&sel.u&&sel.u.side===0&&!sel.u.ally&&!G.over){const me=sel.u;
+  if(sel.drop){if(sel.drop.includes(t)){paraDrop(me,t);calcVis();supplyCalc(0);supplyCalc(1);afterAct(me);return;}sel.drop=null;selectUnit(me);return;}
+  if(sel.land){if(sel.land.includes(t)){if(land(me,t)){calcVis();supplyCalc(0);supplyCalc(1);afterAct(me);}else{showOv('生産力が足りない','<p>遠くへの上陸作戦には生産力が必要です。</p>');}return;}sel.land=null;selectUnit(me);return;}
+  if(!u&&t.city>=0){const op=sel.atk.find(o=>o.city===t.city);if(op){if(sel.pending&&sel.pending.city===t.city){fightCity(me,t.city,op.from);supplyCalc(0);supplyCalc(1);calcVis();dirty=true;afterAct(me);return;}sel.pending={city:t.city};showCard();return;}}
+  if(u&&u.side===1&&seenE(u)){const op=sel.atk.find(o=>o.e===u);if(op){if(sel.pending===u){fight(me,u,op.from);supplyCalc(0);supplyCalc(1);calcVis();dirty=true;afterAct(me);return;}sel.pending=u;showCard();return;}}
+  else if(!u&&sel.reach&&sel.reach.get(t)&&t!==uTile(me)){moveAlong(me,t);calcVis();supplyCalc(0);afterAct(me);return;}}
+ if(u&&(u.side===0||seenE(u))){selectUnit(u);return;}
+ if(t.city>=0){sel={city:t.city,tile:t};hlTiles=[{t,c:[1,.85,.4]}];buildHL();showCard();return;}
+ sel={tile:t};hlTiles=t.land?[{t,c:[1,1,1]}]:[];buildHL();showCard();}
+function afterAct(u){if(G.over){render();return;}if(G.units.includes(u)&&u.mv>0&&!u.done)selectUnit(u);else{sel=null;hlTiles=[];buildHL();}render();}
+function selectUnit(u){sel={u};hlTiles=[{t:uTile(u),c:[1,1,1]}];
+ if(u.side===0&&!u.ally&&!u.done&&u.mv>0&&!G.over){sel.reach=reach(u);sel.atk=attackOpts(u,VIS);for(const[t]of sel.reach)if(t!==uTile(u))hlTiles.push({t,c:[.45,.95,.55]});for(const o of sel.atk)hlTiles.push({t:o.e?uTile(o.e):o.t,c:o.e?[1,.35,.3]:[1,.55,.2]});}else sel.atk=[];
+ buildHL();showCard();}
+function startLanding(u){sel.land=landOpts(u);hlTiles=[{t:uTile(u),c:[1,1,1]},...sel.land.map(t=>({t,c:tSide(t)===1?[1,.6,.3]:[.4,.8,1]}))];buildHL();showCard();}
+function nextUnit(){const L=G.units.filter(u=>u.side===0&&!u.ally&&!u.done&&u.mv>0);if(!L.length){showCard();return;}const cur=sel&&sel.u?L.indexOf(sel.u):-1;const u=L[(cur+1)%L.length];selectUnit(u);flyTo(uTile(u),Math.min(Math.max(cam.d,14),20));}
+$('rotL').onclick=()=>cam.tyaw+=Math.PI/3;$('rotR').onclick=()=>cam.tyaw-=Math.PI/3;$('zin').onclick=()=>{cam.goal=null;cam.d*=.75;};$('zout').onclick=()=>{cam.goal=null;cam.d*=1.33;};
+$('home').onclick=()=>flyTo(capOf(G.pn).tile,16);$('world').onclick=()=>{cam.goal={tx:MAPW/2,tz:MAPH/2+24,d:320};};
+$('front').onclick=()=>{const L=G.units.filter(u=>u.side===0);if(!L.length)return;let best=L[0],bd=99;for(const u of L){const e=G.units.filter(x=>x.side===1);const d=e.length?Math.min(...e.map(x=>hd(uTile(x),uTile(u)))):99;if(d<bd){bd=d;best=u;}}flyTo(uTile(best),18);};
+
+/* ================= UI（ゲーム） ================= */
+function kpi(){const P=G.P,L=P.L,k=(l,v,c)=>`<div class="k">${l}<b class="${c||''}">${v}</b></div>`;
+ $('date').innerHTML=`${dateTxt(G.m)}${season(G.m)[0]?'・'+season(G.m)[0]:''}<small>${esc(NAT[G.pn].n)} ${esc(NAT[G.pn].title)} ${esc(G.leader)}</small>`;
+ $('kpi').innerHTML=k('支持率',f0(P.sup)+'%',P.sup>=50?'ok':P.sup<30?'bad':'wn')+k('生産力',f0(P.PP)+`<small style="font-size:10px;font-weight:400"> +${f0(L.ppIn||0)}</small>`)+k('予備兵',f0(P.pool)+'万')+k('石油',pc(L.oilR),L.oilR>=.95?'ok':L.oilR<.7?'bad':'wn')+k('外貨',f0(P.gold),P.gold>150?'ok':P.gold<50?'bad':'wn')+k('インフレ',pc(P.infA),P.infA<.1?'ok':P.infA>.4?'bad':'wn')+k('国際緊張',f0(G.T),G.T<40?'ok':G.T>=60?'bad':'wn')+k('軍部',f0(P.fac.mil),P.fac.mil>=60?'ok':P.fac.mil<30?'bad':'wn')+k('財界',f0(P.fac.biz),P.fac.biz>=60?'ok':P.fac.biz<30?'bad':'wn')+k('陣営',`味方${G.allyP.length}・敵側${G.allyE.length}`);}
+const menU=(N,ty)=>UT[ty].men*N.menPer;
+function tips(){const P=G.P,L=P.L,t=[];const left=G.units.filter(u=>u.side===0&&!u.ally&&!u.done&&u.mv>0).length;if(G.over)return['戦争は終わった。結果を見るか、タイトルに戻ろう'];
+ if(G.units.some(u=>u.side===0&&!u.sup))t.push('補給が切れた部隊がいる（毎月戦力−10）。首都か港とつながる位置へ下げよう');
+ if(G.units.some(u=>u.side===1&&seenE(u)&&hd(uTile(u),capOf(G.pn).tile)<=3))t.push('敵が首都に迫っている。首都の守りを固めよう');
+ if(!G.link&&G.m<3&&!G.units.some(u=>u.side===0&&tSide(uTile(u))===1))t.push(`${NAT[G.en].n}とは陸続きではない。海岸の部隊を選び「上陸作戦」で海を渡ろう`);
+ if(L.oilR<.8)t.push('石油が足りない。戦車が弱くなる。敵の油田（「油」の都市）を奪うか、外貨を確保しよう');
+ if(P.gold<60)t.push('外貨が尽きそう。軍需への転換を下げて輸出を増やすか、「政策」で金の供出を');
+ if(P.infA>.3)t.push('インフレが高い。「政策」で国債の割合や税率を上げるか、配給制・価格統制を');
+ if(P.sup<35)t.push('支持率が低い。宣伝費を増やし、税率を下げ、無理な攻撃を控えよう');
+ if(G.offers&&G.offers.length)t.push('各国から交渉が届いている');
+ if(G.m>=1&&!G.allyP.length&&third().some(X=>G.rel[X.i].p>=55&&sideOf(X.i)<0))t.push('参戦してくれそうな国がある。「政策・経済」の外交で参戦を要請しよう');
+ if(G.allyE.length)t.push(`${G.allyE.map(i=>NAT[i].n).join('・')}が敵側で参戦している。首都を落とせば離脱させられる`);
+ if(G.T>50)t.push('国際的な緊張が高い。制裁されると輸入が止まる。外交工作費を増やそう');
+ if(P.PP>=UT.inf.cost&&P.pool>=menU(P,'inf')&&!G.train.some(q=>q.side===0&&q.ready>G.m))t.push(`生産力が${f0(P.PP)}ある。自国の都市をタップして軍団を編成しよう`);
+ if(left)t.push(`まだ動かしていない部隊が${left}つある（金色の枠）。「次の部隊」で順に選べる`);
+ if(!t.length)t.push('準備はできた。「月を終える」で1か月進めよう');return t;}
+function leftUnits(){return G.units.filter(u=>u.side===0&&!u.ally&&!u.done&&u.mv>0);}
+function goalInfo(){const cap=capOf(G.en),mine=G.units.filter(u=>u.side===0&&!u.ally);const d=mine.length?Math.min(...mine.map(u=>hd(uTile(u),cap.tile))):99;return{cap,d};}
+function steps(){const left=leftUnits().length,all=G.units.filter(u=>u.side===0&&!u.ally).length,gi=goalInfo();
+ $('goal').innerHTML=`<div class="gl">目標：<b>${esc(gi.cap.n)}</b>（${esc(NAT[G.en].n)}の首都）を占領　<span class="hint" style="margin:0">いちばん近い部隊から${gi.d}マス</span><div class="prog">${Array.from({length:Math.min(all,24)},(_,i)=>`<span class="${i<all-left?'d':i===all-left?'n':''}"></span>`).join('')}</div></div><button id="seeGoal">目標を見る</button>`;
+ $('seeGoal').onclick=()=>flyTo(gi.cap.tile,24);
+ const mb=$('main');const ar='<svg viewBox="0 0 24 24" class="ic" style="margin:0 0 0 6px"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';if(G.over){mb.textContent='結果を見る';}else if(left){mb.innerHTML=`次の部隊へ <small style="font-weight:500;opacity:.75">残り${left}</small>${ar}`;}else mb.innerHTML=`月を終える${ar}`;
+ $('auto').disabled=G.over||!left;coach();}
+function mainAct(){if(!G)return;if(G.over){showEnd();return;}if(leftUnits().length){nextUnit();return;}endTurn();}
+$('main').onclick=mainAct;
+$('auto').onclick=()=>{const L=leftUnits();if(!L.length)return;showOv('残りの部隊をおまかせにしますか？',`<p>まだ動かしていない${L.length}つの部隊を、それぞれのおすすめ行動（有利な攻撃・目標への前進・陣地づくり）で自動的に動かします。</p>`,[['おまかせで動かす',()=>{closeOv();autoAll();}],['動かさずに月を終える',()=>{closeOv();endTurn();}],['自分で動かす',closeOv]]);};
+function recommend(u){if(u.done||u.mv<=0)return null;if(u.type==='para'){const dc=dropOpts(u).filter(t=>t.city>=0&&sideOf(G.cown[t.city])===1);if(dc.length)return{k:'drop',t:dc[0],label:`${cities[dc[0].city].n}へ降下して占領`,why:'守りのない敵の都市'};}const ops=attackOpts(u,VIS);let best=null,bs=0;
+ for(const o of ops){if(o.city!==undefined){const pr=predictCity(u,o.city),sc=pr.dd/(pr.da+5)*(G.cdef[o.city]<=pr.dd?3:1);if(sc>bs){bs=sc;best={k:'city',o,pr};}continue;}const pr=predict(u,o.e);const sc=pr.dd/(pr.da+5)*(o.e.hp<40?1.4:1);if((pr.s>=1.1||o.e.hp<25)&&sc>bs){bs=sc;best={k:'atk',o,pr};}}
+ if(best&&best.k==='city')return{...best,label:`${cities[best.o.city].n}を攻撃`,why:`防衛力 ${G.cdef[best.o.city]} → 約${Math.max(0,G.cdef[best.o.city]-Math.round(best.pr.dd))}${G.cdef[best.o.city]<=best.pr.dd?'（占領できる見込み）':''}`};
+ if(best)return{...best,label:`敵の${UT[best.o.e.type].n}を攻撃`,why:`予想：敵−${f0(best.pr.dd)}／味方−${f0(best.pr.da)}（${best.pr.s>=1.3?'有利':'やや有利'}）`};
+ const here=uTile(u);const ec=G.units.filter(e=>e.side===1&&seenE(e)&&hd(uTile(e),here)<=2);
+ if(here.city>=0&&ec.length&&sideOf(G.cown[here.city])===0)return{k:'fort',label:'この都市を守る',why:'敵が近い。都市にこもると守りが固い'};
+ const tgts=sideCities(1).map(c=>c.tile);if(!tgts.length)return{k:'fort',label:'陣地を築く',why:''};
+ const tg=tgts.sort((a,b)=>hd(here,a)-hd(here,b))[0],rm=reach(u);let bt=null,bv=hd(here,tg);
+ for(const[t]of rm){if(t===here)continue;const thr=nbl(t).filter(n=>{const o=unitAt(n);return o&&o.side===1;}).reduce((a,n)=>a+attPow(unitAt(n)),0);if(thr>defPow(u,null)*1.6)continue;const v=hd(t,tg)-TER[t.t].def*.3;if(v<bv-.01){bv=v;bt=t;}}
+ if(bt)return{k:'move',t:bt,label:`${cities[tg.home]?cities[tg.home].n:'目標'}へ前進`,why:`${hd(here,tg)}マス → ${hd(bt,tg)}マス`};
+ const lo=landOpts(u).filter(x=>tSide(x)===1);if(lo.length){const t=lo.sort((a,b)=>hd(a,tg)-hd(b,tg))[0];return{k:'land',t,label:'上陸作戦で海を渡る',why:`${cities[t.home]?cities[t.home].n:'敵地'}の近くへ上陸`};}
+ return{k:'fort',label:'陣地を築いて待つ',why:'動ける場所がない。守りを固める'};}
+function doRec(u,r){if(!r)return;if(r.k==='city')fightCity(u,r.o.city,r.o.from);else if(r.k==='atk')fight(u,r.o.e,r.o.from);else if(r.k==='move')moveAlong(u,r.t);else if(r.k==='drop'){paraDrop(u,r.t);}else if(r.k==='land'){if(!land(u,r.t)){u.done=true;u.mv=0;}}else{u.done=true;u.mv=0;}supplyCalc(0);supplyCalc(1);calcVis();dirty=true;}
+function autoAll(){for(const u of leftUnits()){if(G.over)break;doRec(u,recommend(u));}sel=null;hlTiles=[];buildHL();render();}
+const TUT=[
+ {h:'ようこそ、指導者どの',p:'<b style="color:#8fc0ff">青</b>があなたの国、<b style="color:#ff8e7d">赤</b>が相手国です。目標は、赤い国の首都（上の「◎目標」）を占領すること。1ターンは1か月です。',btn:'次へ'},
+ {h:'部隊を選ぶ',p:'<b style="color:var(--gold)">金色に光る旗</b>が、今月まだ動かせる部隊です。旗をタップするか、右下の「次の部隊へ」を押してみましょう。',hl:'main',wait:()=>sel&&sel.u&&sel.u.side===0&&!sel.u.ally},
+ {h:'動かす',p:'<b style="color:#7fd09a">緑のマス</b>が移動できる場所です。緑のマスをタップして部隊を動かしましょう。迷ったら、下の「おすすめ」を押すだけでもOK。',hl:'card',wait:()=>G.units.some(u=>u.side===0&&!u.ally&&u.moved)},
+ {h:'攻撃と占領',p:'<b style="color:#ff8e7d">赤いマス</b>は攻撃できる敵、<b style="color:#ffb36b">オレンジのマス</b>は攻撃できる都市です。1回タップで損害の予想、もう1回で攻撃。部隊は戦力が0で壊滅し、都市は防衛力が0になると占領できます。',btn:'次へ'},
+ {h:'まとめて動かす',p:'部隊が多いときは「おまかせ」で、残りの部隊をおすすめ通りに一度に動かせます。',hl:'auto',btn:'次へ'},
+ {h:'国を動かす',p:'自国の都市をタップすると新しい軍団を作れます。経済・外交・政治・三軍の戦力は「政策・外交」で決めます（毎月でなくてOK）。',hl:'pol',btn:'次へ'},
+ {h:'月を終える',p:'準備ができたら「月を終える ▶」。相手国が動き、戦闘の様子が流れたあと、4面の新聞が届きます。チュートリアルはこれで終わりです。健闘を！',hl:'main',btn:'はじめる'}];
+let tutI=-1;
+function tutStart(){tutI=0;tutShow();}
+function tutEnd(){tutI=-1;$('tut').style.display='none';document.querySelectorAll('.tut-hl').forEach(e=>e.classList.remove('tut-hl'));try{localStorage.setItem('wfront_tut','done');}catch(e){}coach();}
+function tutShow(){document.querySelectorAll('.tut-hl').forEach(e=>e.classList.remove('tut-hl'));if(tutI<0||!G)return;const s=TUT[tutI],el=$('tut');
+ el.innerHTML=`<div class="st">チュートリアル ${tutI+1} / ${TUT.length}</div><h3>${s.h}</h3><p>${s.p}</p><div class="dots">${TUT.map((_,i)=>`<i class="${i<=tutI?'on':''}"></i>`).join('')}</div><div class="row" style="margin-top:10px">${s.btn?`<button class="gold" id="tutN" style="flex:1">${s.btn}</button>`:'<span class="hint" style="flex:1;align-self:center;margin:0">操作するとすすみます</span>'}<button id="tutS">スキップ</button></div>`;
+ el.style.display='block';if(s.hl&&$(s.hl))$(s.hl).classList.add('tut-hl');
+ if($('tutN'))$('tutN').onclick=()=>{tutI++;if(tutI>=TUT.length)tutEnd();else tutShow();};$('tutS').onclick=tutEnd;
+ if(tutI===0)cam.goal={tx:(capOf(G.pn).tile.x+capOf(G.en).tile.x)/2,tz:(capOf(G.pn).tile.z+capOf(G.en).tile.z)/2+8,d:Math.max(30,hd(capOf(G.pn).tile,capOf(G.en).tile)*1.4)};}
+function tutCheck(){if(tutI<0)return;const s=TUT[tutI];if(s.wait&&s.wait()){tutI++;tutShow();}}
+let guideOn=true;try{guideOn=localStorage.getItem('wfront_guide')!=='off';}catch(e){}
+$('guide').onclick=()=>{guideOn=!guideOn;try{localStorage.setItem('wfront_guide',guideOn?'on':'off');}catch(e){}coach();};
+function coach(){const el=$('coach');if(tutI>=0){el.style.display='none';return;}$('guide').classList.toggle('on',guideOn);if(G&&G.enemyPhase){el.innerHTML='<span class="no">…</span>相手国の部隊が動いています。戦闘の様子を見ていてください。';el.style.display='block';return;}if(!guideOn||!G||G.over||(sel&&(sel.u||sel.city!==undefined))){el.style.display='none';return;}
+ const left=leftUnits().length;let n,h,s='';
+ if(sel&&sel.drop){n=2;h='降下したいマスをタップ。';s='オレンジは敵地。空き都市なら占領できる。';}
+ else if(sel&&sel.land){n=2;h='オレンジのマスをタップすると、そこへ上陸します。';s='水色は自国の海岸。遠くへ渡るほど生産力を使います。';}
+ else if(sel&&sel.pending){n=2;h='損害の予想を見て「攻撃する」を押しましょう。';s='敵の数字が大きいほど有利。不利なら「やめる」。';}
+ else if(sel&&sel.u&&sel.u.side===0&&!sel.u.ally&&!sel.u.done&&sel.u.mv>0){n=2;h='<b style="color:#7fd09a">緑のマス</b>をタップで移動、<b style="color:#ff8e7d">赤いマス</b>の敵をタップで攻撃。';s='迷ったら下の「おすすめ」を押すだけでOK。';}
+ else if(left){n=1;h=`金色に光る旗が、今月まだ動かせる部隊です（残り${left}）。旗をタップするか「次の部隊へ」を押しましょう。`;s=G.m===0?'全部まとめて動かしたいときは「おまかせ」。':'';}
+ else if(G.P.PP>=UT.inf.cost&&G.P.pool>=menU(G.P,'inf')&&!G.train.some(q=>q.side===0&&q.ready>G.m)){n=3;h='部隊は全部動かしました。生産力が貯まっているので、自国の都市をタップすると新しい軍団を作れます（しなくてもOK）。';s='終わったら「月を終える」。';}
+ else{n=3;h='今月の指揮は完了です。「月を終える ▶」を押すと、相手が動いて1か月進みます。';s='経済や外交は「政策・外交」でいつでも変えられます。';}
+ el.innerHTML=`<span class="no">${n}</span>${h}${s?`<small>${s}</small>`:''}`;el.style.display='block';}
+const TDESC={inf:'歩兵：守りに強く、都市を占領できる。',tank:'戦車：速く動けて平地で強い。石油を使う。',art:'砲兵：2マス先の敵を攻撃でき、反撃を受けない。守りは弱い。',para:'空挺：落下傘で7マス先まで降下できる。敵の後方の都市を奪う。'};
+const st2=(a,b,c)=>`<div><span>${a}</span><b class="${c||''}">${b}</b></div>`;
+function showCard(){coach();const el=$('card'),P=G.P;
+ if(!sel){const tp=tips();el.innerHTML=`<h3>作戦室<small>${G.units.filter(u=>u.side===0&&!u.ally).length}軍団・都市${ownCities(0).length}</small></h3><p class="hint" style="margin-top:4px">${esc(tp[0])}</p>`;return;}
+ if(sel.u){const u=sel.u,ty=UT[u.type],t=uTile(u),N=NN(u.side);
+  if(u.ally){el.innerHTML=`<h3>${esc(u.name)}<small>${u.side?'敵側の参戦国':'味方の参戦国'}・${ty.full}</small></h3><div class="stats">${st2('戦力',f0(u.hp)+'%')}${st2('地形',TER[t.t].n)}${st2('補給',u.sup?'あり':'切れ')}</div><p class="hint">${u.side?'敵側で参戦した国の軍。攻撃できる。':'味方として参戦した国の軍。自動で戦うので指示はできない。'}</p>`;return;}
+  if(u.side===1&&!u.ally){el.innerHTML=`<h3>敵の${esc(u.name)}<small>${esc(NAT[G.en].n)}・${ty.full}</small></h3><div class="stats">${st2('戦力（推定）',pc(Math.round(u.hp/10)/10))}${st2('地形',TER[t.t].n+(t.city>=0?'・都市':''))}${st2('防御力',f1(defPow(u,null)))}${st2('補給',u.sup?'あり':'切れ',u.sup?'':'ok')}</div><p class="hint">自分の部隊を選んでからこの敵をタップすると攻撃できる。航空隊で空爆することもできる。</p>${airOk(u)?`<div class="row"><button class="red" id="airB">空爆する（今月あと${airLeft()}回）</button></div>`:`<p class="hint">${airLeft()<=0?'今月の空爆はもう使った。':G.P.Air*(1-G.P.bomb)<4?'空爆に使える航空機が足りない。':'味方の部隊か都市から10マス以内の敵しか空爆できない。'}</p>`}`;if($('airB'))$('airB').onclick=()=>{G.airUsed=(G.airUsed||0)+1;airStrike(u,0);supplyCalc(1);calcVis();sel=null;hlTiles=[];buildHL();render();};return;}
+  let h=`<h3>${esc(u.name)}<small>兵${f0(ty.men*N.menPer*u.hp/100)}万人</small></h3><div class="stats">${st2('戦力',f0(u.hp)+'%',u.hp>60?'ok':u.hp<30?'bad':'wn')}${st2('組織力',f0(u.org??100),(u.org??100)>=60?'ok':(u.org??100)<25?'bad':'wn')}${st2('練度',vetName(u),(u.xp??30)>=70?'ok':(u.xp??30)<30?'wn':'')}${st2('移動',`${u.mv}/${ty.mv}`)}${st2('地形',TER[t.t].n+`×${TER[t.t].def}`)}${st2('補給',u.sup?'あり':'切れ',u.sup?'ok':'bad')}${u.fort?st2('陣地',`+${u.fort*12}%`,'ok'):''}${ty.rng>1?st2('射程','2マス'):''}</div>`;
+  const lo=landOpts(u),dro=dropOpts(u);
+  if(sel.drop)h+=`<p class="hint" style="color:var(--ink)">落下傘で降下できるマスを表示中（7マス以内）。敵の空き都市に降りれば占領できる。</p><div class="row"><button id="cancel">やめる</button></div>`;
+  else if(sel.land)h+=`<p class="hint" style="color:var(--ink)">⚓ 上陸できるマスを表示中（橙＝敵地、水色＝自国）。遠い上陸は生産力を使う。上陸地点をタップ。</p><div class="row"><button id="cancel">やめる</button></div>`;
+  else if(sel.pending&&sel.pending.city!==undefined){const ci=sel.pending.city,pr=predictCity(u,ci);h+=`<p class="hint" style="color:var(--ink)">${esc(cities[ci].n)}を攻撃したときの予想：<b class="bad">防衛力 −${f0(pr.dd)}</b>（残り${G.cdef[ci]}）／<b class="wn">味方 −${f0(pr.da)}</b>。防衛力が0になると守備隊が降伏し、攻めた部隊がそのまま占領する。</p><div class="row"><button class="red" id="doAtk">攻撃する</button><button id="cancel">やめる</button></div>`;}
+  else if(sel.pending){const pr=predict(u,sel.pending),win=pr.s>=1.2?'有利':pr.s>=.85?'互角':'不利';
+   h+=`<p class="hint" style="color:var(--ink)">⚔ 敵の${esc(sel.pending.name)}を攻撃したときの予想：<b class="bad">敵 −${f0(pr.dd)}</b>／<b class="wn">味方 −${f0(pr.da)}</b>（${win}）${ty.rng>1?'・砲兵は反撃を受けない':''}</p><div class="row"><button class="red" id="doAtk">攻撃する</button><button id="cancel">やめる</button></div>`;}
+  else if(u.done||u.mv<=0)h+=`<p class="hint">この部隊は今月の行動を終えた。</p>`;
+  else{const rc=recommend(u);sel.rec=rc;h+=`<div class="legend"><span><i style="background:#73f28c"></i>移動できる</span><span><i style="background:#ff5a4d"></i>攻撃できる敵</span><span>${TDESC[u.type]}</span></div>${rc?`<div class="rec"><span>おすすめ：<b>${esc(rc.label)}</b><small>${esc(rc.why)}</small></span><button class="gold" id="doRec">おすすめ</button></div>`:''}<div class="row">${dro.length?'<button class="pri" id="dropB">降下作戦</button>':''}${lo.length?'<button class="pri" id="landB">上陸作戦</button>':''}<button id="fort">ここで陣地を築く</button><button id="desel">選択解除</button></div>`;}
+  el.innerHTML=h;
+  if($('doAtk'))$('doAtk').onclick=()=>{const e=sel.pending;if(e&&e.city!==undefined){const op=sel.atk.find(o=>o.city===e.city);if(op){fightCity(u,e.city,op.from);supplyCalc(0);supplyCalc(1);calcVis();dirty=true;afterAct(u);}return;}const op=sel.atk.find(o=>o.e===e);if(op){fight(u,e,op.from);supplyCalc(0);supplyCalc(1);calcVis();dirty=true;afterAct(u);}};
+  if($('cancel'))$('cancel').onclick=()=>{sel.pending=null;sel.land=null;sel.drop=null;selectUnit(u);};
+  if($('landB'))$('landB').onclick=()=>startLanding(u);
+  if($('dropB'))$('dropB').onclick=()=>{sel.drop=dropOpts(u);hlTiles=[{t:uTile(u),c:[1,1,1]},...sel.drop.map(x=>({t:x,c:tSide(x)===1?[1,.6,.3]:[.6,.85,1]}))];buildHL();showCard();};
+  if($('doRec'))$('doRec').onclick=()=>{doRec(u,sel.rec);afterAct(u);if(!u.done&&u.mv>0)return;const L=leftUnits();if(L.length&&guideOn){}};
+  if($('fort'))$('fort').onclick=()=>{u.done=true;u.mv=0;sel=null;hlTiles=[];buildHL();render();};
+  if($('desel'))$('desel').onclick=()=>{sel=null;hlTiles=[];buildHL();showCard();};return;}
+ if(sel.city!==undefined){const ci=cities[sel.city],o=G.cown[sel.city],s=sideOf(o),occ=ci.nat!==o;
+  let h=`<h3>${ci.cap?'★':''}${esc(ci.n)}<small style="color:${s===1?'var(--en)':s===0?'var(--own)':'var(--mut)'}">${esc(NAT[o].n)}${occ?'の占領地':''}</small></h3><div class="stats">${st2('防衛力',`${G.cdef[sel.city]}/${CDMAX(sel.city)}`,G.cdef[sel.city]<=0?'bad':'')}${st2('石油',f1(ci.oil))}${st2('鉄鋼',f1(ci.st))}${st2('食料',f1(ci.food))}${st2('工業',pc(ci.ind/NAT[ci.nat].k))}</div>`;
+  h+=`<p class="hint">${occ&&G.m-(ci.capT??-99)<2?'占領直後で生産はまだゼロ（焦土作戦）。':occ?'占領地。資源の一部しか使えない。':''}${ci.port?'港：補給の拠点になり、ここから遠くへ上陸作戦ができる。':''}${ci.cap?'首都：落ちれば戦争は終わる。':''}</p>`;
+  if(s===0&&!G.over){h+=`<div class="row">${Object.entries(UT).map(([k,v])=>`<button class="pri" data-b="${k}" ${P.PP<v.cost||P.pool<menU(P,k)?'disabled':''}>${v.full}<br><small style="font-weight:400">生産力${v.cost}・兵${f0(menU(P,k))}万</small></button>`).join('')}</div><p class="hint">編成には1か月かかる。生産力 ${f0(P.PP)}・予備兵 ${f0(P.pool)}万人。兵が足りなければ「政策」で動員を増やす。</p>`;}
+  el.innerHTML=h;el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const k=b.dataset.b,v=UT[k];if(P.PP<v.cost||P.pool<menU(P,k))return;P.PP-=v.cost;P.pool-=menU(P,k);G.train.push({side:0,type:k,ci:sel.city,ready:G.m+1});news(`${ci.n}で${v.full}の編成を開始`,'g');save();render();});return;}
+ if(sel.tile){const t=sel.tile;if(!t.land){el.innerHTML=`<h3>海<small>${t.lat>0?'北':'南'}緯${Math.abs(Math.round(t.lat))}度</small></h3><p class="hint">海は通れない。海岸の部隊は「上陸作戦」で海を渡れる。</p>`;return;}
+  const d=TER[t.t],o=own(t),nm=o>=100?MINORS[o-100][0]:o>=0?NAT[o].n:'無所属の地',s=tSide(t);
+  el.innerHTML=`<h3>${d.n}<small>${esc(nm)}${s<0?'（中立・通行不可）':''}</small></h3><div class="stats">${st2('移動コスト',d.mv>=99?'通れない':d.mv)}${st2('守備側の有利',`×${d.def}`)}</div><p class="hint">${s<0?'戦争に関係のない国の領土。部隊は入れない。':t.t==='mo'?'山岳は守りやすく、進みにくい。':t.t==='hi'?'丘陵は守りやすい。':t.t==='fo'?'森は守りやすいが戦車は動きにくい。':t.t==='de'?'砂漠は平坦で戦車が強い。':'平地は戦車の攻撃が強い。'}</p>`;}}
+function render(){if(!G)return;kpi();showCard();steps();tutCheck();if($('sheet').style.display==='flex')sheetBody();}
+$('pol').onclick=()=>openSheet();
+function showOv(title,html,btns){$('ovc').innerHTML=`<h1>${esc(title)}</h1><div>${html}</div><div class="row" id="ovb" style="margin-top:14px"></div>`;const b=$('ovb');(btns||[['閉じる',closeOv]]).forEach(([t,fn],i)=>{const e=document.createElement('button');e.textContent=t;if(i===0)e.className='gold';e.onclick=fn;b.appendChild(e);});$('ov').style.display='flex';}
+function closeOv(){$('ov').style.display='none';}
+function nextPopup(){if(G.over)return;if(G.big){const bg=G.big;G.big=null;showOv(bg[0],`<p>${esc(bg[1])}</p>`,[['閉じる',()=>{closeOv();nextPopup();}]]);return;}if(G.peaceNow){G.peaceNow=false;peaceOffer();return;}if(G.offers.length){showOffer(G.offers.shift());}}
+function peaceOffer(){showOv(`${NAT[G.en].n}が講和を求めてきた`,`<p>相手国の支持率は推定${f0(G.intel.sup||G.E.sup)}%まで落ち、講和を打診してきた。受け入れれば、占領した都市（${occupied(0)}）を保ったまま戦争を終えられる。</p>`,[['講和を受け入れる',()=>{closeOv();finish('peace','相手国の講和申し入れを受け入れた');}],['戦争を続ける',()=>{news('講和を拒否し戦争を継続','g');closeOv();}]]);}
+const HOWTO=`<h2>毎月やること</h2><ul><li><b>① 部隊を動かす</b>：金色に光る旗をタップ → 緑のマスに移動、赤いマスの敵を攻撃（攻撃前に損害の予想が出る）。迷ったら「おすすめ」、全部まとめてなら「おまかせ」。海岸の部隊は「上陸作戦」で海を渡れる。</li><li><b>② 生産</b>：自国の都市をタップして軍団を編成。<b>生産力</b>と<b>予備兵</b>を使う。</li><li><b>③ 政策</b>：動員・軍需転換・税・国債・輸入・経済戦を決める（毎月でなくてよい）。</li><li><b>④ 月を終える</b>：相手国が動き、経済が1か月進み、報告が出る。</li></ul>
+ <h2>リアルな仕組み</h2><ul><li><b>補給と包囲</b>：首都か港から自国領を通ってつながらない部隊は毎月弱る。組織力が落ちた部隊が敵に囲まれると降伏する。</li><li><b>組織力と練度</b>：攻撃すると組織力が下がり、休むと戻る。戦うほど練度が上がり「熟練」「精鋭」になる。</li><li><b>空爆と降下</b>：敵の部隊をタップして空爆できる（月1〜3回）。空挺軍団は敵の後方へ降下できる。</li><li><b>三軍</b>：「政策・外交」の軍事タブで、陸軍（兵員・戦車・火砲）、空軍（戦闘機・爆撃機）、海軍（空母・戦艦・巡洋艦・駆逐艦・潜水艦）の数と生産配分を確認できる。制海権が低いと上陸作戦の損害が増える。</li><li><b>新聞</b>：毎月4面の新聞が届く（1面・国際・国民の声・軍事）。</li><li><b>国内政治</b>：国民・軍部・財界の満足度に気を配る。軍部の不満はクーデター、財界の不満は資本流出を招く。</li><li><b>地形と陣地</b>：山・丘・森・都市は守る側が有利。動かずにいると陣地で固くなる。囲んで攻めると有利。</li><li><b>石油</b>：戦車は石油で動く。不足すると弱り、動けなくなる。</li><li><b>季節</b>：冬と泥濘期は攻撃が弱まる。</li><li><b>国民と国際社会</b>：物価・生活・死傷者で支持率が下がる。侵略が続くと各国が制裁する。</li><li><b>中立国</b>：戦争に関係のない国の領土には入れない。</li></ul>
+ <h2>勝ち負け</h2><p>相手の首都を落とすか、相手の支持率を崩して講和させれば勝ち。首都陥落・政変・ハイパーインフレで負け。5年で停戦。</p>
+ <p class="hint">PC：WASDで移動、Q/Eで回転、ホイールでズーム、スペースで次の部隊、Enterで月を終える。スマホ：1本指で移動、2本指でズーム・回転。</p>`;
+$('help2').onclick=()=>showOv('遊び方',HOWTO,[['チュートリアルをもう一度',()=>{closeOv();$('sheet').style.display='none';tutStart();}],['閉じる',closeOv]]);
+
+/* ---- 政策シート ---- */
+let stab='dip';function openSheet(){$('sheet').style.display='flex';sheetBody();}
+$('closeS').onclick=()=>{$('sheet').style.display='none';render();};
+$('toTitle').onclick=()=>{$('sheet').style.display='none';save();goTitle();};
+const TABS=[['dip','外交'],['pol','政治'],['mil','軍事'],['econ','動員・産業'],['fin','財政・通貨'],['ew','経済戦'],['paper','新聞'],['log','記録']];
+function sl(id,label,val,min,max,step,fmt,hint){return`<div class="sl"><div class="t"><label for="${id}">${label}</label><span id="${id}-v">${fmt(val)}</span></div><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"${G.over?' disabled':''}><p>${hint}</p></div>`;}
+function bind(id,fmt,set){const e=$(id);if(!e)return;e.oninput=()=>{const v=+e.value;set(v);$(id+'-v').textContent=fmt(v);save();kpi();};}
+const tg=(id,on,a,b)=>`<button id="${id}" class="${on?'on':''}"${G.over?' disabled':''}>${on?a:b}</button>`;
+const meter=(v,c)=>`<div class="meter"><i style="width:${clamp(v*100,0,100)}%;background:${c}"></i></div>`;
+function sheetBody(){$('stabs').innerHTML=TABS.map(([k,n])=>`<button data-k="${k}" class="${stab===k?'on':''}">${n}</button>`).join('');
+ $('stabs').onclick=e=>{const b=e.target.closest('[data-k]');if(b){stab=b.dataset.k;sheetBody();}};
+ const P=G.P,L=P.L,I=G.intel,B=$('sbody');
+ if(stab==='dip'){dipTab(B);return;}
+ if(stab==='pol'){polTab(B);return;}
+ if(stab==='mil'){milTab(B);return;}
+ if(stab==='paper'){if(Array.isArray(G.paper)){B.innerHTML=`<div class="box"><h3>最新号（${dateTxt(G.m-1)}）</h3><div class="row">${PAGEN.map((n,k)=>`<button data-op="${k}" style="flex:1">${n}</button>`).join('')}</div></div>`+G.paper[0];B.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>showPaper(G.paper,+b.dataset.op,null));}else B.innerHTML='<p class="hint">まだ新聞はない。1か月進めると届く。</p>';return;}
+ if(stab==='econ'){const S=soldiers(P),mx=Math.max(20,Math.ceil(P.S0*4/P.LF*100));
+  B.innerHTML=`<div class="g2"><div class="box"><h3>兵の動員と工場</h3>
+  ${sl('mob','兵の動員目標（労働力に対する割合）',Math.round(P.mobT*1000)/10,.5,mx,.5,v=>v+'%',`兵士 ${f0(S)}万人（予備兵 ${f0(P.pool)}万・訓練中 ${f0(P.pipe[0]+P.pipe[1])}万）。目標 ${f0(P.mobT*P.LF)}万人。訓練に2か月。農村から人が減ると食料が落ちる`)}
+  ${sl('mi','軍需工業への転換',Math.round(P.miT*100),10,75,5,v=>v+'%',`いま${pc(P.mi)}。生産力が増えるが、民需が減り生活水準と輸出が落ちる。切り替えは月4ポイントずつ`)}
+  <div class="row">${tg('women',P.womenOn,'女性の工場動員：実施中','女性の工場動員：しない')}${tg('ration',P.ration,'配給制：実施中','配給制：しない')}${tg('pc',P.pc,'価格統制：実施中','価格統制：しない')}</div>
+  <p class="hint">女性動員は半年かけて労働力を最大1割増やす。配給制は食料需要を15%減らし物価を抑えるが不満が出る。価格統制は見かけの物価を抑えるが、解除すると溜まった分が一気に上がる${P.repr>.01?`（いま+${pc(P.repr)}溜まっている）`:''}。</p>
+  <div class="row"><span class="hint" style="align-self:center;margin:0">占領地政策</span>${['mild','harsh'].map(o=>`<button data-occ="${o}" class="${P.occ===o?'on':''}"${G.over?' disabled':''}>${o==='mild'?'宥和':'強硬'}</button>`).join('')}</div><p class="hint">強硬策は資源を7割まで使えるが、国際的な非難が毎月高まる。</p></div>
+  <div class="box"><h3>軍需生産</h3><p class="hint" style="margin-top:0">航空機・海軍・潜水艦への配分は「軍事」タブで決める。軍団の生産力は月+${f0(L.ppIn||0)}。</p>
+  <h3 style="margin-top:10px">資源の需給（月）</h3><table><tr><th>資源</th><th>国内</th><th>輸入</th><th>必要</th><th>充足</th></tr>${['oil','st','food'].map(k=>{const r=k==='oil'?L.oilR:k==='st'?L.stR:L.foodR;return`<tr><td>${RESN[k]}</td><td>${f1(L.dom[k])}</td><td>${f1(L.imp[k])}</td><td>${f1(L.need[k])}</td><td class="${r>=.95?'ok':r<.75?'bad':'wn'}">${pc(r)}</td></tr>`;}).join('')}</table>
+  <p class="hint">足りない分は外貨で自動的に輸入する（先月${f1(L.bill||0)}）。石油が足りないと戦車が止まり、鉄鋼が足りないと生産力が落ちる。</p>
+  <table><tr><td>実質GDP（開戦時=100）</td><td>${f1(L.Y||0)}</td></tr><tr><td>生活水準（開戦時=100）</td><td>${f0((L.liv||1)*100)}</td></tr><tr><td>輸出（外貨収入）</td><td>${f1(L.ex||0)}</td></tr></table></div></div>`;
+  bind('mob',v=>v+'%',v=>P.mobT=v/100);bind('mi',v=>v+'%',v=>P.miT=v/100);
+  for(const k of['women','ration','pc'])$(k).onclick=()=>{const f=k==='women'?'womenOn':k;P[f]=!P[f];save();sheetBody();};
+  B.querySelectorAll('[data-occ]').forEach(b=>b.onclick=()=>{P.occ=b.dataset.occ;save();sheetBody();});}
+ else if(stab==='fin'){const s=L.sp||{},row=(a,b,c)=>`<tr><td>${a}</td><td class="${c||''}">${b}</td></tr>`;
+  B.innerHTML=`<div class="g2"><div class="box"><h3>税と借金</h3>${sl('tax','税率',Math.round(P.tax*100),10,50,1,v=>v+'%','25%を超えると不満、35%を超えると脱税で取りこぼしが増える')}
+  ${sl('bond','赤字の穴埋め',Math.round(P.bond*100),0,100,5,v=>`国債${v}%・紙幣${100-v}%`,'国債は借金と利払いが増える。紙幣を刷ればその場で払えるが物価が上がる')}
+  ${sl('prop','宣伝費',P.prop,0,3,.25,v=>v.toFixed(2)+'%','GDP比。支持率を最大+10、国債の利回りも少し下げる')}
+  <div class="row"><button id="gold"${P.goldDone||G.over?' disabled':''}>金の供出運動（外貨+80・支持−5）</button><button id="camp"${G.m-P.bondCamp<12||G.over?' disabled':''}>戦時国債キャンペーン</button></div><p class="hint">国債キャンペーンは4か月のあいだ国債を売れやすくする（年1回）。</p></div>
+  <div class="box"><h3>先月の予算（開戦時のGDP=100）</h3><table>${row('税収',f1(L.rev||0))}${row('軍需品の調達',f1(s.proc||0))}${row('兵の給与',f1(s.upk||0))}${row('行政',f1(s.base||0))}${row('宣伝・外交',f1((s.prop||0)+(s.dipl||0)))}${row('潜水艦・占領地',f1((s.subOps||0)+(s.occ||0)))}${row('利払い',f1(s.int||0))}${row('収支',f1(-(L.def||0)),(L.def||0)>0?'bad':'ok')}${row('紙幣増発',f1(L.print||0),(L.print||0)>5?'bad':'')}</table>
+  <table style="margin-top:8px">${row('債務／年間GDP',pc(L.dg||0),(L.dg||0)>1?'bad':'')}${row('国債利回り',f1(P.r*100)+'%',P.r>.15?'bad':'')}${row('国債の売れ行き',pc(L.up||1),(L.up||1)<1?'bad':'ok')}${row('物価（開戦時=1）',f1(P.P))}${row('インフレ（年率）',pc(P.infA))}</table><p class="hint">利回りが15%を超えると国債が売れ残り、自動的に紙幣増発になる。インフレ年率300%で経済崩壊。</p></div></div>`;
+  bind('tax',v=>v+'%',v=>P.tax=v/100);bind('bond',v=>`国債${v}%・紙幣${100-v}%`,v=>P.bond=v/100);bind('prop',v=>v.toFixed(2)+'%',v=>P.prop=v);
+  $('gold').onclick=()=>{P.goldDone=true;P.gold+=80;P.sup-=5;news('金の供出運動で外貨+80','g');save();sheetBody();kpi();};$('camp').onclick=()=>{P.bondCamp=G.m;P.sup+=1;news('戦時国債キャンペーンを開始','g');save();sheetBody();};}
+ else if(stab==='ew'){const has=G.m>0;
+  B.innerHTML=`<div class="g2"><div class="box"><h3>${esc(NAT[G.en].n)}経済の推定（諜報・誤差あり）</h3><table><tr><td>実質GDP</td><td>${has?'約'+f0(I.Y):'—'}</td><td class="hint">自国 ${f0(L.Y||0)}</td></tr><tr><td>支持率</td><td>${has?'約'+f0(I.sup)+'%':'—'}</td><td class="hint">15%未満で講和を求める</td></tr><tr><td>石油充足</td><td>${has?'約'+pc(I.oil):'—'}</td><td></td></tr><tr><td>インフレ</td><td>${has?'約'+pc(I.inf):'—'}</td><td></td></tr><tr><td>軍団の数</td><td>${has?I.n:'—'}</td><td class="hint">自国 ${G.units.filter(u=>u.side===0).length}</td></tr></table></div>
+  <div class="box"><h3>戦略爆撃</h3>${sl('bomb','航空機のうち爆撃に回す割合',Math.round(P.bomb*100),0,80,5,v=>v+'%',`爆撃機 約${f0(P.Air*P.bomb)}。相手の戦闘機が多いほど損害が大きい。残りは前線支援`)}
+  <div class="row">${[['oil','石油施設'],['ind','工場'],['rail','鉄道'],['city','都市']].map(([k,n])=>`<button data-bt="${k}" class="${P.bombT===k?'on':''}">${n}</button>`).join('')}</div><p class="hint">石油施設が最も効く。工場は相手の生産、鉄道は相手の前線の戦力を削る。都市は士気があまり落ちず、国際的な非難を招く。</p></div>
+  <div class="box"><h3>通商破壊と資源の奪い合い</h3>${sl('subOn','潜水艦作戦の強度',Math.round(P.subOn*100),0,100,10,v=>v+'%',`潜水艦 ${f0(P.Sub)}。相手の海上輸入と輸出を減らすが、中立国の船も沈み国際的な緊張が上がる`)}
+  ${sl('pre','国際市場での資源の買い占め（外貨/月）',P.pre,0,20,1,v=>v,`いま市場の取り分は${pc(L.share||.5)}。高値で買い占めて相手に渡さない`)}</div>
+  <div class="box"><h3>国際社会との関係</h3><p class="hint" style="margin:0">国際的な緊張度 <b class="${G.T<40?'ok':G.T>=60?'bad':'wn'}">${f0(G.T)}</b>/100 ${G.sanc?'・<b class="bad">制裁中</b>':''}${G.aid?'・<b class="bad">相手国を援助中</b>':''}</p>${meter(G.T/100,G.T>=60?'var(--en)':'var(--warn)')}
+  ${sl('dipl','外交工作費',P.dipl,0,3,.25,v=>v.toFixed(2)+'%','GDP比。緊張度を毎月下げる。60以上で経済制裁、85以上で相手国への援助')}
+</div></div>`;
+  bind('bomb',v=>v+'%',v=>P.bomb=v/100);bind('subOn',v=>v+'%',v=>P.subOn=v/100);bind('pre',v=>v,v=>P.pre=v);bind('dipl',v=>v.toFixed(2)+'%',v=>P.dipl=v);
+  B.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{P.bombT=b.dataset.bt;save();sheetBody();});}
+ else{const C=[['支持率',[['自国','#6ea6e0',h=>h.sup],['相手','#ef7d6d',h=>h.esup]],0,100,v=>f0(v)],['インフレ（年率%）',[['自国','#6ea6e0',h=>h.inf*100],['相手','#ef7d6d',h=>h.einf*100]],null,null,v=>f0(v)],['実質GDP',[['自国','#6ea6e0',h=>h.Y],['相手','#ef7d6d',h=>h.eY]],null,null,v=>f0(v)],['軍団の数',[['自国','#6ea6e0',h=>h.n],['相手','#ef7d6d',h=>h.en]],0,null,v=>f0(v)]];
+  B.innerHTML=`<div class="box"><h3>推移</h3><div class="g2">${C.map((c,i)=>`<div><p class="hint" style="margin:0">${c[0]}</p><div class="chart" id="ch${i}"></div></div>`).join('')}</div></div><div class="box"><h3>新聞と報告</h3><ul class="news">${G.news.slice(0,90).map(n=>`<li style="border-left:3px solid ${n.c==='r'?'var(--en)':n.c==='b'?'var(--own)':'var(--line)'}"><small>${dateTxt(n.m)}</small>${esc(n.t)}</li>`).join('')||'<li>まだ記録はない</li>'}</ul></div>`;
+  C.forEach((c,i)=>chart($('ch'+i),c));}}
+function chart(el,c){const hs=G.hist,W=el.clientWidth||300,H=el.clientHeight||140;if(hs.length<2){el.innerHTML='<svg><text x="8" y="30" font-size="12" fill="#a7aaa2">2か月以上進めると表示</text></svg>';return;}
+ let mn=c[2]??Infinity,mx=c[3]??-Infinity;c[1].forEach(s=>hs.forEach(h=>{const v=s[2](h);if(c[2]==null)mn=Math.min(mn,v);if(c[3]==null)mx=Math.max(mx,v);}));if(mx-mn<1e-6)mx=mn+1;
+ const pl=32,pr=6,pt=6,pb=16,X=i=>pl+(W-pl-pr)*i/(hs.length-1),Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+ el.innerHTML=`<svg>${[mn,(mn+mx)/2,mx].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(236,233,223,.15)"/><text x="${pl-4}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#a7aaa2">${c[4](v)}</text>`).join('')}${c[1].map(s=>`<polyline fill="none" stroke="${s[1]}" stroke-width="2.2" points="${hs.map((h,i)=>X(i).toFixed(1)+','+Y(s[2](h)).toFixed(1)).join(' ')}"/>`).join('')}${c[1].map((s,i)=>`<text x="${pl+6+i*50}" y="${H-3}" font-size="11" fill="${s[1]}">${s[0]}</text>`).join('')}</svg>`;}
+
+/* ================= 画面遷移 ================= */
+function show(id){screen=id;['title','setup','game'].forEach(s=>$(s).classList.toggle('act',s===id));$('fic').style.display=id==='game'?'block':'none';}
+function goTitle(){if(tutI>=0){tutI=-1;$('tut').style.display='none';}G=null;selMode=null;dirty=true;sel=null;hlTiles=[];buildHL();cam.tyaw=0;cam.yaw=0;show('title');const s=load();$('mCont').style.display=s&&!s.over?'flex':'none';if(s&&!s.over)$('contInfo').textContent=`${NAT[s.pn].n} → ${NAT[s.en].n}・${dateTxt(s.m)}`;}
+$('agree').onclick=()=>{$('notice').style.display='none';goTitle();};
+$('mHow').onclick=()=>showOv('遊び方',HOWTO);
+$('mTut').onclick=()=>{forceTut=true;$('mNew').click();showOv('チュートリアル','<p>まず自分の国と相手国を選んでください。ゲームが始まると、画面の案内に沿って操作を覚えられます。</p>');};
+$('mCont').onclick=()=>{const s=load();if(!s)return;G=s;G.allyP=G.allyP||[];G.allyE=G.allyE||[];G.acc=G.acc||[];G.offers=G.offers||[];if(!G.P.navy){initForces(G.P);initForces(G.E);}if(!G.cdef)G.cdef=cities.map(c=>CDMAX(c.i));G.casTot=G.casTot||[0,0];G.pow=G.pow||[0,0];if(!G.rel){G.rel=NAT.map(()=>({p:0,e:0,aid:0,oil:0,cd:-9}));initRel();}if(s.capT)cities.forEach((c,i)=>c.capT=s.capT[i]);dirty=true;show('game');startPlayerTurn();render();flyTo(capOf(G.pn).tile,18);};
+let su={step:1,pick:null,target:null,q:''};
+$('mNew').onclick=()=>{su={step:1,pick:null,target:null,q:'',diff:'normal',name:''};selMode={pick:null,target:null};dirty=true;show('setup');cam.goal={tx:MAPW/2,tz:MAPH/2+22,d:265};cam.pitch=.95;renderSetup();};
+const power=N=>N.gdp*.6+N.mil*12;
+function setupTap(n){if(su.step===1){su.pick=n;selMode.pick=n;dirty=true;renderSetup();flyTo(capOf(n).tile,78,innerWidth<700?.55:.1);}else if(su.step===2&&n!==su.pick){su.target=n;selMode.target=n;dirty=true;renderSetup();flyTo(capOf(n).tile,78,innerWidth<700?.55:.1);}}
+function adjacentTo(a,b){for(const t of tiles){if(!t.land||t.nat!==a)continue;if(nbl(t).some(n=>n.nat===b))return true;}return false;}
+function capDist(a,b){return hd(capOf(a).tile,capOf(b).tile);}
+function natCard(N,selected,extra){return`<button class="cty ${selected?'sel':''}" data-n="${N.i}"><span class="badge" style="background:rgb(${NATC[N.i].map(v=>Math.round(v*255+30)).join(',')})">${esc(N.ab)}</span><b>${esc(N.n)}</b><span class="pw"><b>${'★'.repeat(clamp(Math.round(Math.log2(power(N)+1)/1.3),1,5))}</b>国力</span><small>${esc(N.title)}・人口${popTxt(N.pop)}${extra?'・'+extra:''}</small></button>`;}
+function natDetail(N){return`<div class="dgrid"><div>人口<b>${popTxt(N.pop)}</b></div><div>経済規模<b>${gdpTxt(N.gdp)}</b></div><div>軍団<b>${N.n0}</b></div><div>石油自給<b class="${N.oilS>=1?'ok':N.oilS<.3?'bad':'wn'}">${pc(Math.min(N.oilS,9.99))}</b></div><div>食料自給<b class="${N.foodS>=1?'ok':N.foodS<.6?'bad':'wn'}">${pc(N.foodS)}</b></div><div>技術<b>${f1(N.q*10)}</b></div></div>`;}
+function renderSetup(){['sp1','sp2','sp3'].forEach((id,i)=>$(id).classList.toggle('on',su.step===i+1));const B=$('setupBody');
+ if(su.step===1){const L=NAT.filter(N=>!su.q||N.n.includes(su.q)).sort((a,b)=>power(b)-power(a));const P=su.pick!=null?NAT[su.pick]:null;
+  B.innerHTML=`<h2>指導者となる国を選ぶ</h2><p class="hint" style="margin-top:0">地図をタップしても選べます。</p><input type="search" id="q" placeholder="国名で探す" value="${esc(su.q)}"><div class="list">${L.map(N=>natCard(N,N.i===su.pick)).join('')}</div>
+  ${P?`<div class="detail"><h3 style="margin-bottom:6px">${esc(P.n)}（${esc(P.title)}）</h3>${natDetail(P)}</div>`:''}<div class="row"><button id="back">タイトルへ</button><button class="gold" id="nx" style="flex:1" ${P?'':'disabled'}>この国で始める ▶</button></div>`;
+  $('q').oninput=e=>{su.q=e.target.value;const pos=e.target.selectionStart;renderSetup();const q=$('q');q.focus();try{q.setSelectionRange(pos,pos);}catch(_){}};
+  $('back').onclick=()=>goTitle();$('nx').onclick=()=>{su.step=2;renderSetup();};}
+ else if(su.step===2){const P=NAT[su.pick];const L=NAT.filter(N=>N.i!==su.pick).map(N=>({N,adj:adjacentTo(su.pick,N.i),d:capDist(su.pick,N.i)})).sort((a,b)=>(b.adj-a.adj)||(a.d-b.d));const E=su.target!=null?NAT[su.target]:null;
+  const ratio=E?power(P)/power(E):1,adj=E?adjacentTo(su.pick,E.i):false;
+  B.innerHTML=`<h2>侵攻する相手を選ぶ</h2><p class="hint" style="margin-top:0">${esc(P.n)}の${esc(P.title)}として、戦争の相手国を選びます。近い国ほど上にあります。</p><div class="list">${L.map(o=>natCard(o.N,o.N.i===su.target,o.adj?'陸続き':'海を越える')).join('')}</div>
+  ${E?`<div class="detail"><h3 style="margin-bottom:6px">${esc(P.n)} 対 ${esc(E.n)}</h3>${natDetail(E)}<p class="hint">国力の比 <b style="color:var(--ink)">${f1(ratio)} : 1</b>（${ratio>2?'こちらが大きく上回る':ratio>1.1?'こちらがやや有利':ratio>.8?'ほぼ互角':ratio>.45?'相手が上回る':'相手がはるかに強い'}）・${adj?'陸続きで攻め込める':'海を越える上陸作戦が必要'}</p></div>`:''}
+  <div class="row"><button id="back">戻る</button><button class="gold" id="nx" style="flex:1" ${E?'':'disabled'}>この国に侵攻する ▶</button></div>`;
+  $('back').onclick=()=>{su.step=1;su.target=null;selMode.target=null;dirty=true;renderSetup();};$('nx').onclick=()=>{su.step=3;renderSetup();};}
+ else{const P=NAT[su.pick],E=NAT[su.target];
+  B.innerHTML=`<h2>${esc(P.n)}の${esc(P.title)}に就任する</h2><p class="hint" style="margin-top:0">あなたの名前を入れてください（空欄なら「あなた」）。</p>
+  <label class="hint" for="nm" style="display:block;margin-top:10px">指導者の名前</label><input type="text" id="nm" maxlength="16" placeholder="あなた" value="${esc(su.name)}">
+  <p class="hint" style="margin-top:12px">難しさ</p><div class="row" style="margin-top:4px">${[['easy','やさしい'],['normal','ふつう'],['hard','むずかしい']].map(([k,n])=>`<button data-d="${k}" class="${su.diff===k?'on':''}" style="flex:1">${n}</button>`).join('')}</div>
+  <div class="detail" style="margin-top:14px"><p style="margin:0;line-height:1.8">${esc(P.n)}の${esc(P.title)}として、<b>${esc(E.n)}</b>への侵攻を指揮します。勝利の条件は${esc(E.n)}の首都${esc(capOf(E.i).n)}の占領、または講和です。</p><p class="hint">この物語はフィクションです。実在の国家・人物とは関係ありません。</p></div>
+  <div style="flex:1"></div><div class="row"><button id="back">戻る</button><button class="gold" id="go" style="flex:1">就任して指揮をとる ▶</button></div>`;
+  $('nm').oninput=e=>su.name=e.target.value;B.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{su.diff=b.dataset.d;renderSetup();});
+  $('back').onclick=()=>{su.step=2;renderSetup();};$('go').onclick=()=>startGame();}
+ B.querySelectorAll('.cty').forEach(b=>b.onclick=()=>setupTap(+b.dataset.n));}
+let forceTut=false;
+function startGame(){const name=(su.name||'').trim()||'あなた';selMode=null;cities.forEach(c=>c.capT=-99);newGame(su.pick,su.target,name,su.diff);econ(G.P,G.E);econ(G.E,G.P);G.P.PP=20*G.P.kPP;G.E.PP=20*G.E.kPP;G.P.gold=G.diff==='hard'?300:380;G.E.gold=260;
+ dirty=true;show('game');startPlayerTurn();render();save();const pc0=capOf(G.pn).tile,ec=capOf(G.en).tile;
+ const fr=G.units.filter(u=>u.side===0).slice(0,6);const mx=fr.reduce((a,u)=>a+uTile(u).x,0)/Math.max(1,fr.length),mz=fr.reduce((a,u)=>a+uTile(u).z,0)/Math.max(1,fr.length);cam.goal={tx:mx||pc0.x,tz:(mz||pc0.z)+5,d:30};
+ const P=NAT[G.pn],E=NAT[G.en];
+ showOv(`${P.n} ${P.title} ${G.leader}`,`<div class="brief">就任演説 ── フィクション</div><p style="line-height:1.85">${dateTxt(0)}。${esc(G.leader)}は${esc(P.n)}の${esc(P.title)}に就任し、${esc(E.n)}への侵攻を決断した。国際社会は強く非難し、各国はこの戦争を注視している。</p>
+ <div class="dgrid" style="margin:10px 0"><div>自国の軍団<b>${G.units.filter(u=>u.side===0).length}</b></div><div>相手の軍団<b>${G.units.filter(u=>u.side===1).length}</b></div><div>${G.link?'陸続き':'海を越える'}<b>${G.link?'国境で開戦':'上陸作戦'}</b></div></div>
+ <p>目標：<b>${esc(E.n)}の首都 ${esc(capOf(G.en).n)}</b>の占領、または相手の支持率を崩しての講和。</p>`,[['指揮をとる',()=>{closeOv();let done=false;try{done=localStorage.getItem('wfront_tut')==='done';}catch(e){}if(!done||forceTut){forceTut=false;tutStart();}}]]);}
+
+/* ================= 開始 ================= */
+requestAnimationFrame(frame);
+}
+
+</script>
+</body>
+</html>

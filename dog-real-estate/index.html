@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>わんわん不動産</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+/* VOICE story game about dog real estate: cute, poppy, a little wicked
+   IDEA a toy-like dog realtor: sticker-style cards with ink outlines, chunky press buttons, awning stripes, 3D diorama shop and houses
+   PICTURE the 3D shop or house diorama at the top of every step, dogs talking in bubbles
+   COLOUR white ground, tomato red, sunny yellow, sky blue, mint for good; ink outlines; night plum-black
+   TYPE Dela Gothic One + M PLUS Rounded 1c
+   LAYOUT laptop: story and customer sidebar left, 3D stage and work panel right; phone: compact story, customer, stage, panel stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16131b);--ink:light-dark(#241c2b,#f6f0f8);--sub:light-dark(#6f6577,#b5abbd);--pan:light-dark(#fff2ed,#231d29);--pan2:light-dark(#f1f5ff,#1c2030);--soft:light-dark(#f4eff6,#2a2431);--line:light-dark(#241c2b,#4a4152);--sh:light-dark(#241c2b,#000000);--red:#ff5a3c;--yel:#ffd23f;--blue:#4f7dff;--mint:#22c487;--ng:light-dark(#e0352b,#ff7a6e);--ok:light-dark(#0f9a5c,#5be0a2);--paper:light-dark(#fffdf8,#1e1a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.6 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,h4{font-family:"Dela Gothic One","M PLUS Rounded 1c",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.15;margin:0}
+svg.i{width:18px;height:18px;flex:none}
+.top{position:sticky;top:0;z-index:10;background:var(--bg)}
+.awn{height:22px;position:relative;background:repeating-linear-gradient(90deg,var(--red) 0 28px,#fff 28px 56px)}
+
+.awn::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 14px 0,var(--red) 10px,transparent 11px) 0 0/56px 10px repeat-x,radial-gradient(circle at 42px 0,#fff 10px,transparent 11px) 0 0/56px 10px repeat-x}
+.bar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:16px max(2vw,16px) 10px;border-bottom:2px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px}
+.logo h1{font-size:22px;white-space:nowrap}
+.stats{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.st{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--line);border-radius:99px;padding:2px 10px 2px 7px;font-size:13px;white-space:nowrap;font-weight:700;background:var(--bg)}
+.st b{font-size:15px;font-variant-numeric:tabular-nums}
+.st.d{background:var(--yel);color:#241c2b}
+.st.m{background:var(--mint);color:#fff}
+.bk span{display:block;width:46px;height:8px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bk span i{display:block;height:100%;background:var(--ink)}
+.hb{border:2px solid var(--line);background:var(--bg);border-radius:99px;min-height:34px;padding:0 12px;font-size:13px;font-weight:800;box-shadow:0 3px 0 var(--sh)}
+.tick{background:var(--ink);color:var(--bg);font-size:13px;overflow:hidden;white-space:nowrap;height:28px;line-height:28px;font-weight:700}
+#tick{display:inline-block;padding-left:100%;animation:tk 55s linear infinite}
+#tick b{background:var(--red);color:#fff;border-radius:99px;padding:0 8px;margin:0 8px 0 30px;font-size:12px}
+@keyframes tk{to{transform:translateX(-100%)}}
+.app{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);max-width:1440px;margin:0 auto}
+.side{padding:16px;border-right:2px solid var(--line);display:grid;gap:14px;align-content:start}
+.work{padding:16px max(2vw,16px) 56px}
+.card{border:2px solid var(--line);border-radius:20px;background:var(--bg);box-shadow:0 5px 0 var(--sh)}
+.story{padding:14px;background:var(--pan2)}
+.chap{display:inline-block;background:var(--blue);color:#fff;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800}
+.story h3{font-size:19px;margin:6px 0 8px}
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.goals li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:14px;font-weight:700}
+.goals li span.p{font-size:13px;color:var(--sub);white-space:nowrap}
+.ck{width:20px;height:20px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;background:var(--bg)}
+.ck.on{background:var(--mint);border-color:var(--mint);color:#fff}
+.mis{margin-top:10px;padding:8px 10px;border-radius:14px;background:var(--bg);border:2px dashed var(--line);font-size:13px;font-weight:700}
+.mis b{color:var(--red)}
+.share{margin-top:10px;font-size:13px;font-weight:700}
+.share .sb{display:flex;height:12px;border-radius:9px;overflow:hidden;border:2px solid var(--line);margin-top:4px}
+.share .sb i{background:var(--red)}.share .sb s{background:#f2a03d;flex:1}
+.cust{padding:14px}
+.por{background:var(--red);border-radius:16px;height:140px;position:relative;overflow:hidden;border:2px solid var(--line)}
+.por svg{position:absolute;inset:8px 10px 0;width:calc(100% - 20px);height:calc(100% - 8px)}
+.pips{position:absolute;top:8px;right:8px;display:flex;gap:4px;background:rgba(36,28,43,.55);padding:5px 7px;border-radius:99px}
+.pips i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}
+.pips i.on{background:#fff}
+.tg{position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap}
+.tg span{background:rgba(36,28,43,.6);color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:800}
+.tg span.v{background:var(--yel);color:#241c2b}
+.nm{margin:10px 0 2px;font-size:24px}
+.nm small{display:block;font:700 13px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--sub);margin-top:3px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14px;margin:8px 0}
+.kv span{color:var(--sub)}
+.kv b{text-align:right;font-variant-numeric:tabular-nums}
+.ml{display:grid;grid-template-columns:auto minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:13px;font-weight:800;margin:8px 0 2px}
+.ml b{text-align:right;font-size:15px}
+.meter{position:relative;height:14px;background:var(--soft);border-radius:99px;border:2px solid var(--line)}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff8a5c,var(--yel));transition:width .4s}
+.meter s{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--ink)}
+.note{font-size:13px;color:var(--sub);margin:4px 0 0}
+.flow{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.flow span{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--sub);white-space:nowrap;font-weight:800}
+.flow span.on{background:var(--red);color:#fff}
+.flow span.dn{background:color-mix(in srgb,var(--mint) 20%,transparent);color:var(--ok)}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:16px 0 10px}
+.hd h2{font-size:clamp(24px,3vw,30px)}
+.hint{display:flex;align-items:center;gap:8px;margin:0;padding:6px 12px;border-radius:99px;background:var(--yel);color:#241c2b;font-size:13px;font-weight:800;border:2px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;line-height:1.2;box-shadow:0 4px 0 var(--sh);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--sh)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
+.btn.r{background:var(--red);color:#fff}
+.btn.y{background:var(--yel);color:#241c2b}
+.btn.b{background:var(--blue);color:#fff}
+.btn.k{background:#241c2b;color:#fff}
+.btn small{font-weight:700;font-size:12px;opacity:.85}
+.btn:disabled{opacity:.38;cursor:default;transform:none;box-shadow:0 2px 0 var(--sh)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stg{position:relative;height:clamp(250px,40vh,420px);border:2px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 5px 0 var(--sh);background:#ffe3d8}
+.stg canvas,.tour canvas{display:block;width:100%;height:100%}
+.stg .lab{position:absolute;left:12px;bottom:12px;z-index:3;background:rgba(255,255,255,.92);color:#241c2b;border:2px solid #241c2b;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800}
+.no3d{position:absolute;inset:0;display:grid;place-items:center;color:#241c2b;font-weight:800;padding:20px;text-align:center}
+.bub{position:absolute;z-index:3;max-width:min(330px,80%);background:#fff;color:#241c2b;border:2px solid #241c2b;border-radius:18px;padding:8px 14px 10px;font-weight:800;font-size:15px;line-height:1.45;transform:translate(-50%,-100%);pointer-events:none;left:50%;top:40%;box-shadow:0 4px 0 #241c2b}
+.bub::after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-9px;width:16px;height:16px;background:#fff;border-right:2px solid #241c2b;border-bottom:2px solid #241c2b;transform:rotate(45deg);border-radius:0 0 4px 0}
+.bub b{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:0 9px;font-size:12px;margin-bottom:3px}
+.bub.ag b{background:var(--blue)}
+.bub.x b{background:#f2a03d}
+.bub[hidden],.nar[hidden]{display:none}
+.nar{position:absolute;z-index:3;left:50%;top:12px;transform:translateX(-50%);background:rgba(36,28,43,.85);color:#fff;padding:7px 14px;border-radius:14px;font-weight:800;max-width:92%;text-align:center;font-size:14px}
+.tour{position:relative;height:min(70vh,640px);min-height:420px;border:2px solid var(--line);border-radius:22px;overflow:hidden;background:#bfe6ff;user-select:none;box-shadow:0 5px 0 var(--sh)}
+.tour .v3h{position:absolute;inset:0}
+.fade{position:absolute;inset:0;background:#241c2b;opacity:0;transition:opacity .35s;pointer-events:none;z-index:2}
+.thud{position:absolute;z-index:4;top:12px;left:12px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.thud span{background:#fff;color:#241c2b;border:2px solid #241c2b;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800}
+.tbar{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:14px 12px 16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:linear-gradient(transparent,rgba(36,28,43,.45))}
+.tbar .btn{--sh:#241c2b;border-color:#241c2b}
+.tbar .btn.w{background:#fff;color:#241c2b}
+.tskip{position:absolute;z-index:4;top:10px;right:10px;min-height:34px;border-radius:99px;border:2px solid #241c2b;background:#fff;color:#241c2b;font-weight:800;font-size:13px;padding:0 12px}
+.fb2d{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-around;padding-bottom:90px;background:linear-gradient(#ffe3d8 62%,#f6c5b3 62%)}
+.fb2d svg{width:36%;height:48%}
+.sheet{overflow:hidden;background:var(--paper)}
+.sheet h3{padding:10px 16px;background:var(--red);color:#fff;font-size:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.sheet h3 span{font:800 13px "M PLUS Rounded 1c",sans-serif}
+.sheet table{width:100%;border-collapse:collapse;font-size:14px}
+.sheet th{width:8.5em;text-align:left;font-weight:800;color:var(--sub);padding:8px 16px;border-top:1.5px dashed var(--soft);vertical-align:top}
+.sheet tr:first-child th,.sheet tr:first-child td{border-top:0}
+.sheet td{padding:8px 16px;border-top:1.5px dashed var(--soft);font-weight:800}
+.w{display:inline-block;border:2px solid var(--line);border-radius:99px;padding:0 10px;font-size:13px;font-weight:800;margin:2px 4px 2px 0;white-space:nowrap;background:var(--bg)}
+.w.ng{border-color:var(--ng);color:var(--ng)}
+.w.hid{border-style:dashed}
+.acts{margin-top:14px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;background:var(--pan);margin-bottom:14px}
+.filters label{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
+select{font-size:16px;min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 8px;font-weight:700}
+input[type=range]{accent-color:var(--red);width:130px}
+.tgl{display:inline-flex;align-items:center;gap:6px;min-height:38px;border-radius:99px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:13px;padding:0 14px}
+.tgl.on{background:var(--ink);color:var(--bg)}
+.cnt{font-size:13px;color:var(--sub);margin-left:auto;font-weight:800}
+.lists{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lst{display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;overflow:hidden;font:inherit;color:inherit;transition:transform .1s}
+.lst:hover{transform:translateY(-2px)}
+.lst.on{background:var(--pan2);outline:3px solid var(--blue);outline-offset:2px}
+.lh2{padding:10px 12px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.gr{font-size:12px;font-weight:800;border-radius:99px;padding:0 9px;color:#fff}
+.gr.low{background:#8a7f95}.gr.odd{background:#c04bd9}.gr.mid{background:var(--blue)}.gr.lux{background:#d4a000}
+.rent{font:400 24px/1 "Dela Gothic One",sans-serif;white-space:nowrap}
+.rent small{font:800 13px "M PLUS Rounded 1c",sans-serif;margin-left:2px}
+.lst h4{margin:0 12px 2px;font-size:16px}
+.spec{font-size:13px;color:var(--sub);padding:0 12px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:4px;padding:6px 12px 0}
+.cp{font-size:12px;padding:0 8px;border-radius:99px;background:var(--soft);white-space:nowrap;font-weight:800}
+.cp.n{color:#fff;background:var(--ng)}
+.cp.new{background:var(--yel);color:#241c2b}
+.fit{display:flex;flex-wrap:wrap;gap:2px 10px;padding:8px 12px;margin-top:auto;font-size:13px;font-weight:800}
+.fit .ok{color:var(--ok)}.fit .ng{color:var(--ng)}
+.score{display:flex;align-items:center;gap:8px;padding:0 12px 12px;font-size:13px;font-weight:800}
+.score span{flex:1;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.score span i{display:block;height:100%;background:var(--mint)}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.otab{width:100%;border-collapse:collapse;font-size:14px}
+.otab th{text-align:left;color:var(--sub);font-weight:800;padding:5px 8px 5px 0;width:6.5em;vertical-align:top;border-bottom:1.5px dashed var(--soft)}
+.otab td{padding:5px 0;font-weight:800;border-bottom:1.5px dashed var(--soft)}
+.pad{padding:16px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.res div{background:var(--soft);border-radius:14px;padding:8px 12px}
+.res span{display:block;font-size:13px;color:var(--sub);font-weight:700}
+.res b{font:400 20px/1.15 "Dela Gothic One",sans-serif;white-space:nowrap}
+.res b.d{color:var(--ok)}.res b.x{color:var(--ng)}
+.llbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;margin-bottom:12px;background:var(--pan2)}
+.llbar h3{font-size:18px}
+.llbar .meter{width:140px}
+.chat{list-style:none;margin:0 0 12px;padding:12px;display:grid;gap:8px;background:var(--soft);border-radius:18px;max-height:240px;overflow:auto}
+.chat li{max-width:85%;padding:7px 12px;border-radius:16px;font-weight:800;font-size:14px;border:2px solid var(--line)}
+.chat li.l{background:var(--blue);color:#fff;border-bottom-left-radius:4px}
+.chat li.m{background:var(--bg);justify-self:end;border-bottom-right-radius:4px}
+.chat li.c{background:var(--red);color:#fff;border-bottom-left-radius:4px}
+.chat li.s{background:none;border:0;color:var(--sub);font-size:12px;padding:0 4px;justify-self:center}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.moves .btn{flex-direction:column;align-items:flex-start;min-height:56px;padding:6px 14px}
+.doc{background:var(--paper);padding:18px;position:relative}
+.doc h3{text-align:center;margin:0 0 14px;font-size:21px}
+.doc table{width:100%;border-collapse:collapse;font-size:14px}
+.doc th{text-align:left;width:9em;padding:7px 8px 7px 0;color:var(--sub);border-bottom:1.5px dashed var(--soft);vertical-align:top;font-weight:800}
+.doc td{padding:7px 0;border-bottom:1.5px dashed var(--soft);font-weight:800}
+.doc td.n{color:var(--ng)}
+.doc td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stamp{position:absolute;right:14px;bottom:14px;width:96px;height:96px;animation:stp .5s cubic-bezier(.2,1.6,.4,1) .3s both}
+@keyframes stp{from{transform:scale(2.6) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(-10deg);opacity:1}}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1.5px dashed var(--soft)}
+.opt small{display:block;color:var(--sub);font-size:12px;font-weight:700}
+.cutp{padding:16px;display:grid;gap:12px;background:var(--pan)}
+.cutp .who{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:0 10px;font-size:13px;font-weight:800}
+.cutp p{margin:0;font-size:18px;font-weight:800;line-height:1.5}
+.ov{position:fixed;inset:0;background:rgba(36,28,43,.55);display:grid;place-items:center;z-index:30;padding:14px}
+.ov[hidden]{display:none}
+.mod{background:var(--bg);border:2px solid var(--line);border-radius:24px;box-shadow:0 6px 0 var(--sh);max-width:560px;width:100%;max-height:calc(100dvh - 28px);overflow:auto;padding:22px}
+.mod.wide{max-width:1000px}
+.mod h2{margin:0 0 10px;font-size:26px}
+.mod h3{margin:20px 0 10px;font-size:18px}
+.mod p{margin:0 0 10px}
+.paper{background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:18px;border-top:8px solid var(--ink)}
+.mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.mast b{font:400 26px/1 "Dela Gothic One",sans-serif}
+.mast span{font-size:13px;color:var(--sub);font-weight:700}
+.hl{font-size:clamp(22px,4vw,32px);margin:0 0 12px;text-wrap:balance}
+.cols{columns:2 240px;column-gap:24px;column-rule:1.5px dashed var(--soft)}
+.cols p{break-inside:avoid;margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.box{padding:14px}
+.box h4{margin:0 0 8px;font-size:16px}
+.call{border:2px solid var(--line);border-left:8px solid var(--red);background:var(--pan);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.call p{font-weight:800}
+.town{display:flex;flex-wrap:wrap;gap:2px;background:linear-gradient(var(--pan2) 70%,var(--soft) 70%);border-radius:14px;padding:8px;min-height:60px;border:2px solid var(--line)}
+.town svg{width:54px;height:42px}
+.howto{padding-left:1.2em;margin:0 0 14px}
+.howto li{margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:800;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;border:2px solid var(--bg)}
+.toast.on{opacity:1}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:18px;text-align:center;color:var(--sub);font-weight:700}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:2px solid var(--line)}.cust{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 12px}.por{height:110px;grid-row:span 2}.nm{margin-top:0;font-size:21px}.cust>.ml,.cust>.note,.cust>.flow{grid-column:1/-1}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.logo h1{font-size:18px}.stats{margin-left:0}.tour{height:72vh}.stg{height:36vh;min-height:230px}.mod{padding:18px}.sheet th{width:6.5em}.btn{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){#tick{animation:none;padding-left:16px}.stamp{animation:none;transform:rotate(-10deg)}}
+</style></head><body>
+<header class="top">
+ <div class="awn"></div>
+ <div class="bar">
+  <div class="logo"><svg width="32" height="32" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 14 15 3l12 11v13H3z" fill="#ff5a3c" stroke="#241c2b" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="19" r="3.4" fill="#fff"/><circle cx="10.6" cy="14.6" r="1.7" fill="#fff"/><circle cx="13.6" cy="12.6" r="1.7" fill="#fff"/><circle cx="16.6" cy="12.6" r="1.7" fill="#fff"/><circle cx="19.5" cy="14.6" r="1.7" fill="#fff"/></svg><h1>わんわん不動産</h1></div>
+  <div class="stats" id="stats"></div>
+  <button class="hb" id="help" type="button">遊び方</button>
+ </div>
+ <div class="tick"><div id="tick"></div></div>
+</header>
+<main class="app"><aside class="side" id="side"></aside><section class="work" id="work"></section></main>
+<div id="ov" class="ov" hidden><div class="mod" id="mod" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=()=>Math.random();
+const pick=a=>a[Math.floor(R()*a.length)];
+const rint=(a,b)=>a+Math.floor(R()*(b-a+1));
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const r1=v=>Math.round(v*10)/10;
+const fm=v=>r1(v).toFixed(1).replace(/\.0$/,'')+'万';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const DAYS=14,DEBT=200,KEY='wanwan-fudosan-story-v1';
+const ICP={paw:'<circle cx="12" cy="15.5" r="4.2"/><circle cx="6.2" cy="10" r="2.1"/><circle cx="9.8" cy="6.6" r="2.1"/><circle cx="14.2" cy="6.6" r="2.1"/><circle cx="17.8" cy="10" r="2.1"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>',
+ home:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',key:'<circle cx="8" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12.5 12H21M18 12v3.5M21 12v3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+ chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',doc:'<path d="M6 3h8l5 5v13H6z" /><path d="M9 12h7M9 16h7" stroke="#fff" stroke-width="1.8"/>',
+ next:'<path d="M7 4l11 8-11 8z"/>',bone:'<path d="M7.5 9.5 14.5 16.5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="6" cy="10.5" r="2.4"/><circle cx="8.5" cy="7" r="2.4"/><circle cx="15.5" cy="17" r="2.4"/><circle cx="18" cy="13.5" r="2.4"/>',
+ coin:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 8l3.5 5 3.5-5M12 13v5M9 14h6" stroke="#fff" stroke-width="1.8" fill="none"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16" stroke="#fff" stroke-width="2"/>',check:'<path d="M5 12.5l4.2 4L19 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+ phone:'<path d="M6 3h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2C10 20 4 14 4 5a2 2 0 012-2z"/>'};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICP[k]}</svg>`;
+
+/* ---------- data ---------- */
+const BREEDS=[
+['柴犬',2,'up','#d9893b','#fff1dc',2,1],['チワワ',1,'up','#e9c48f','#fff4e2',2,0],['トイプードル',1,'fluffy','#a8643a','#c98552',3,1],
+['ゴールデン',3,'drop','#e7b25a','#f6d798',2,1],['ラブラドール',3,'drop','#2c2c2c','#444444',2,1],['ビーグル',2,'drop','#c0702e','#ffffff',1,1],
+['ダックス',1,'drop','#8a4a22','#b86a3a',2,1],['コーギー',2,'up','#e39a3c','#ffffff',2,1],['ハスキー',3,'up','#5c6470','#ffffff',2,1],
+['ブルドッグ',2,'drop','#d8c3a5','#ffffff',2,0],['パグ',1,'drop','#e5cfa4','#2b2b2b',2,0],['ポメラニアン',1,'fluffy','#f0a040','#ffd08a',3,0],
+['秋田犬',3,'up','#d47a3a','#fff3e3',3,1],['ドーベルマン',3,'up','#242424','#a5542a',3,2],['セントバーナード',4,'drop','#b35a2a','#ffffff',3,1],
+['グレートデーン',4,'drop','#7a7f88','#9aa0a8',3,2],['ボーダーコリー',2,'drop','#1f1f1f','#ffffff',2,1],['シュナウザー',2,'up','#8d8f94','#d9dadc',2,1],
+['ダルメシアン',3,'drop','#ffffff','#1b1b1b',3,1],['フレブル',2,'up','#3b3330','#5a4d48',3,0],['マルチーズ',1,'fluffy','#fbfbf7','#ffe9e0',3,0],
+['シーズー',1,'fluffy','#efe2cf','#9a6c43',2,0],['豆柴',1,'up','#d9893b','#fff1dc',2,0],['バーニーズ',4,'drop','#1d1d1d','#c0632c',3,1]];
+const SIZE=['','小型','中型','大型','超大型'];
+const NAMES=['ポチ','ハナ','モモ','コタロウ','マロン','ソラ','レオ','ココ','ムギ','チョコ','ゴン','サクラ','ジロー','ルナ','ベル','ダイフク','きなこ','あずき','リキ','ラテ','こむぎ','ボス','ミルク','おもち'];
+const JOBS=[['無職（散歩が仕事）',3],['ペットショップの看板犬',12],['警察犬（定年）',18],['インフルエンサー犬',36],['盲導犬',22],['牧羊犬',16],['番犬（夜勤）',14],['ドッグショー常連',60],['IT企業の社長犬',300],['骨の投資家',180],['おやつ工場勤務',15],['映画のスター犬',240]];
+const PERS=['ふつう','ふつう','わがまま','短気','鼻がきく','のんびり','こわがり','セレブ','見栄っ張り'];
+const AREAS={eki:'わん駅前',jutaku:'しっぽ住宅街',umi:'ほねほね海岸',yama:'くんくん山'};
+const RECS=['なし','なし','なし','家具かじり','遠吠え常習','脱走歴'];
+const FEAT={
+ garden:['庭付き','こちらのお庭、骨が埋め放題です','骨を埋めたかったワン！','庭か…ふーん'],
+ run:['ドッグラン','専用ドッグラン付きです','走り放題だワン！','走るの疲れるワン'],
+ sun:['日当たり良好','一日中ひなたぼっこできます','ぽかぽかだワン〜','まぶしいワン'],
+ quiet:['静か','このあたりは本当に静かです','静かで最高だワン','ちょっとさみしいワン'],
+ eki:['駅チカ','駅まですぐです','散歩がラクだワン','電車乗らないワン'],
+ nostairs:['階段なし','階段はありません','足腰にやさしいワン','ふーん'],
+ ceil:['天井が高い','天井高はたっぷりです','ジャンプし放題ワン！','高すぎて落ち着かないワン'],
+ sound:['防音','防音なので吠え放題です','夜中に吠えられるワン！','吠えないワン'],
+ view:['眺めがいい','この眺め、自慢です','絶景だワン…！','高いところは怖いワン'],
+ lux:['高級','最高級の仕様です','わたくしにふさわしいですわ','落ち着かないワン'],
+ new:['築浅','築浅でピカピカです','新しい匂いがするワン','古い匂いの方が好きワン'],
+ wide:['広い','広さは十分です','走り回れるワン！','広すぎるワン'],
+ play:['遊べる','遊び心たっぷりです','楽しいワン！','子どもっぽいワン'],
+ bone:['骨の匂い','ほのかに骨の香りがします','たまらない匂いだワン！','においがきついワン']};
+const DEF={
+ thin:['壁が薄い','（隣の部屋から「ワオーン」と聞こえる…）','正直に言うと、壁がかなり薄いです','あれはラジオの音ですね','隣の遠吠えが筒抜けだワン！','にぎやかでいいワン'],
+ tilt:['床が傾いている','（置いたボールがコロコロ転がっていく）','床が少し傾いています','ボールが元気なだけです','まっすぐ寝られないワン','すべり台みたいで楽しいワン'],
+ leak:['雨漏り','（天井からポタ…ポタ…）','雨の日は雨漏りします','天然の水飲み場です','寝床がびしょびしょになるワン','水飲み放題ワン？'],
+ train:['電車で揺れる','（ゴゴゴゴ…部屋全体が震えている）','電車が通るたびに揺れます','マッサージ機能つきです','落ち着いて寝られないワン','ゆりかごみたいワン'],
+ cat:['窓から猫が見える','（窓の向こうで猫がこっちを見ている…）','窓から猫が見えます','あれは置物です','猫だワン！！ 毛が逆立つワン','猫か…まあいいワン'],
+ vet:['隣が動物病院','（隣の看板に「予防接種」の文字…）','お隣は動物病院です','あれは…おやつ屋さんです','注射の匂いがするワン…','いざという時安心だワン'],
+ post:['郵便屋さんが毎日来る','（バイクの音…郵便屋さんだ）','郵便屋さんが毎日来ます','あれは散歩中の人です','天敵が毎日来るワン！？','吠える練習になるワン'],
+ melt:['雨で溶ける','（壁の一部がふやけている）','雨の日は…溶けます','味のある質感ですね','家が溶けるのはイヤだワン','雨の日は友達の家に行くワン'],
+ round:['家具が置けない','（床が丸くて、クッションがコロコロ転がる）','家具は置けません','ミニマリスト向けです','ベッドが置けないワン','物がない方が落ち着くワン'],
+ noup:['2階に戻れない','（すべり台はあるが、階段がどこにもない）','2階には…戻れません','1回きりの贅沢です','どうやって寝室に戻るワン？','毎日すべれるなら許すワン'],
+ under:['ボールの下に何かいる','（ボールの隙間から光る目が2つ…）','ボールの下に何かいます','気のせいです','今なにか動いたワン！？','友達になれそうワン'],
+ rotate:['15分で1周する','（景色がゆっくり回っていく）','15分で1周して地上に戻ります','景色が変わるサービスです','酔うワン…','ずっと見てられるワン'],
+ lost:['広すぎて迷子になる','（さっき通った廊下に、また出た）','広すぎて迷子になります','いい運動になりますよ','トイレまで遠すぎるワン','探検し放題ワン！'],
+ butler:['執事が猫','（燕尾服の猫が深々とおじぎした）','執事は猫です','あれは猫っぽい犬です','猫に仕えられるのはイヤだワン','ふむ、礼儀正しいワン'],
+ ghost:['幽霊犬が出る','（部屋の隅に半透明の犬が…アオーン）','実は告知事項でして…幽霊犬が出ます','あれは湯気です','おばけだワン！！ ムリだワン！','ちょっとかわいいワン'],
+ excat:['前の住人は猫','（壁に爪とぎの跡と、魚の骨…）','実は告知事項でして…前の住人は猫でした','前の住人はワイルドな犬でした','猫の匂いがするワン…','気にしないワン']};
+const COMMON=['garden','sun','eki','nostairs','quiet','new','wide','sound','play'];
+const NGPOOL=['thin','tilt','leak','train','cat','vet','post','ghost'];
+const NOTICE={ghost:'幽霊犬が出る',excat:'前の住人は猫',bones:'壁の中から骨が大量に出た',yonige:'前の住人が夜逃げした'};
+const LLT={
+ ganko:{n:'がんこ大家',nm:'ゴンゾウ',b:9,base:.85,k:6,pat:3,bluff:.25,ad:.3,hi:'…で、どんな犬を連れてきた。',ok:['…チッ、今回だけだぞ','わかった。そのかわり静かに住めよ'],ng:['ダメだ。帰れ','甘えるな','うちはそういうのやってない'],end:'もう話は終わりだ'},
+ yasashi:{n:'やさしい大家',nm:'ウメ',b:0,base:1,k:4,pat:5,bluff:.6,ad:.55,hi:'あらあら、いい子そうねえ。お茶でもどう？',ok:['いいわよ、かわいいもの','それくらいならねえ'],ng:['ごめんねえ、年金暮らしなのよ','それはちょっとねえ'],end:'今日はもう疲れちゃったわ'},
+ toushi:{n:'投資家大家',nm:'カイザー',b:13,base:.8,k:5,pat:4,bluff:.7,ad:.25,hi:'利回りの話をしよう。手短にな。',ok:['いいだろう。空室よりマシだ','長く住むなら、その条件で'],ng:['数字が合わない','その条件なら他の犬に貸す'],end:'時間切れだ'},
+ neko:{n:'猫の大家',nm:'タマ様',cat:1,base:.8,k:5,pat:4,bluff:.5,ad:.4,hi:'にゃ。犬に貸すのは気が進まないにゃ。',ok:['…まあ、いいにゃ','気分がいいから許すにゃ'],ng:['イヤにゃ','気分じゃないにゃ','犬のくせに生意気にゃ'],end:'もう寝るにゃ'}};
+const ARCH=[
+ {k:'danbo',n:'段ボールハウス',g:'low',lay:'1R',sz:[2,4],rent:[.5,1.2],age:[0,0],st:'段ボール造',area:['eki','jutaku'],walk:[3,15],max:2,feat:{sun:1},def:['melt'],rand:['cat','post'],nm:['みかん箱ハウス','段ボール荘','ダンボールヒルズ'],catch:'天窓つき（フタがないだけ）、築0年の新築です'},
+ {k:'koya',n:'犬小屋',g:'low',lay:'1R',sz:[3,6],rent:[1,2.2],age:[20,45],st:'木造',area:['jutaku','yama'],walk:[8,25],max:3,feat:{garden:1,quiet:.5},def:['leak'],rand:['cat','vet','post'],nm:['赤い屋根の犬小屋','ポチ邸跡','こやハウス'],catch:'庭つきの一戸建てです。犬小屋ですが'},
+ {k:'gado',n:'線路下ワンルーム',g:'low',lay:'1K',sz:[10,14],rent:[2.2,3.2],age:[30,50],st:'鉄骨造',area:['eki'],walk:[1,1],max:2,feat:{},def:['train'],rand:['thin','post'],nm:['ガード下わんルーム','線路下コーポ'],catch:'駅まで徒歩1分。電車の音がBGMです'},
+ {k:'boro',n:'木造アパート',g:'low',lay:'1K',sz:[12,18],rent:[2.8,4],age:[45,60],st:'木造',area:['eki','jutaku'],walk:[3,8],max:3,feat:{},def:['thin','tilt'],rand:['cat','post','leak'],nm:['わん荘','しっぽ荘','昭和コーポ'],num:1,catch:'昭和レトロ。家賃のわりに駅が近いです'},
+ {k:'dokan',n:'土管ハウス',g:'odd',lay:'1R',sz:[5,8],rent:[1.5,2.8],age:[10,30],st:'コンクリート造',area:['jutaku'],walk:[5,12],max:2,feat:{sound:1,play:1},def:['round'],rand:['cat'],nm:['空き地の土管','ドカンハウス'],catch:'空き地の土管。秘密基地にどうぞ'},
+ {k:'hone',n:'ホネ型ハウス',g:'odd',lay:'1LDK',sz:[35,50],rent:[7,11],age:[1,8],st:'ホネ造',area:['umi','jutaku'],walk:[6,15],max:4,feat:{bone:1,play:1,sun:.5},def:['round'],rand:['post','vet'],nm:['BONE HOUSE','ホネホネ邸'],catch:'映えるホネ型デザイナーズ。ほのかに骨の香り'},
+ {k:'slide',n:'すべり台ハウス',g:'odd',lay:'2LDK',sz:[50,65],rent:[7,10],age:[3,12],st:'木造',area:['jutaku','yama'],walk:[8,20],max:4,feat:{nostairs:1,play:1,garden:1},def:['noup'],rand:['cat','post'],nm:['すべり台ハウス','スルスル邸'],catch:'階段なし！ 2階から1階へはすべり台です'},
+ {k:'ball',n:'ボールプールの家',g:'odd',lay:'1LDK',sz:[30,40],rent:[6,8.5],age:[2,10],st:'RC造',area:['eki','umi'],walk:[4,10],max:3,feat:{play:1,sound:1},def:['under'],rand:['thin'],nm:['ボールプールハウス','コロコロ館'],catch:'床一面ボールプール。毎日がお祭りです'},
+ {k:'gondola',n:'観覧車ゴンドラ',g:'odd',lay:'1R',sz:[3,4],rent:[5,7],age:[15,30],st:'鉄骨造',area:['umi'],walk:[10,15],max:2,feat:{view:1},def:['rotate'],rand:[],nm:['観覧車3号ゴンドラ','スカイゴンドラ'],catch:'夜景を独り占め。15分で1周します'},
+ {k:'heiya',n:'庭付き平屋',g:'mid',lay:'2LDK',sz:[55,75],rent:[7,10],age:[5,30],st:'木造',area:['jutaku','yama','umi'],walk:[7,20],max:4,feat:{garden:1,nostairs:1,quiet:.6,sun:.7,run:.3},def:[],rand:['cat','vet','post','leak'],nm:['ひなたの平屋','しっぽ邸','くんくんハウス'],catch:'庭付きの平屋。ファミリー犬に人気です'},
+ {k:'mansion',n:'マンション',g:'mid',lay:'1LDK',sz:[35,50],rent:[8,12],age:[3,20],st:'RC造',area:['eki','jutaku'],walk:[3,10],max:3,feat:{sound:.7,sun:.6,quiet:.4,nostairs:1},def:[],rand:['thin','cat','post','vet'],nm:['わんわんマンション','パピーレジデンス','ドッグヒルズ'],num:1,catch:'エレベーター付きで階段いらず'},
+ {k:'tower',n:'タワーマンション最上階',g:'lux',lay:'3LDK',sz:[120,180],rent:[38,60],age:[0,5],st:'超高層RC造',area:['eki'],walk:[1,3],max:4,feat:{view:1,sound:1,ceil:1,sun:1,quiet:1,nostairs:1},def:[],rand:['cat'],nm:['ワンダフルタワー PH','ザ・ドッグタワー PH'],catch:'地上200m。プール付きペントハウスです'},
+ {k:'palace',n:'骨の宮殿',g:'lux',lay:'豪邸',sz:[350,500],rent:[90,140],age:[0,50],st:'黄金ホネ造',area:['yama'],walk:[30,60],max:4,feat:{garden:1,run:1,ceil:1,view:1,bone:1,quiet:1},def:['lost','butler'],rand:[],nm:['骨の宮殿','ゴールデンボーン城'],catch:'噴水とドッグラン付き。執事もついてきます'}];
+const AK=k=>ARCH.find(a=>a.k===k);
+const GRADE={low:'低予算',odd:'ぶっ飛び',mid:'ふつう',lux:'豪華'};
+const OPTS=[['dis','室内消毒（ほぼ水）',1.5,3],['key','鍵交換',1.2,0],['snack','24時間おやつサポート',1,2],['bone','骨の埋設許可申請',.8,1]];
+const STAGES=[['hear','ヒアリング'],['search','物件探し'],['tour','内見'],['nego','大家交渉'],['screen','入居審査'],['jus','重要事項説明'],['con','契約']];
+const HINT={hear:'しっぽを読んで本音を知ったら「物件を探す」',search:'カードを選んで3Dで確認 → 内見に連れていく',tour:'良いところはアピール、欠点はどうする？',nego:'予算内に収まるまで大家と交渉',screen:'問題があれば、保証をつけるか…盛るか',jus:'告知事項をどう説明する？',con:'見積もりを決めて肉球ハンコ'};
+const NM={ag:'店長',hachi:'ハチ爺',mike:'ミケ社長',kuroda:'黒田（骨ローン）',mayor:'バーナード町長',ll:'大家'};
+
+/* ---------- story ---------- */
+const CH=[
+ {d:1,n:'第1章',t:'借金まみれの店',g:[['first','初めての契約を決める',()=>S.tot.deals>=1,()=>`${Math.min(1,S.tot.deals)}/1`,[3,2]],['rep35','評判を35以上にする',()=>S.rep>=35,()=>`${S.rep}/35`,[2,0]]]},
+ {d:4,n:'第2章',t:'向かいに猫が来た',g:[['beat','4〜6日目の契約数で猫不動産に勝つ',()=>S.day>=6&&S.phase!=='day'&&S.ch2.ours>S.ch2.cat,()=>`店${S.ch2.ours}：猫${S.ch2.cat}`,[6,5]],['odd','ぶっ飛び物件で契約する',()=>S.tot.odd>=1,()=>`${Math.min(1,S.tot.odd)}/1`,[3,0]]]},
+ {d:7,n:'第3章',t:'町長からの依頼',g:[['vip','VIPのお客さんと契約する',()=>S.tot.vip>=1,()=>`${Math.min(1,S.tot.vip)}/1`,[8,5]],['honestN','告知事項を正直に説明して契約する',()=>S.tot.noticeOk>=1,()=>`${Math.min(1,S.tot.noticeOk)}/1`,[4,4]],['rep50','評判を50以上にする',()=>S.rep>=50,()=>`${S.rep}/50`,[3,0]]]},
+ {d:10,n:'第4章',t:'黒い誘惑',g:[['debt100','借金を100万以下にする',()=>S.debt<=100,()=>`残り${fm(S.debt)}`,[5,0]]]},
+ {d:13,n:'最終章',t:'骨の宮殿の大勝負',g:[['palace','骨の宮殿を契約する',()=>S.tot.palace>=1,()=>`${Math.min(1,S.tot.palace)}/1`,[10,8]],['paid','借金を完済する',()=>S.debt<=0,()=>`残り${fm(S.debt)}`,[0,0]]]}];
+const chapter=()=>{let c=CH[0];CH.forEach(x=>{if(S.day>=x.d)c=x});return c};
+const MIS=[
+ ['low','低予算物件で契約する',i=>i.g==='low',[3,1]],['odd','ぶっ飛び物件で契約する',i=>i.g==='odd',[4,1]],['cut','大家交渉で家賃を下げて契約する',i=>i.cut,[3,2]],
+ ['honest','欠点を全部正直に伝えて契約する',i=>i.honest,[2,4]],['star4','★4以上の口コミをもらう',i=>i.stars>=4,[3,3]],['two','1日に2件契約する',()=>S.t.sales>=2,[5,1]],['opt','オプションを2つ以上つけて契約する',i=>i.opts>=2,[4,0]]];
+function storyFor(d){
+ const L=[],dl=S.debt;
+ if(d===1)L.push(['n','つぶれかけの不動産屋「わんわん不動産」。今日からここが、あなたの店だ。'],['hachi','よく来たな。わしが先代店長のハチじゃ。店を継いでくれて助かるわい'],['ag','はい！ がんばります。…ところで、借金はいくらなんですか'],['hachi','200万じゃ'],['ag','200万！？'],['kuroda','どうも、骨ローンの黒田です。14日後に全額返済。払えなければ店は差し押さえです。ワン'],['hachi','ま、まずは1件契約を決めてみるんじゃ。客の本音は、しっぽに出る'],['ag','（ヒアリング → 物件探し → 内見 → 大家交渉 → 審査 → 重説 → 契約…やることが多いぞ）']);
+ else if(d===2)L.push(['hachi',S.tot.deals?'昨日はよく決めたのう。大家との交渉では、手土産の骨がよく効くぞ':'…まだ1件も決まっとらんのか。黒田さんの目が怖いぞ'],['ag','手土産の骨、経費で落ちますか'],['hachi','落ちん']);
+ else if(d===3)L.push(['hachi','内見で欠点を隠すと、あとでクレームの電話が来る。正直が一番…とは限らんがな'],['ag','どっちなんですか'],['hachi','それを決めるのが店長じゃ']);
+ else if(d===4)L.push(['n','朝。店の向かいに、ピカピカの新しい看板が立っていた。'],['mike','にゃーん。向かいに「ニャンコ・エステート」を開いたにゃ。この町の物件は、ぜんぶ猫がいただくにゃ'],['ag','猫が…不動産屋？'],['mike','犬の店なんて、3日でつぶしてやるにゃ。勝負にゃ'],['hachi','…負けられんな。これから3日間、契約の数で猫に勝つんじゃ']);
+ else if(d===5)L.push(['mike',S.ch2.cat>=S.ch2.ours?`昨日は猫の勝ちにゃ。${S.ch2.cat}件にゃ`:'…昨日はたまたまにゃ。今日は負けないにゃ'],['ag','（ぶっ飛び物件も、好きな客には刺さるはず）']);
+ else if(d===6)L.push(['hachi','今日が勝負の最終日じゃ。猫に負けたら、町の噂は猫一色になる'],['ag','やるしかない']);
+ else if(d===7){L.push([ 'n',S.ch2.ours>S.ch2.cat?'3日間の勝負は、わんわん不動産の勝ち！':'3日間の勝負は、猫の勝ちだった…'],['mike',S.ch2.ours>S.ch2.cat?'…お、覚えてろにゃ！':'この町は、もう猫のものにゃ'],['mayor','失礼。町長のバーナードです。評判のいい不動産屋に、VIPのお客さんを紹介したくてね'],['mayor','正直な店だと聞けば、もっと紹介しますよ'],['hachi','チャンスじゃ。VIPを決めて、告知事項もきちんと説明するんじゃ'])}
+ else if(d===8)L.push(['hachi','評判が上がれば、来る客も増える。逆もまた然りじゃ']);
+ else if(d===9)L.push(['kuroda',`残り${fm(dl)}です。${dl<=120?'…順調ですね。ワン':'…このままだと、間に合いませんよ。ワン'}`]);
+ else if(d===10)L.push(['n','閉店後のはずの店に、猫と黒田さんが並んで座っていた。'],['kuroda',`借金は残り${fm(dl)}。…実は、猫の社長から話があるそうで`],['mike','借金ごと、この店を買ってやるにゃ。ハンコひとつで楽になれるにゃ'],['hachi','店長…お前が決めるんじゃ'],['choice',[['refuse','きっぱり断る'],['think','…考えておく'],['sell','店を売る']]]);
+ else if(d===11)L.push(['hachi',S.flag.think?'まさか本気で売る気じゃあるまいな…':'よく断った。わしは誇らしいぞ'],['ag','あと4日。やれるだけやります']);
+ else if(d===12)L.push(['mike','最後のチャンスにゃ。今なら借金ごと買ってやるにゃ'],['ag','お断りします'],['mike','…ふん、どうせ間に合わないにゃ']);
+ else if(d===13)L.push(['mayor','大きな話があります。骨の宮殿の借り手を、映画のスター犬が探しているんです'],['mike','宮殿はうちが決めるにゃ！'],['hachi','最後の大勝負じゃ。宮殿を決めれば、借金は一気に減るぞ']);
+ else if(d===14)L.push(['kuroda','今日が期限です。閉店後に全額いただきます。ワン'],['hachi','やれるだけやるんじゃ。わしは信じとる']);
+ if(S.black>=60&&d>1)L.push(['hachi','それと…最近ブラック度が高いぞ。警察犬が店の前をうろついとる']);
+ return L}
+
+let S=null,TR=null,toastT=0;
+
+/* ---------- generators ---------- */
+function mkProp(ak){
+ let A=ak?AK(ak):null;
+ if(!A){const w=ARCH.filter(a=>a.k!=='palace').map(a=>[a,{low:4,odd:3,mid:4,lux:S&&S.rep>=50?1.5:.8}[a.g]]);let s=w.reduce((x,y)=>x+y[1],0)*R();for(const [a,n] of w){s-=n;if(s<=0){A=a;break}}A=A||ARCH[0]}
+ const rent=r1(A.rent[0]+R()*(A.rent[1]-A.rent[0]));
+ const p={id:S.uid++,ak:A.k,g:A.g,type:A.n,name:pick(A.nm)+(A.num?' '+rint(1,3)+'0'+rint(1,4):''),area:pick(A.area),lay:A.lay,size:rint(A.sz[0],A.sz[1]),rent,kanri:r1(rent*(A.g==='lux'?.08:.06)),shiki:A.g==='low'?0:rint(1,2),rei:A.g==='low'?rint(0,1):rint(0,2),age:rint(A.age[0],A.age[1]),st:A.st,walk:rint(A.walk[0],A.walk[1]),max:A.max,feat:[],def:A.def.slice(),notice:null,ll:{t:pick(['ganko','yasashi','toushi','neko','yasashi','ganko'])},ad:A.g==='lux'?rint(0,1):rint(0,2),day:S.day};
+ Object.entries(A.feat).forEach(([k,v])=>{if(R()<v)p.feat.push(k)});
+ if(p.walk<=5)p.feat.push('eki');if(p.age<=10)p.feat.push('new');if(p.size>=40)p.feat.push('wide');if(A.g==='lux')p.feat.push('lux');
+ p.feat=[...new Set(p.feat)];
+ A.rand.forEach(k=>{if(R()<.3&&p.def.length<3)p.def.push(k)});
+ if(R()<.18){p.notice=pick(['ghost','excat','bones','yonige']);if(p.notice==='ghost'||p.notice==='excat')p.def.push(p.notice)}
+ if(p.feat.includes('quiet')&&p.def.includes('thin'))p.feat=p.feat.filter(k=>k!=='quiet');
+ return p}
+function mkCust(o){
+ const b=o.b!=null?o.b:rint(0,BREEDS.length-1);
+ const pers=o.vip?'セレブ':pick(PERS);
+ const job=o.job||(o.vip?pick(JOBS.filter(j=>j[1]>=60)):pick(JOBS));
+ const income=r1(job[1]*(.85+R()*.3));
+ let budget=r1(income/3*(.9+R()*.25)*(pers==='見栄っ張り'?1.3:1)*(o.night?1.2:1));
+ budget=Math.max(.8,o.minB?Math.max(o.minB,budget):budget);
+ const pool=shuf(Object.keys(FEAT).filter(k=>k!=='lux'&&!(budget<3&&['ceil','view','wide','new'].includes(k)))).sort((a,b)=>(COMMON.includes(b)?1:0)-(COMMON.includes(a)?1:0)+(R()-.5)*1.2);
+ const n=2+(pers==='わがまま'?1:0)+(o.vip?1:0);let musts=[];
+ if(o.musts)musts=o.musts.slice();else{if((pers==='セレブ'||o.vip)&&budget>=25)musts.push('lux');for(const k of pool){if(musts.length>=n)break;if(!musts.includes(k))musts.push(k)}}
+ const ng=shuf(NGPOOL).slice(0,rint(1,2));
+ const honne=R()<.6?{t:'f',k:pool.find(k=>!musts.includes(k))}:{t:'n',k:NGPOOL.find(k=>!ng.includes(k))};
+ const pat=7+(pers==='短気'?-2:0)+(pers==='のんびり'?1:0)+Math.min(S.staff,2)+(o.vip?2:0);
+ const wm={晴れ:5,くもり:0,雨:-6,雪:8}[S.weather]||0;
+ return{id:S.uid++,b,name:o.name||pick(NAMES),pers,job:job[0],income,budget,area:R()<.35?null:pick(Object.keys(AREAS)),lay:R()<.5||o.vip?null:pick(['1R','1K','1LDK','2LDK']),musts,ng,honne,hk:0,rec:o.vip?'なし':pick(RECS),gua:o.vip||R()<.6,mood:cl(50+wm+S.staff*4,5,100),pat,maxPat:pat,stage:'hear',vip:!!o.vip,night:!!o.night,seen:[],used:{},tv:null,deal:null,say:greet(pers,o.vip)}}
+function greet(p,vip){if(vip)return'町長の紹介で来ましたの。わたくしにふさわしいお住まい、ありますわよね？';return{ふつう:'お部屋を探してるワン。よろしくワン',わがまま:'条件は全部かなえてほしいワン。妥協はしないワン',短気:'早くしてワン。待つのは苦手だワン',鼻がきく:'くんくん…この店、ウソの匂いはしないワン？',のんびり:'ふぁ〜…いい部屋、ゆっくり探してほしいワン',こわがり:'こ、こわい家はイヤだワン…',セレブ:'わたくしにふさわしいお住まいを',見栄っ張り:'みんなに自慢できる家がいいワン！'}[p]}
+const prop=id=>S.list.find(p=>p.id===id);
+const hasF=(p,k)=>p.feat.includes(k);
+const need=c=>c.pers==='セレブ'?70:60;
+const mood=(c,d)=>{c.mood=cl(Math.round(c.mood+d),0,100)};
+function score(c,p){let s=0,t=0;c.musts.forEach(k=>{t+=2;if(hasF(p,k))s+=2});if(c.area){t++;if(p.area===c.area)s++}if(c.lay){t++;if(p.lay===c.lay)s++}let v=t?s/t:1;const tot=p.rent+p.kanri;if(tot>c.budget)v*=Math.max(0,1-(tot-c.budget)/c.budget*1.5);if(BREEDS[c.b][1]>p.max)v=0;return Math.round(v*100)}
+
+/* ---------- game flow ---------- */
+function newGame(){
+ S={v:1,day:1,money:10,debt:DEBT,rep:30,black:0,exp:0,lvl:1,sp:0,sk:{talk:0,nego:0,nose:0},staff:0,ads:0,bait:0,baitUsed:0,combo:0,list:[],res:[],reviews:[],dex:{},claims:[],news:[],q:[],cur:null,phase:'day',weather:'晴れ',t:{},night:null,end:null,uid:1,sel:null,f:{area:'all',lay:'all',max:0,must:1,sort:'match'},tot:{deals:0,odd:0,vip:0,noticeOk:0,palace:0},ch2:{ours:0,cat:0},rival:0,gd:{},mis:null,flag:{},cut:null};
+ ['danbo','koya','boro','heiya','mansion','slide','ball','hone','gado','dokan','gondola','tower'].forEach(k=>S.list.push(mkProp(k)));
+ for(let i=0;i<4;i++)S.list.push(mkProp());
+ S.list.forEach(p=>p.day=0);
+ news(`新店長が就任。つぶれかけの店の借金は${DEBT}万、期限は${DAYS}日`);
+ startDay()}
+function news(t){S.news.unshift(t);S.news=S.news.slice(0,8)}
+function startDay(){
+ S.weather=pick(S.day<=7?['晴れ','晴れ','くもり','雨']:['晴れ','くもり','雨','雪']);
+ S.t={sales:0,earn:0,lies:0,caught:0,ghosts:0,stolen:0,left:0,ignored:0,fake:0,fast:0,vip:0,bait:S.bait};
+ let n=2+(S.rep>=55?1:0)+Math.min(2,S.ads)+(S.bait?2:0);
+ const vc=(S.ads?.35:0)+(S.rep>=70?.3:0)+(S.day>=7&&S.day<=9?.45:0);
+ S.q=[];for(let i=0;i<n;i++)S.q.push(mkCust({vip:i===0&&R()<vc,night:i===n-1}));
+ if(S.day===13){if(!S.list.some(p=>p.ak==='palace')){const p=mkProp('palace');p.day=S.day;S.list.push(p)}S.q.unshift(mkCust({vip:1,b:18,name:'ジュリア',job:['映画のスター犬',240],minB:115,musts:['lux','garden','run']}))}
+ if(S.q[0].vip){S.t.vip=1;news('町長の紹介でVIP客が来店予定')}
+ S.ads=0;S.bait=0;S.phase='day';S.night=null;
+ const m=pick(MIS);S.mis={k:m[0],done:0};
+ news(`${S.day}日目、天気は${S.weather}。来店予定は${S.q.length}匹`);
+ const sc=storyFor(S.day);S.cut=sc.length?{L:sc,i:0}:null;
+ nextCust()}
+function nextCust(){
+ S.cur=S.q.shift()||null;TR=null;closeM();
+ if(!S.cur){startNight();return}
+ S.dex[S.cur.b]=1;S.sel=null;S.f={area:S.cur.area||'all',lay:'all',max:Math.ceil(S.cur.budget*1.2*10)/10,must:1,sort:'match'};
+ render()}
+function spend(c,n){c.pat-=n;if(c.pat<=0){leave(c);return true}return false}
+function leave(c,why){
+ S.combo=0;S.t.left++;const stolen=!why&&S.day>=4&&R()<.4;if(stolen){S.t.stolen++;S.rival++;if(S.day>=4&&S.day<=6)S.ch2.cat++;news(`猫不動産が${c.name}を横取り`)}
+ S.rep=cl(S.rep-(why==='angry'?5:2),0,100);
+ const t=why==='angry'?'もう知らないワン！！':stolen?'待ちくたびれたワン。向かいの猫不動産に行くワン':'待ちくたびれたワン。帰るワン';
+ addRev(c,1,t);c.stage='gone';
+ openM(`<h2>${esc(c.name)}は帰ってしまった</h2><p>「${t}」</p><p class="note">評判 -${why==='angry'?5:2}${stolen?' ・ 猫不動産の契約が1件増えた':''}</p><div class="row" style="margin-top:12px"><button class="btn r" data-m="next">${ic('next')}次のお客さん</button></div>`);
+ render()}
+function addRev(c,s,t){S.reviews.unshift({n:c.name,b:c.b,s,t});S.reviews=S.reviews.slice(0,12)}
+function gainExp(x){S.exp+=x;while(S.exp>=S.lvl*40){S.exp-=S.lvl*40;S.lvl++;S.sp++;news(`店長がレベル${S.lvl}に上がった`)}}
+function reward(r,label){S.money=r1(S.money+r[0]);S.rep=cl(S.rep+r[1],0,100);toast(`達成！ ${label}${r[0]?` +${fm(r[0])}`:''}${r[1]?` 評判+${r[1]}`:''}`);news(`目標達成：${label}`)}
+function chkGoals(info){
+ CH.forEach(ch=>{if(S.day<ch.d)return;ch.g.forEach(g=>{if(!S.gd[g[0]]&&g[2]()){S.gd[g[0]]=1;reward(g[4],g[1])}})});
+ if(S.mis&&!S.mis.done){const m=MIS.find(x=>x[0]===S.mis.k);if(m&&info!==undefined&&m[2](info||{})){S.mis.done=1;reward(m[3],m[1])}}}
+
+/* ---------- 2D portraits ---------- */
+function dog(b,m,o){
+ o=o||{};const B=BREEDS[b],[nm,sz,ear,c1,c2,,sn]=B,sc=o.mini?1:[0,.72,.86,.98,1.08][sz];
+ const dk='rgba(0,0,0,.18)',snW=22+sn*9,nx=170+snW;
+ let s=`<svg viewBox="0 0 220 165" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="112" cy="153" rx="${74*sc}" ry="7" fill="rgba(0,0,0,.2)"/><g transform="translate(110 152) scale(${sc}) translate(-110 -152)">`;
+ const tail=ear==='fluffy'?`<path d="M58 90 Q38 74 40 54" stroke="${c1}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="40" cy="52" r="11" fill="${c1}"/>`:`<path d="M58 90 Q34 72 38 48" stroke="${c1}" stroke-width="11" fill="none" stroke-linecap="round"/>`;
+ s+=m>=35&&!o.mini?`<g>${tail}<animateTransform attributeName="transform" type="rotate" values="-12 58 90;22 58 90;-12 58 90" dur="${m>=70?'.24s':'.55s'}" repeatCount="indefinite"/></g>`:`<g transform="rotate(${m>=35?0:-38} 58 90)">${tail}</g>`;
+ [[64,1],[80,1],[130,0],[146,0]].forEach(([x,bk])=>{s+=`<rect x="${x}" y="112" width="13" height="40" rx="5" fill="${c1}"/>${bk?`<rect x="${x}" y="112" width="13" height="40" rx="5" fill="${dk}"/>`:''}<rect x="${x-1}" y="146" width="15" height="7" rx="3.5" fill="${c2}"/>`});
+ s+=`<rect x="54" y="78" width="108" height="50" rx="24" fill="${c1}"/><rect x="72" y="110" width="74" height="16" rx="8" fill="${c2}" opacity=".9"/>`;
+ if(o.suit)s+=`<rect x="54" y="78" width="108" height="50" rx="24" fill="#2b2f3a"/><path d="M150 82 l6 8 l-6 22 l-6-22z" fill="#ff5a3c"/>`;
+ if(ear==='fluffy')[[70,80],[92,76],[114,76],[136,80]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="13" fill="${c1}"/>`);
+ if(nm==='ダルメシアン')[[76,92],[100,86],[122,100],[140,90],[92,104]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="5" fill="${c2}"/>`);
+ s+=`<rect x="128" y="40" width="64" height="58" rx="22" fill="${c1}"/><rect x="168" y="64" width="${snW}" height="28" rx="12" fill="${c2}"/><circle cx="${nx-4}" cy="69" r="6.5" fill="#1b1b1b"/>`;
+ if(ear==='up')s+=`<path d="M134 48 L144 12 L162 44Z" fill="${c1}"/><path d="M140 44 L145 22 L154 42Z" fill="${dk}"/>`;
+ else if(ear==='drop')s+=`<rect x="128" y="40" width="22" height="46" rx="10" fill="${c1}"/><rect x="128" y="40" width="22" height="46" rx="10" fill="${dk}"/>`;
+ else [[140,40],[160,32],[178,40],[132,60]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="14" fill="${c1}"/>`);
+ s+=`<circle cx="162" cy="60" r="5.5" fill="#1b1b1b"/><circle cx="164" cy="58" r="1.8" fill="#fff"/><ellipse cx="170" cy="78" rx="5" ry="3" fill="#ff9db0" opacity=".7"/>`;
+ if(m<30)s+=`<path d="M154 49 L170 54" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>`;
+ const mx=nx-14;
+ if(m>=70)s+=`<path d="M${mx-12} 90 Q${mx} 104 ${mx+12} 90Z" fill="#7a1c1c"/><path d="M${mx-5} 96 Q${mx} 110 ${mx+6} 97Z" fill="#ff7b93"/>`;
+ else if(m>=35)s+=`<path d="M${mx-10} 91 Q${mx} 97 ${mx+10} 91" stroke="#1b1b1b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+ else s+=`<path d="M${mx-11} 95 Q${mx} 88 ${mx+11} 95" stroke="#1b1b1b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+ if(!o.suit)s+=`<rect x="134" y="90" width="34" height="8" rx="4" fill="#ffd23f"/>`;
+ return s+'</g></svg>'}
+
+/* ---------- render ---------- */
+function render(){
+ if(!S)return;const bl=cl(S.black,0,100);
+ $('#stats').innerHTML=`<span class="st">${ic('cal')}<b>${S.day}/${DAYS}日</b></span><span class="st m">${ic('coin')}<b>${fm(S.money)}</b></span><span class="st d">借金<b>${fm(S.debt)}</b></span><span class="st">${ic('star')}<b>${S.rep}</b></span><span class="st">Lv<b>${S.lvl}</b></span><span class="st bk">ブラック<span><i style="width:${bl}%"></i></span><b>${bl}</b></span>`;
+ $('#tick').innerHTML=S.news.map(n=>`<b>速報</b>${esc(n)}`).join('');
+ renderSide();renderWork();save()}
+function storyCard(){
+ const ch=chapter(),mi=S.mis&&MIS.find(x=>x[0]===S.mis.k),tot=S.tot.deals+S.rival;
+ return`<div class="card story"><span class="chap">${ch.n}</span><h3>${ch.t}</h3><ul class="goals">${ch.g.map(g=>`<li><span class="ck ${S.gd[g[0]]?'on':''}">${S.gd[g[0]]?ic('check'):''}</span><span>${g[1]}</span><span class="p">${S.gd[g[0]]?'達成':g[3]()}</span></li>`).join('')}</ul>
+ ${mi?`<div class="mis">今日のミッション：${mi[1]} ${S.mis.done?'<b>達成</b>':`<b>報酬 ${mi[3][0]?fm(mi[3][0]):''}${mi[3][1]?` 評判+${mi[3][1]}`:''}</b>`}</div>`:''}
+ ${S.day>=4?`<div class="share">町のシェア　わんわん ${S.tot.deals}件 ／ 猫 ${S.rival}件<div class="sb"><i style="width:${tot?S.tot.deals/tot*100:50}%"></i><s></s></div></div>`:''}</div>`}
+function renderSide(){
+ const c=S.cur,el=$('#side');let h=storyCard();
+ if(S.cut||!c||c.stage==='gone')h+=`<div class="card cust"><div class="por">${dog(0,80,{suit:1})}</div><div><h2 class="nm">店長<small>Lv${S.lvl}・${S.cut?'朝のミーティング中':'接客待ち'}</small></h2></div></div>`;
+ else{const B=BREEDS[c.b],si=STAGES.findIndex(s=>s[0]===c.stage);
+  h+=`<div class="card cust"><div class="por"><div class="tg">${c.vip?'<span class="v">VIP</span>':''}${c.night?'<span>夜の客</span>':''}${S.combo>=2?`<span class="v">${S.combo}連続成約</span>`:''}</div><div class="pips" title="残り時間">${'<i class="on"></i>'.repeat(Math.max(0,c.pat))}${'<i></i>'.repeat(Math.max(0,c.maxPat-c.pat))}</div>${dog(c.b,c.mood)}</div>
+  <div><h2 class="nm">${esc(c.name)}<small>${B[0]}・${SIZE[B[1]]}・${c.pers}</small></h2><div class="kv"><span>職業</span><b>${c.job}</b><span>月収</span><b>${fm(c.income)}</b><span>家賃の上限</span><b>${fm(c.budget)}</b></div></div>
+  <div class="ml"><span>機嫌</span><div class="meter"><i style="width:${c.mood}%"></i><s style="left:${need(c)}%"></s></div><b>${c.mood}</b></div>
+  <p class="note">黒い線（${need(c)}）を超えると申し込んでくれる。白い丸は残り時間。</p>
+  <div class="flow">${STAGES.map((s,i)=>`<span class="${i===si?'on':i<si?'dn':''}">${s[1]}</span>`).join('')}</div></div>`}
+ el.innerHTML=h}
+function head(t,sub){const c=S.cur;return`<div class="hd"><div><h2>${t}</h2>${sub?`<p class="note">${sub}</p>`:''}</div>${!S.cut&&c&&HINT[c.stage]?`<p class="hint">${ic('paw')}${HINT[c.stage]}</p>`:''}</div>`}
+function stageHTML(label){return`<div class="stg" id="stg"><div class="nar" id="nar" hidden></div><div class="bub" id="bub" hidden><b></b><br><span></span></div>${label?`<div class="lab">${label}</div>`:''}</div>`}
+function renderWork(){
+ const el=$('#work'),c=S.cur;
+ if(S.cut){vCut(el);return}
+ if(!c||c.stage==='gone'){el.innerHTML=stageHTML('わんわん不動産 店内')+'<div class="empty" style="margin-top:14px">次のお客さんを待っています。</div>';shopStage([['ag']]);return}
+ ({hear:vHear,search:vSearch,tour:vTour,nego:vNego,screen:vScreen,jus:vJus,con:vCon}[c.stage]||vHear)(c,el)}
+
+/* ---------- cutscene ---------- */
+function vCut(el){
+ const C=S.cut,L=C.L[C.i];if(!L){S.cut=null;render();return}
+ const cast=[...new Set(C.L.filter(x=>NM[x[0]]).map(x=>x[0]))];if(!cast.includes('ag'))cast.unshift('ag');
+ el.innerHTML=head(`${S.day}日目の朝`,chapter().n+' '+chapter().t)+stageHTML('朝のミーティング')+`<div class="card cutp" style="margin-top:14px">${L[0]==='choice'?`<p>どうする？</p><div class="row">${L[1].map(([k,t])=>`<button class="btn ${k==='sell'?'k':k==='refuse'?'r':''}" data-cut="${k}">${t}</button>`).join('')}</div>`:`<div><span class="who">${L[0]==='n'?'ナレーション':NM[L[0]]}</span></div><p>${esc(L[1])}</p><div class="row"><button class="btn r" data-cut="next">${ic('next')}次へ</button><button class="btn" data-cut="skip">スキップ</button></div>`}</div>`;
+ const seen=C.L.slice(0,C.i+1).filter(x=>NM[x[0]]).map(x=>x[0]);
+ shopStage(cast.filter(k=>k==='ag'||seen.includes(k)||C.L.slice(0,C.i+1).some(x=>x[0]===k)).map(k=>[k]),L[0]!=='choice'&&L[0]!=='n'?[L[0],L[1]]:null,L[0]==='n'?L[1]:null)}
+function cutCmd(k){
+ const C=S.cut;if(!C)return;
+ if(k==='next'){C.i++;if(C.i>=C.L.length)S.cut=null;render();return}
+ if(k==='skip'){const ch=C.L.findIndex((x,i)=>i>=C.i&&x[0]==='choice');if(ch>=0){C.i=ch}else S.cut=null;render();return}
+ if(k==='refuse'){S.rep=cl(S.rep+3,0,100);C.L.splice(C.i+1,0,['mike','…後悔するにゃ'],['hachi','それでこそ店長じゃ']);C.i++;render();return}
+ if(k==='think'){S.flag.think=1;S.black+=5;C.L.splice(C.i+1,0,['mike','いい返事を待ってるにゃ〜'],['hachi','…店長？']);C.i++;render();return}
+ if(k==='sell'){S.cut=null;endGame('sold');return}}
+
+/* ---------- hearing ---------- */
+function honneTxt(c){if(c.hk!==2)return'<span class="w hid">？？？（しっぽを読むとわかる）</span>';return c.honne.t==='f'?`<span class="w hid">本当は「${FEAT[c.honne.k][0]}」がほしい</span>`:`<span class="w hid ng">本当は「${DEF[c.honne.k][0]}」が苦手</span>`}
+function vHear(c,el){
+ el.innerHTML=head('ヒアリング','希望条件を聞いて、ヒアリングシートを埋めましょう。')+stageHTML('店内・カウンター')+`
+ <div class="split" style="margin-top:14px"><div class="card sheet"><h3>ヒアリングシート<span>受付 ${S.day}日目</span></h3><table>
+ <tr><th>お名前</th><td>${esc(c.name)} 様（${BREEDS[c.b][0]}・${SIZE[BREEDS[c.b][1]]}）</td></tr>
+ <tr><th>職業 / 月収</th><td>${c.job} / ${fm(c.income)}</td></tr><tr><th>家賃の上限</th><td>${fm(c.budget)}（管理費込み）</td></tr>
+ <tr><th>希望エリア</th><td>${c.area?AREAS[c.area]:'こだわらない'}</td></tr><tr><th>希望の間取り</th><td>${c.lay||'こだわらない'}</td></tr>
+ <tr><th>必須条件</th><td>${c.musts.map(k=>`<span class="w">${FEAT[k][0]}</span>`).join('')}</td></tr>
+ <tr><th>NG条件</th><td>${c.ng.map(k=>`<span class="w ng">${DEF[k][0]}</span>`).join('')}</td></tr>
+ <tr><th>本音</th><td>${honneTxt(c)}</td></tr><tr><th>審査メモ</th><td>前科：${c.rec} ・ 保証犬：${c.gua?'あり':'なし'}</td></tr></table></div>
+ <div class="card pad"><h4 style="margin-bottom:10px">接客メニュー</h4><div class="row" style="flex-direction:column;align-items:stretch">
+ <button class="btn" data-a="honne" ${c.hk===2?'disabled':''}>${ic('paw')}しっぽを読む<small>本音・時間-1</small></button>
+ <button class="btn" data-a="chat" ${(c.used.chat||0)>=2?'disabled':''}>${ic('chat')}雑談する<small>機嫌+・時間-1</small></button>
+ <button class="btn y" data-a="treat" ${c.used.treat||S.money<.2?'disabled':''}>${ic('bone')}おやつを出す<small>0.2万</small></button>
+ <button class="btn r" data-a="tosearch">${ic('search')}物件を探す</button>
+ <button class="btn" data-a="home">お帰りいただく</button></div></div></div>`;
+ shopStage([['ag'],['cu']],['cu',c.say])}
+function filtered(c){
+ const f=S.f;let L=S.list.filter(p=>(f.area==='all'||p.area===f.area)&&(f.lay==='all'||p.lay===f.lay)&&(!f.max||p.rent+p.kanri<=f.max+1e-9)&&(!f.must||c.musts.every(k=>hasF(p,k))));
+ const sk={match:p=>-score(c,p),cheap:p=>p.rent,wide:p=>-p.size,new:p=>p.age}[f.sort];
+ return L.sort((a,b)=>sk(a)-sk(b))}
+function chipsOf(p){let h=p.feat.map(k=>`<span class="cp">${FEAT[k][0]}</span>`).join('');if(p.notice)h+='<span class="cp n">告知事項あり</span>';if(p.day===S.day&&S.day>1)h='<span class="cp new">新着</span>'+h;return h}
+function vSearch(c,el){
+ const L=filtered(c),f=S.f,p=S.sel?prop(S.sel):null,big=p&&BREEDS[c.b][1]>p.max;
+ const info=p?`<div class="card pad"><span class="gr ${p.g}">${GRADE[p.g]}</span><h3 style="font-size:22px;margin:6px 0">${esc(p.name)}</h3><table class="otab">
+  <tr><th>賃料</th><td>${fm(p.rent)}（管理費 ${fm(p.kanri)}）</td></tr><tr><th>敷金 / 礼金</th><td>${p.shiki}ヶ月 / ${p.rei}ヶ月</td></tr><tr><th>間取り</th><td>${p.lay}・${p.size}㎡</td></tr><tr><th>築年数</th><td>${p.age?`築${p.age}年`:'新築'}・${p.st}</td></tr><tr><th>所在地</th><td>${AREAS[p.area]}・駅徒歩${p.walk}分</td></tr><tr><th>入れる犬</th><td>${SIZE[p.max]}まで</td></tr><tr><th>大家</th><td>${LLT[p.ll.t].n}（${LLT[p.ll.t].nm}）</td></tr><tr><th>広告料</th><td>${p.ad}ヶ月分（店の取り分）</td></tr><tr><th>告知事項</th><td>${p.notice?'あり（重説で説明が必要）':'なし'}</td></tr></table>
+  <div class="row" style="margin-top:12px"><button class="btn r" data-tour="${p.id}" ${big?'disabled':''}>${ic('home')}内見に連れていく<small>時間-1</small></button><button class="btn" data-sel="0">閉じる</button></div>${big?'<p class="note" style="color:var(--ng)">このお客さんは大きすぎて入れない。</p>':''}</div>`:`<div class="card pad"><h4>物件を選ぶと、ここに詳細が出ます</h4><p class="note">左の画面には3Dで外観が表示されます。下の一覧から選びましょう。</p></div>`;
+ el.innerHTML=head('物件探し','条件で絞り込んで、お客さんに合う物件を選びましょう。')+`<div class="split">${stageHTML(p?'3D外観プレビュー':'店内')}${info}</div>
+ <div class="card filters" style="margin-top:16px"><label>エリア<select id="fArea"><option value="all">すべて</option>${Object.entries(AREAS).map(([k,v])=>`<option value="${k}" ${f.area===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label>間取り<select id="fLay"><option value="all">すべて</option>${['1R','1K','1LDK','2LDK','3LDK','豪邸'].map(v=>`<option ${f.lay===v?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label>家賃上限 <b id="fMaxV">${f.max?fm(f.max):'なし'}</b><input type="range" id="fMax" min="0" max="150" step="0.5" value="${f.max||150}"></label>
+ <button class="tgl ${f.must?'on':''}" data-f="must">${f.must?ic('check'):''}必須条件で絞る</button>
+ <label>並び順<select id="fSort">${[['match','おすすめ順'],['cheap','家賃が安い順'],['wide','広い順'],['new','新しい順']].map(([k,v])=>`<option value="${k}" ${f.sort===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <span class="cnt">${L.length}件 / 全${S.list.length}件</span></div>
+ <div class="lists">${L.length?L.map(q=>{const sc=score(c,q),tot=q.rent+q.kanri;return`<button class="card lst ${S.sel===q.id?'on':''}" data-sel="${q.id}"><div class="lh2"><b class="rent">${fm(q.rent).replace('万','')}<small>万円</small></b><span class="gr ${q.g}">${GRADE[q.g]}</span></div><h4>${esc(q.name)}</h4><div class="spec">${q.lay}・${q.size}㎡・${q.age?`築${q.age}年`:'新築'}・${AREAS[q.area]} 徒歩${q.walk}分</div><div class="chips">${chipsOf(q)}</div><div class="fit">${c.musts.map(k=>`<span class="${hasF(q,k)?'ok':'ng'}">${hasF(q,k)?'✓':'×'} ${FEAT[k][0]}</span>`).join('')}${tot>c.budget?'<span class="ng">予算オーバー</span>':''}${BREEDS[c.b][1]>q.max?'<span class="ng">体が入らない</span>':''}</div><div class="score">マッチ${sc}%<span><i style="width:${sc}%"></i></span></div></button>`}).join(''):'<div class="empty">条件に合う物件がありません。「必須条件で絞る」を外すか、家賃上限を上げてみましょう。</div>'}</div>
+ <div class="row" style="margin-top:16px"><button class="btn" data-a="tohear">ヒアリングシートに戻る</button></div>`;
+ if(p){const h=document.getElementById('stg');if(attach3(h)){if(T3.key!=='pv'+p.id)build3(p,'preview')}}else shopStage([['ag'],['cu']],['cu',c.say])}
+function hearAct(a){
+ const c=S.cur;
+ if(a==='honne'){c.hk=2;c.say=c.honne.t==='f'?`（しっぽの振り方を見るに…本当は「${FEAT[c.honne.k][0]}」がほしいらしい）`:`（耳が伏せている…本当は「${DEF[c.honne.k][0]}」が苦手らしい）`;if(spend(c,S.sk.nose>=2?0:1))return}
+ else if(a==='chat'){c.used.chat=(c.used.chat||0)+1;mood(c,7);c.say=pick(['最近、散歩コースに新しい電柱ができたワン','おやつは何派？ わたしはジャーキー派ワン','前の家の大家さん、すごくこわかったワン','向かいの猫の店、なんか感じ悪いワン']);if(spend(c,1))return}
+ else if(a==='treat'){c.used.treat=1;S.money=r1(S.money-.2);mood(c,10);c.say='ジャーキー！ この店、わかってるワン';if(T3.act.cu)T3.act.cu.hop=1.2}
+ else if(a==='tosearch'){c.stage='search';c.say='いい物件あるワン？'}
+ else if(a==='tohear'){c.stage='hear';S.sel=null}
+ else if(a==='home'){S.combo=0;S.rep=cl(S.rep-1,0,100);toast(`${c.name}にお帰りいただいた`);nextCust();return}
+ render()}
+
+/* ---------- 3D engine ---------- */
+const T3={ok:false,fail:false,r:null,sc:null,cam:null,host:null,raf:0,mode:'',key:'',last:0,upd:[],act:{},camTo:null,lookTo:null,camL:null,orb:null,shake:0,roll:0,ghost:null,ghostOn:0,obs:[],rooms:[],bub:null};
+function init3(){
+ if(T3.r)return true;if(T3.fail)return false;
+ try{if(!window.THREE)throw 0;const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.outputEncoding=THREE.sRGBEncoding;T3.r=r;T3.cam=new THREE.PerspectiveCamera(46,1,.1,500);T3.camTo=new THREE.Vector3(6,4,8);T3.lookTo=new THREE.Vector3();T3.camL=new THREE.Vector3();T3.ro=new ResizeObserver(size3);T3.ok=true;return true}
+ catch(e){T3.fail=true;return false}}
+function attach3(el){
+ if(!el)return false;
+ if(!init3()){el.insertAdjacentHTML('beforeend','<div class="no3d">この端末では3D表示が使えません</div>');return false}
+ if(T3.host&&T3.host!==el)T3.ro.unobserve(T3.host);
+ el.insertBefore(T3.r.domElement,el.firstChild);T3.host=el;T3.ro.observe(el);size3();
+ T3.bub={el:el.querySelector('.bub'),nar:el.querySelector('.nar'),who:null};
+ if(!T3.raf){T3.last=performance.now();T3.raf=requestAnimationFrame(loop3)}
+ return true}
+function size3(){const h=T3.host;if(!h||!T3.r)return;const w=h.clientWidth||320,hh=h.clientHeight||200;T3.r.setSize(w,hh,false);T3.cam.aspect=w/hh;T3.cam.updateProjectionMatrix()}
+const V=a=>new THREE.Vector3(a[0],a[1],a[2]);
+function loop3(now){
+ T3.raf=0;if(!T3.host||!document.body.contains(T3.host)){T3.host=null;return}
+ const dt=Math.min(.05,(now-T3.last)/1000);T3.last=now;const t=now/1000;
+ try{
+ T3.upd.forEach(f=>f(t,dt));
+ const cam=T3.cam;
+ if(T3.mode==='preview'&&T3.orb){T3.orb.a+=dt*.22;const o=T3.orb;cam.position.set(o.c[0]+Math.cos(o.a)*o.r,o.h,o.c[2]+Math.sin(o.a)*o.r);T3.camL.set(o.c[0],o.c[1],o.c[2])}
+ else{const k=1-Math.exp(-dt*2.6);cam.position.lerp(T3.camTo,k);T3.camL.lerp(T3.lookTo,k);if(T3.mode==='shop'){cam.position.x+=Math.sin(t*.25)*.004}}
+ if(T3.shake)cam.position.add(new THREE.Vector3((R()-.5)*.06,(R()-.5)*.06,0));
+ cam.lookAt(T3.camL);
+ if(T3.roll)cam.rotation.z+=Math.sin(t*.6)*.06;
+ Object.values(T3.act).forEach(a=>{
+  const p=a.g.position;let mv=0;
+  if(a.path&&a.path.length){const [px,pz]=a.path[0],dx=px-p.x,dz=pz-p.z,d=Math.hypot(dx,dz);if(d<.06){a.path.shift()}else{const s=Math.min(d,a.spd*dt);p.x+=dx/d*s;p.z+=dz/d*s;let df=((Math.atan2(-dz,dx)-a.g.rotation.y)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;a.g.rotation.y+=cl(df,-dt*10,dt*10);mv=1}}
+  a.by+=(a.ty-a.by)*Math.min(1,dt*4);
+  if(a.hop>0){a.hop-=dt;p.y=a.by+Math.abs(Math.sin(t*10))*.35}else p.y=a.by+(mv?Math.abs(Math.sin(t*12))*.06:0);
+  if(!mv&&a.face){const f=a.face();if(f){const fy=Math.atan2(-(f[1]-p.z),f[0]-p.x);let df=((fy-a.g.rotation.y)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;a.g.rotation.y+=cl(df,-dt*4,dt*4)}}
+  const tl=a.g.userData.tail;if(tl)tl.rotation.x=Math.sin(t*(mv||a.hop>0?16:6))*.5});
+ if(T3.ghost){const m=T3.ghost.userData.mats;const o=T3.ghostOn?.45+Math.sin(t*3)*.12:0;m.forEach(x=>x.opacity+=(o-x.opacity)*Math.min(1,dt*3));T3.ghost.visible=m[0].opacity>.02;T3.ghost.position.y=.3+Math.sin(t*1.5)*.15}
+ T3.r.render(T3.sc,cam);posBubble();
+ }catch(e){}
+ T3.raf=requestAnimationFrame(loop3)}
+/* --- navigation: grid A* around furniture --- */
+function blocked(x,z,r){for(const o of T3.obs)if(x>o[0]-r&&x<o[2]+r&&z>o[1]-r&&z<o[3]+r)return true;for(const m of T3.rooms)if(x>m[0]-1.2&&x<m[2]+1.2&&z>m[1]-1.2&&z<m[3]+3){if(!(x>m[0]+r&&x<m[2]-r&&z>m[1]+r&&z<m[3]-r*.6))return true}return false}
+function freePt(x,z,r,av){const ok=(a,b)=>!blocked(a,b,r)&&(!av||Math.hypot(a-av[0],b-av[1])>=av[2]);if(ok(x,z))return[x,z];for(let rad=.2;rad<5;rad+=.2){const n=Math.max(8,Math.round(rad*20));for(let i=0;i<n;i++){const a=i/n*Math.PI*2,px=x+Math.cos(a)*rad,pz=z+Math.sin(a)*rad;if(ok(px,pz))return[px,pz]}}return[x,z]}
+function los(ax,az,bx,bz,r){const d=Math.hypot(bx-ax,bz-az),n=Math.ceil(d/.1);for(let i=1;i<n;i++){const t=i/n;if(blocked(ax+(bx-ax)*t,az+(bz-az)*t,r))return false}return true}
+function navPath(sx,sz,tx,tz,r){
+ if(los(sx,sz,tx,tz,r))return[[tx,tz]];
+ const C=.2,mnx=Math.min(sx,tx)-3,mnz=Math.min(sz,tz)-3,W=Math.ceil((Math.abs(tx-sx)+6)/C)+1,H=Math.ceil((Math.abs(tz-sz)+6)/C)+1;
+ if(W*H>60000)return[[tx,tz]];
+ const N=W*H,X=i=>mnx+i*C,Z=j=>mnz+j*C,g=new Float32Array(N).fill(1e9),fr=new Int32Array(N).fill(-1),cls=new Uint8Array(N),bl=new Int8Array(N).fill(-1);
+ const isB=k=>{if(bl[k]<0)bl[k]=blocked(X(k%W),Z((k/W)|0),r)?1:0;return bl[k]===1};
+ const si=cl(Math.round((sx-mnx)/C),0,W-1),sj=cl(Math.round((sz-mnz)/C),0,H-1),ti=cl(Math.round((tx-mnx)/C),0,W-1),tj=cl(Math.round((tz-mnz)/C),0,H-1);
+ const s=sj*W+si,tg=tj*W+ti,hp=[],hf=k=>g[k]+Math.hypot((k%W)-ti,((k/W)|0)-tj);
+ const push=k=>{hp.push(k);let i=hp.length-1;while(i>0){const p=(i-1)>>1;if(hf(hp[p])<=hf(hp[i]))break;[hp[p],hp[i]]=[hp[i],hp[p]];i=p}};
+ const pop=()=>{const top=hp[0],l=hp.pop();if(hp.length){hp[0]=l;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<hp.length&&hf(hp[a])<hf(hp[m]))m=a;if(b<hp.length&&hf(hp[b])<hf(hp[m]))m=b;if(m===i)break;[hp[m],hp[i]]=[hp[i],hp[m]];i=m}}return top};
+ g[s]=0;push(s);let found=false,it=0;
+ while(hp.length&&it++<30000){const k=pop();if(cls[k])continue;cls[k]=1;if(k===tg){found=true;break}const i=k%W,j=(k/W)|0;
+  for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=i+di,nj=j+dj;if(ni<0||nj<0||ni>=W||nj>=H)continue;const n=nj*W+ni;if(cls[n]||(n!==tg&&isB(n)))continue;if(di&&dj&&(isB(j*W+ni)||isB(nj*W+i)))continue;const ng=g[k]+(di&&dj?1.414:1);if(ng<g[n]){g[n]=ng;fr[n]=k;push(n)}}}
+ if(!found)return[[tx,tz]];
+ const pts=[];for(let k=tg;k!==-1&&k!==s;k=fr[k])pts.unshift([X(k%W),Z((k/W)|0)]);pts[pts.length-1]=[tx,tz];
+ const out=[];let cx=sx,cz=sz,i=0;while(i<pts.length){let j=pts.length-1;while(j>i&&!los(cx,cz,pts[j][0],pts[j][1],r*.9))j--;out.push(pts[j]);cx=pts[j][0];cz=pts[j][1];i=j+1}
+ return out}
+function goTo(a,x,z,snap){if(snap){a.g.position.x=x;a.g.position.z=z;a.path=[];return}a.path=navPath(a.g.position.x,a.g.position.z,x,z,a.r*.85)}
+const MC={},MCS=new Set();
+function mat(c,o){const k=c+'|'+JSON.stringify(o||{});if(!MC[k]){MC[k]=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8,metalness:0},o||{}));MCS.add(MC[k])}return MC[k]}
+function disp(sc){if(!sc)return;sc.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(MCS.has(m))return;if(m.map)m.map.dispose();if(m.emissiveMap)m.emissiveMap.dispose();m.dispose()})}})}
+function bx(par,w,h,d,c,x,y,z,o){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;par.add(m);return m}
+function cy(par,rt,rb,h,c,x,y,z,o,seg){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||20),mat(c,o));m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;par.add(m);return m}
+function sp(par,r,c,x,y,z,o){const m=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),mat(c,o));m.position.set(x,y,z);m.castShadow=true;par.add(m);return m}
+function cone(par,r,h,c,x,y,z,seg,o){const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,seg||16),mat(c,o));m.position.set(x,y+h/2,z);m.castShadow=true;par.add(m);return m}
+function roof(par,w,d,h,c,x,y,z){const m=cone(par,w*.75,h,c,x,y,z,4);m.rotation.y=Math.PI/4;m.scale.set(1,1,d/w);return m}
+function ob(par,x,z,w,d){const ox=par&&par.isScene?0:(par?par.position.x:0),oz=par&&par.isScene?0:(par?par.position.z:0);T3.obs.push([ox+x-w/2,oz+z-d/2,ox+x+w/2,oz+z+d/2])}
+function lbl(par,text,w,h,x,y,z,bg,fg,ry){
+ const cv=document.createElement('canvas');cv.width=512;cv.height=Math.max(64,Math.round(512*h/w));const g=cv.getContext('2d');
+ g.fillStyle=bg;g.fillRect(0,0,cv.width,cv.height);let fs=Math.floor(cv.height*.56);const F0=s=>`800 ${s}px "M PLUS Rounded 1c",sans-serif`;g.font=F0(fs);while(g.measureText(text).width>cv.width*.9&&fs>12){fs-=2;g.font=F0(fs)}
+ g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(text,cv.width/2,cv.height/2+2);
+ const tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx}));m.position.set(x,y,z);m.rotation.y=ry||0;par.add(m);return m}
+function winTex(cols,rows,base,lit,on){const cv=document.createElement('canvas');cv.width=256;cv.height=512;const g=cv.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,512);const cw=256/cols,ch=512/rows;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){g.fillStyle=R()<on?lit:'rgba(0,0,0,.35)';g.fillRect(i*cw+cw*.18,j*ch+ch*.2,cw*.64,ch*.55)}const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;return t}
+function bone3(par,x,y,z,s,c){const g=new THREE.Group();const m=mat(c||0xf4efe2);const b=new THREE.Mesh(new THREE.CylinderGeometry(.07*s,.07*s,.5*s,10),m);b.rotation.z=Math.PI/2;g.add(b);[[-.25,.06],[-.25,-.06],[.25,.06],[.25,-.06]].forEach(([a,o])=>{const k=new THREE.Mesh(new THREE.SphereGeometry(.09*s,10,8),m);k.position.set(a*s,0,o*s);g.add(k)});g.position.set(x,y,z);g.traverse(o=>o.castShadow=true);par.add(g);return g}
+function dog3(b,o){
+ o=o||{};const B=BREEDS[b],[nm,sz,ear,c1,c2,,sn]=B;const g=new THREE.Group(),d=new THREE.Group();g.add(d);
+ const s=[0,.62,.78,.95,1.12][sz]*(o.sc||1);d.scale.setScalar(s);
+ const dark=new THREE.Color(c1).multiplyScalar(.72).getHex();
+ [[.3,.14],[.3,-.14],[-.3,.14],[-.3,-.14]].forEach(([x,z])=>{bx(d,.13,.4,.13,c1,x,0,z);bx(d,.15,.06,.16,c2,x+.01,0,z)});
+ bx(d,.96,.42,.44,o.suit?0x2b2f3a:c1,0,.38,0);if(!o.suit)bx(d,.62,.06,.40,c2,0,.36,0);
+ if(o.suit){bx(d,.02,.28,.16,0xffffff,.485,.44,0);bx(d,.03,.22,.07,0xff5a3c,.5,.46,0)}
+ if(nm==='ダルメシアン')[[.1,.6,.225],[-.25,.5,.225],[.2,.48,-.225],[-.1,.62,-.225]].forEach(([x,y,z])=>bx(d,.1,.08,.01,0x1b1b1b,x,y,z));
+ bx(d,.42,.4,.42,c1,.55,.6,0);const snl=.18+sn*.07;bx(d,snl,.17,.26,c2,.76+snl/2,.64,0);bx(d,.06,.07,.08,0x1b1b1b,.76+snl,.75,0);
+ [-.12,.12].forEach(z=>{bx(d,.03,.07,.06,0x1b1b1b,.765,.84,z);bx(d,.02,.04,.06,0xff9db0,.765,.7,z*1.4)});
+ if(ear==='up')[-.13,.13].forEach(z=>{const e=bx(d,.1,.2,.12,c1,.5,.98,z);e.rotation.x=z>0?-.2:.2});
+ else if(ear==='drop')[-.24,.24].forEach(z=>bx(d,.12,.28,.07,dark,.53,.68,z));
+ else{sp(d,.16,c1,.52,1.02,.12);sp(d,.16,c1,.52,1.02,-.12);sp(d,.15,c1,.6,1.06,0)}
+ if(o.hat)cy(d,.17,.17,.14,0x241c2b,.55,1.04,0);
+ if(!o.suit)bx(d,.12,.07,.46,0xffd23f,.36,.6,0);
+ const tp=new THREE.Group();tp.position.set(-.47,.72,0);tp.rotation.z=.6;d.add(tp);bx(tp,.08,.3,.08,c1,0,0,0);if(ear==='fluffy')sp(tp,.12,c1,0,.32,0);
+ g.userData={tail:tp,h:1.15*s,r:.55*s};return g}
+function cat3(par,x,y,z,o){o=o||{};const g=new THREE.Group();const c=o.c||0xf2a03d;bx(g,.5,.26,.24,c,0,.12,0);bx(g,.26,.24,.26,c,.3,.3,0);[-.07,.07].forEach(k=>cone(g,.05,.12,c,.3,.54,k,4));const tl=bx(g,.04,.32,.04,c,-.27,.2,0);tl.rotation.z=.4;[-.08,.08].forEach(k=>bx(g,.02,.04,.04,0x1b1b1b,.43,.36,k));[[.18,.1],[.18,-.1],[-.18,.1],[-.18,-.1]].forEach(([a,b])=>bx(g,.07,.13,.07,c,a,0,b));if(o.tux){bx(g,.52,.27,.25,0x1b1b1b,0,.12,0);bx(g,.03,.14,.12,0xffffff,.27,.18,0);bx(g,.03,.05,.1,0xff5a3c,.29,.27,0)}if(o.big)g.scale.setScalar(o.big);g.position.set(x,y,z);if(o.ry)g.rotation.y=o.ry;g.userData={h:.75*(o.big||1),r:.4*(o.big||1)};if(par)par.add(g);return g}
+function intr(sc,o){
+ const X=80,g=new THREE.Group();g.position.set(X,0,0);sc.add(g);const {w,d,h}=o;
+ bx(g,w+.24,.1,d+.12,o.f,0,0,0);
+ const back=bx(g,w+.24,h,.12,o.wl,0,.1,-d/2);
+ bx(g,.12,h,d,o.wl,-w/2-.06,.1,0);bx(g,.12,h*.32,d,o.wl,w/2+.06,.1,0);
+ let win=null;if(o.win!==false){bx(g,w*.32,h*.36,.04,0x9fd3ff,w*.2,h*.38,-d/2+.08,{emissive:0x23415e,roughness:.2});bx(g,w*.34,.06,.08,0xffffff,w*.2,h*.37,-d/2+.08);win=[X+w*.2,h*.56,-d/2]}
+ T3.rooms.push([X-w/2,-d/2,X+w/2,d/2]);
+ return{g,X,w,d,h,win,back}}
+const F={
+ bed:(g,x,z,c)=>{bx(g,1,.2,.8,c||0x6fa8dc,x,.1,z);bx(g,.32,.12,.6,0xffffff,x-.3,.3,z);ob(g,x,z,1,.8)},
+ bowl:(g,x,z)=>{cy(g,.2,.15,.12,0xff5a3c,x,.1,z);cy(g,.15,.15,.02,0x8a5a2b,x,.21,z);ob(g,x,z,.4,.4)},
+ sofa:(g,x,z,c)=>{c=c||0xff5a3c;bx(g,1.7,.4,.75,c,x,.1,z);bx(g,1.7,.5,.18,c,x,.5,z-.3);bx(g,.18,.3,.75,c,x-.85,.5,z);bx(g,.18,.3,.75,c,x+.85,.5,z);ob(g,x,z,1.9,.8)},
+ tv:(g,x,z)=>{bx(g,1.1,.35,.4,0x6b4a33,x,.1,z);bx(g,1,.6,.05,0x111111,x,.45,z);ob(g,x,z,1.1,.4)},
+ table:(g,x,z,c)=>{bx(g,1,.06,.7,c||0xc08a5a,x,.5,z);[[-.42,-.28],[.42,-.28],[-.42,.28],[.42,.28]].forEach(([a,b])=>bx(g,.06,.42,.06,c||0xc08a5a,x+a,.1,z+b));ob(g,x,z,1,.7)},
+ kitchen:(g,x,z)=>{bx(g,1.8,.85,.6,0xffffff,x,.1,z);bx(g,1.82,.05,.62,0x3a3d44,x,.95,z);cy(g,.12,.12,.02,0x777777,x-.4,1,z);ob(g,x,z,1.8,.6)},
+ plant:(g,x,z)=>{cy(g,.16,.12,.3,0xff5a3c,x,.1,z);sp(g,.3,0x3f9b4a,x,.65,z);ob(g,x,z,.5,.5)},
+ chand:(g,x,y,z)=>{cy(g,.02,.02,.5,0xd4af37,x,y,z,{metalness:.6});sp(g,.25,0xffe9a8,x,y-.05,z,{emissive:0xffd16a,emissiveIntensity:.8})},
+ bones:(g,x,z)=>{for(let i=0;i<6;i++)bone3(g,x+(R()-.5)*.6,.15+i*.05,z+(R()-.5)*.5,1,0xf4efe2).rotation.y=R()*3;ob(g,x,z,.9,.8)}};
+function scenery(sc,area,night){
+ const gc={eki:0xaeb3ba,jutaku:0x9bd17a,umi:0xf1dfa8,yama:0x82c46d}[area];
+ const gr=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat(gc));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;sc.add(gr);
+ if(area==='umi'){const s=new THREE.Mesh(new THREE.PlaneGeometry(200,60),mat(0x3aa0d8,{roughness:.3}));s.rotation.x=-Math.PI/2;s.position.set(0,.02,-40);sc.add(s)}
+ if(area==='eki')for(let i=0;i<8;i++){const h=rint(6,18);const b=bx(sc,rint(3,6),h,rint(3,6),night?0x2a3050:0xc9ccd3,-26+i*7,0,-20-rint(0,8));if(night)b.material=new THREE.MeshStandardMaterial({map:winTex(4,8,'#2a3050','#ffd98a',.5),emissive:0xffffff,emissiveMap:winTex(4,8,'#000','#ffd98a',.5),emissiveIntensity:.6})}
+ if(area==='jutaku'||area==='yama')for(let i=0;i<9;i++){const x=-24+i*6+R()*2,z=-14-R()*8;cy(sc,.2,.25,1.4,0x7a5236,x,0,z);sp(sc,1.2+R()*.6,0x4f9f4a,x,2.2,z)}
+ if(area==='yama')for(let i=0;i<4;i++)sp(sc,12,0x6fb35c,-40+i*26,-4,-45)}
+function baseScene(night,sky){
+ disp(T3.sc);const sc=new THREE.Scene();T3.sc=sc;T3.upd=[];T3.act={};T3.ghost=null;T3.ghostOn=0;T3.shake=0;T3.roll=0;T3.obs=[];T3.rooms=[];
+ sc.background=new THREE.Color(sky);sc.fog=new THREE.Fog(sky,30,62);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x6b7480,night?.45:.8));
+ const dl=new THREE.DirectionalLight(night?0xb8c4ff:0xffffff,night?.45:1);dl.position.set(8,16,7);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);const sh=dl.shadow.camera;sh.left=-14;sh.right=14;sh.top=14;sh.bottom=-14;sh.updateProjectionMatrix();sc.add(dl);
+ const dl2=new THREE.DirectionalLight(0xffffff,.35);dl2.position.set(86,10,8);dl2.target.position.set(80,0,0);sc.add(dl2);sc.add(dl2.target);
+ return sc}
+function build3(p,mode){
+ const night=p.ak==='tower'||p.ak==='gondola'||(S.cur&&S.cur.night&&p.g!=='low');
+ const sc=baseScene(night,night?0x161b38:(S.weather==='雨'?0x9fb2c2:0xbfe6ff));T3.mode=mode;T3.key=(mode==='preview'?'pv':'tour')+p.id;
+ if(night){const g=new THREE.BufferGeometry(),n=300,a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=(R()-.5)*300;a[i*3+1]=30+R()*60;a[i*3+2]=-60-R()*60}g.setAttribute('position',new THREE.BufferAttribute(a,3));sc.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.6,fog:false})))}
+ scenery(sc,p.area,night);
+ const Rm=(BUILD[p.ak]||BUILD.heiya)(sc,p);
+ addRand(sc,p,Rm);
+ T3.orb={c:Rm.ext.c,r:Rm.ext.r,h:Rm.ext.h,a:.6};
+ if(mode==='preview'){const o=T3.orb;T3.cam.position.set(o.c[0]+o.r,o.h,o.c[2]);T3.camL.set(...o.c)}
+ return Rm}
+/* --- the shop --- */
+const SPOT={ag:[0,-1.35],cu:[0,1.15],ll:[2.9,.7],hachi:[-2.7,.2],mike:[2.5,1.9],kuroda:[-1.8,2.0],mayor:[1.3,2.3]};
+function buildShop(){
+ const sc=baseScene(false,0xffe3d8);T3.mode='shop';T3.key='shop';sc.fog=null;
+ const W=10,D=7.5,H=3.4;
+ bx(sc,W,.1,D,0xe9c49a,0,0,0);for(let i=0;i<10;i++)bx(sc,.02,.01,D,0xd4a978,-W/2+i*1,.1,0);
+ bx(sc,W,H,.15,0xffffff,0,.1,-D/2);bx(sc,W,.8,.16,0xff5a3c,0,.1,-D/2+.01);bx(sc,.15,H,D,0xfff4ef,-W/2,.1,0);bx(sc,.15,H*.4,D,0xfff4ef,W/2,.1,0);
+ lbl(sc,'わんわん不動産',4.4,.8,0,2.75,-D/2+.09,'#ff5a3c','#ffffff');
+ const posters=['3.2万 1K','0.8万 1R','48万 3LDK','8万 2LDK','6万 1LDK','1.5万 犬小屋'];
+ posters.forEach((t,i)=>{const x=-4+(i%3)*1.05+(i>2?5:0),y=i%2?1.25:1.85;const m=bx(sc,.9,.62,.03,0xffffff,x,y-.31,-D/2+.1);lbl(sc,t,.8,.22,x,y+.12,-D/2+.13,'#4f7dff','#ffffff');bx(sc,.6,.18,.01,0xdddddd,x,y-.25,-D/2+.12)});
+ bx(sc,4.2,.75,.9,0xff5a3c,0,.1,-.45);bx(sc,4.4,.08,1.05,0xffffff,0,.85,-.45);ob(sc,0,-.45,4.4,1.05);
+ bx(sc,.5,.04,.36,0xffffff,-.6,.93,-.45);bx(sc,.2,.2,.2,0xff5a3c,.7,.93,-.45);
+ bx(sc,4.4,.25,1.1,0xd4a978,0,.1,-1.45);
+ bx(sc,1.8,.45,.8,0x4f7dff,3.6,.1,-2.6);bx(sc,1.8,.55,.2,0x4f7dff,3.6,.55,-2.95);ob(sc,3.6,-2.65,1.9,.9);
+ cy(sc,.25,.2,.45,0xff5a3c,-4.3,.1,-3.1);sp(sc,.55,0x3f9b4a,-4.3,1.05,-3.1);ob(sc,-4.3,-3.1,.7,.7);
+ bx(sc,1.2,1.9,.5,0x9a6b47,-4.2,.1,-1.2);for(let i=0;i<3;i++)bx(sc,1.1,.04,.45,0x6b4a33,-4.2,.7+i*.5,-1.2);ob(sc,-4.2,-1.2,1.2,.5);
+ bx(sc,.06,2.2,1.2,0x9fd3ff,-W/2+.09,.1,2.4,{emissive:0x23415e});lbl(sc,'OPEN',.8,.3,-W/2+.13,2.5,2.4,'#ffd23f','#241c2b',Math.PI/2);
+ const ck=bx(sc,.5,.5,.06,0xffffff,2.6,2.5,-D/2+.1);
+ T3.rooms.push([-W/2+.1,-D/2+.1,W/2-.1,D/2]);
+ T3.camTo.set(0,3.7,7.6);T3.lookTo.set(0,.9,0);T3.cam.position.set(0,3.7,7.6);T3.camL.set(0,.9,0);
+ T3.cast={}}
+function castActor(k){
+ const c=S.cur;let g,b,src;
+ if(k==='cu'){b=c.b;src='cu'+c.id;g=dog3(b)}
+ else if(k==='ll'){const p=c&&c.deal&&prop(c.deal.pid);const L=p?LLT[p.ll.t]:LLT.ganko;src='ll'+(p?p.id:0);g=L.cat?cat3(null,0,0,0,{big:1.5}):dog3(L.b,{hat:L.b===9})}
+ else if(k==='ag'){src='ag';g=dog3(0,{suit:1})}
+ else if(k==='hachi'){src=k;g=dog3(12,{hat:1})}
+ else if(k==='mike'){src=k;g=cat3(null,0,0,0,{big:1.7,c:0xf2a03d})}
+ else if(k==='kuroda'){src=k;g=dog3(13,{suit:1})}
+ else if(k==='mayor'){src=k;g=dog3(14,{hat:1})}
+ return{g,src}}
+function shopStage(list,bub,nar){
+ const host=document.getElementById('stg');if(!host)return;
+ if(!attach3(host)){fallback2D(host,list,bub,nar);return}
+ if(T3.key!=='shop')buildShop();
+ const want=list.map(x=>x[0]);
+ Object.keys(T3.act).forEach(k=>{if(!want.includes(k)){T3.sc.remove(T3.act[k].g);delete T3.act[k]}});
+ want.forEach(k=>{
+  const n=castActor(k);let a=T3.act[k];
+  if(a&&a.src!==n.src){T3.sc.remove(a.g);a=null}
+  if(!a){const g=n.g;T3.sc.add(g);const home=SPOT[k];const sx=k==='ag'?home[0]:-4.3,sz=k==='ag'?home[1]:2.6;g.position.set(sx,0,sz);a={g,src:n.src,ty:k==='ag'?.35:0,by:k==='ag'?.35:0,spd:2.4,r:g.userData.r||.4,path:[],face:null};T3.act[k]=a;
+   if(k==='ag'){a.g.rotation.y=-Math.PI/2}else{const fp=freePt(home[0],home[1],a.r*.9,null);goTo(a,fp[0],fp[1],false)}}
+  if(k==='ag')a.face=()=>{const t=T3.act.cu||T3.act[want.find(x=>x!=='ag')];return t?[t.g.position.x,t.g.position.z]:[0,3]};
+  else a.face=()=>{const t=T3.act.ag;return t?[t.g.position.x,t.g.position.z]:[0,0]}});
+ setBub(bub?bub[0]:null,bub?bub[1]:null,nar)}
+function fallback2D(host,list,bub,nar){if(!host.querySelector('.fb2d'))host.insertAdjacentHTML('afterbegin',`<div class="fb2d">${dog(0,70,{suit:1})}${S.cur?dog(S.cur.b,S.cur.mood):''}</div>`);T3.bub={el:host.querySelector('.bub'),nar:host.querySelector('.nar'),who:null};setBub(bub?bub[0]:null,bub?bub[1]:null,nar)}
+function setBub(who,text,nar){
+ const B=T3.bub;if(!B||!B.el)return;
+ if(nar&&B.nar){B.nar.hidden=false;B.nar.textContent=nar}else if(B.nar)B.nar.hidden=true;
+ if(!who||!text){B.el.hidden=true;B.who=null;return}
+ B.who=who;B.el.hidden=false;B.el.className='bub '+(who==='ag'?'ag':who==='mike'?'x':'cu');
+ B.el.querySelector('b').textContent=who==='cu'?(S.cur?S.cur.name:''):who==='ll'?((S.cur&&S.cur.deal&&LLT[prop(S.cur.deal.pid).ll.t].nm)||'大家'):NM[who];
+ B.el.querySelector('span').textContent=text;
+ if(!T3.ok){B.el.style.left=who==='ag'?'32%':'68%';B.el.style.top='38%'}}
+function posBubble(){
+ const B=T3.bub;if(!B||!B.el||B.el.hidden||!B.who||!T3.ok)return;const a=T3.act[B.who];if(!a)return;
+ const v=new THREE.Vector3(a.g.position.x,a.g.position.y+a.g.userData.h+.15,a.g.position.z).project(T3.cam);const h=T3.host;if(!h)return;
+ const W=h.clientWidth,H=h.clientHeight,bw=B.el.offsetWidth,bh=B.el.offsetHeight;let x=(v.x+1)/2*W,y=(1-v.y)/2*H;
+ x=cl(x,bw/2+8,W-bw/2-8);y=cl(y,bh+16,H-40);B.el.style.left=x+'px';B.el.style.top=y+'px'}
+function city(par,X,y0,n,spread,col){const geo=new THREE.BoxGeometry(.3,.3,.3),m=new THREE.MeshBasicMaterial({color:col||0xffd98a});const im=new THREE.InstancedMesh(geo,m,n);const o=new THREE.Object3D();for(let i=0;i<n;i++){o.position.set(X+(R()-.5)*spread,y0+R()*4,-8-R()*40);o.scale.setScalar(.4+R()*1.4);o.updateMatrix();im.setMatrixAt(i,o.matrix)}par.add(im);return im}
+const BUILD={
+ danbo(sc,p){const C=0xc9a273;bx(sc,1.6,1.1,1.2,C,0,0,0);ob(sc,0,0,1.6,1.2);[[0,1.1,.85,-.9],[0,1.1,-.85,.9]].forEach(([x,y,z,r])=>{const m=bx(sc,1.6,.02,.6,C,x,y-.01,z);m.rotation.x=r});[[1.05,1.1,0,.9],[-1.05,1.1,0,-.9]].forEach(([x,y,z,r])=>{const m=bx(sc,.6,.02,1.2,C,x,y-.01,z);m.rotation.z=r});
+  lbl(sc,'産直みかん',.9,.34,0,.62,.61,'#ffffff','#ff5a3c');if(S.weather==='雨')cy(sc,.7,.7,.01,0x6a8fb0,1.2,0,.9);
+  const I=intr(sc,{w:2.8,d:2.2,h:1.5,f:C,wl:C,win:false});F.bed(I.g,-.6,-.5,0x6fa8dc);
+  return{ext:{c:[0,.5,0],r:5,h:2.8,cam:[3.4,2.4,4.6],look:[0,.6,0],at:[1.8,1.6],ag:[3,.8]},int:I,f:{sun:{cam:[.6,3.6,1.8],look:[0,.3,0],at:[1.8,1.4],ag:[2.6,.6]}},d:{melt:{cam:[2,1.2,2.8],look:[.3,.4,.6],at:[1.6,1.6],ag:[2.6,1]}}}},
+ koya(sc,p){bx(sc,1.6,1.1,1.4,0xb5523b,0,0,0);ob(sc,0,0,1.6,1.4);roof(sc,1.9,1.7,.8,0x4a2a25,0,1.1,0);bx(sc,.5,.62,.03,0x2a1a15,0,0,.71);lbl(sc,'空き家',.6,.2,0,.85,.72,'#fff7e0','#4a2a25');
+  for(let i=-6;i<=6;i++){bx(sc,.08,.7,.08,0xffffff,i*.5,0,3);bx(sc,.08,.7,.08,0xffffff,-3,0,i*.25+1.5)}bx(sc,6,.06,.06,0xffffff,0,.55,3);ob(sc,0,3,6,.2);ob(sc,-3,1.5,.2,3.2);F.bowl(sc,1.1,1);
+  const drops=[0,1,2].map(i=>sp(sc,.05,0x7ec8ff,.2+i*.2,1.6,.2,{roughness:.1}));T3.upd.push(t=>drops.forEach((d,i)=>{d.position.y=1.9-((t*1.4+i*.4)%1.8)}));
+  const I=intr(sc,{w:2.8,d:2.4,h:1.6,f:0x8a5a3a,wl:0xb5523b});F.bed(I.g,-.6,-.5,0xff5a3c);
+  return{ext:{c:[0,.6,.8],r:6,h:3,cam:[4,2.6,5.4],look:[0,.7,.6],at:[1.8,1.8],ag:[1.6,2.6]},int:I,f:{garden:{cam:[-2.4,2.6,5.6],look:[-1.4,0,1.6],at:[-1.6,1.9],ag:[-.4,2.4]}},d:{leak:{cam:[1.6,2.4,3],look:[.2,1.3,.2],at:[1.3,1.6],ag:[2.3,1.3]}}}},
+ gado(sc,p){[-5,5].forEach(x=>{bx(sc,1,3,2.4,0x8a8f96,x,0,0);ob(sc,x,0,1,2.4)});bx(sc,40,.6,2.6,0x6f747b,0,3,0);[-.5,.5].forEach(z=>bx(sc,40,.08,.08,0x555555,0,3.6,z));
+  const tr=new THREE.Group();sc.add(tr);for(let i=0;i<3;i++){bx(tr,5.2,1.6,2,0xeef1f4,i*5.4,3.65,0);bx(tr,5.2,.25,2.02,0xff5a3c,i*5.4,4.1,0);for(let j=0;j<4;j++)bx(tr,.7,.45,2.04,0x2b3a55,i*5.4-1.8+j*1.2,4.5,0)}
+  T3.upd.push(t=>{tr.position.x=((t*9)%70)-40;T3.shake=Math.abs(tr.position.x+5)<10?1:0});
+  bx(sc,8.6,2.8,.12,0xd9d2c3,0,0,-1.1);ob(sc,0,-1.1,8.6,.2);bx(sc,8.6,.1,2.4,0x8a8f96,0,2.8,0);bx(sc,.9,1.9,.04,0x6b4a33,-1,0,-1.02);
+  lbl(sc,'ワンルーム 駅徒歩1分',3,.5,1.6,2.2,-1.02,'#ffffff','#4f7dff');cy(sc,.06,.06,2.6,0x555555,9,0,1.5);lbl(sc,'わん駅 →',1.6,.5,9,2.4,1.56,'#4f7dff','#ffffff');
+  const I=intr(sc,{w:3.6,d:3.2,h:2.4,f:0x9c7b5b,wl:0xd9d2c3});F.bed(I.g,-.9,-.9);F.table(I.g,.9,.5);F.tv(I.g,.9,-1.2);
+  return{ext:{c:[0,2,0],r:12,h:5,cam:[6,3.6,9],look:[0,2,0],at:[1.2,2.4],ag:[2.6,2.1]},int:I,f:{eki:{cam:[11,3,7],look:[9,2,1.5],at:[8,2.6],ag:[9.6,2.8]}},d:{}}},
+ boro(sc,p){const W=0xa8774f;bx(sc,7,2.4,3,W,0,0,0);bx(sc,7,2.4,3,W,0,2.5,0);ob(sc,0,0,7,3);bx(sc,7.4,.12,3.4,0x6b4a33,0,2.4,0);bx(sc,7.6,.2,3.6,0x555c66,0,4.9,0);bx(sc,7,.1,1,0x8a8f96,0,2.4,2);bx(sc,7,.6,.05,0x8a8f96,0,2.5,2.5);
+  for(let i=0;i<8;i++)bx(sc,.9,.12,.4,0x8a8f96,4.1,i*.3,1.4-i*.38);ob(sc,4.1,0,.9,3.4);
+  [-2.4,-.8,.8,2.4].forEach(x=>{bx(sc,.7,1.7,.04,0x6b4a33,x,0,1.52);bx(sc,.7,1.7,.04,0x6b4a33,x,2.5,1.52)});
+  lbl(sc,p.name.split(' ')[0],1.6,.45,-2.6,1.95,1.53,'#fff7e0','#6b4a33');cy(sc,.03,.03,2,0xcccccc,-4,0,2.4);bx(sc,.03,.03,2.2,0xcccccc,-4,1.9,1.3);bx(sc,.4,.5,.02,0xff9ec0,-4,1.3,1.8);ob(sc,-4,2.4,.3,.3);
+  const I=intr(sc,{w:3.8,d:3.2,h:2.3,f:0xc9c58a,wl:0xe8dcc0});F.bed(I.g,-1,-.8,0x5f8fd0);F.tv(I.g,1,-1.2);F.table(I.g,.7,.6,0x9a6b47);
+  return{ext:{c:[0,2.2,0],r:12,h:5,cam:[6,3.8,9],look:[0,2,0],at:[-1.4,2.8],ag:[-.1,3.2]},int:I,f:{},d:{}}},
+ dokan(sc,p){const pm=new THREE.MeshStandardMaterial({color:0x9aa0a6,roughness:.9,side:THREE.DoubleSide});[[-1,.9],[1,.9],[0,2.45]].forEach(([x,y])=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,2.6,24,1,true),pm);m.rotation.x=Math.PI/2;m.position.set(x,y,0);m.castShadow=true;sc.add(m)});ob(sc,0,0,3.8,2.6);
+  for(let i=0;i<22;i++)bx(sc,.5,2,.08,0x9a6b47,-6+i*.55,0,-3);ob(sc,0,-3,12,.2);
+  const ig=new THREE.Group();ig.position.set(80,0,0);sc.add(ig);const I={g:ig,X:80,w:2.6,d:4,h:3.2,win:null,back:null};const pi=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,4,28,1,true),pm);pi.rotation.x=Math.PI/2;pi.position.set(0,1.6,0);ig.add(pi);bx(ig,2.4,.06,4,0x8a8f96,0,0,0);T3.rooms.push([80-1.2,-2,80+1.2,2]);
+  const cu=bx(ig,.8,.2,.7,0xff5a3c,0,.1,-1.2);T3.upd.push(t=>{cu.position.x=Math.sin(t*1.2)*.5;cu.position.y=.1+Math.abs(Math.sin(t*1.2))*.25});
+  return{ext:{c:[0,1.4,0],r:6.5,h:3,cam:[5,2.8,6.4],look:[0,1.4,0],at:[2.6,2.2],ag:[3.4,1.2]},int:I,f:{},d:{round:{cam:[80.4,1.8,5],look:[80,.6,-.6],at:[79.6,.6],ag:[80.5,1.2]}}}},
+ hone(sc,p){const C=0xf4efe2;const m=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,7,28),mat(C));m.rotation.z=Math.PI/2;m.position.set(0,1.5,0);m.castShadow=true;sc.add(m);[[-3.6,1.1],[-3.6,-1.1],[3.6,1.1],[3.6,-1.1]].forEach(([x,z])=>sp(sc,1.65,C,x,1.6,z));ob(sc,0,0,10.6,5.6);
+  bx(sc,1,1.9,.1,0xb5523b,0,0,1.48);[-1.8,1.8].forEach(x=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.1,20),mat(0x2b3a55));w.rotation.x=Math.PI/2;w.position.set(x,1.9,1.46);sc.add(w)});lbl(sc,'BONE HOUSE',2.4,.45,0,3.25,.9,'#ff5a3c','#ffffff');
+  const I=intr(sc,{w:6,d:3.6,h:2.6,f:0xe9dcc4,wl:C});F.sofa(I.g,-1.2,-1.1,0x4f7dff);F.bones(I.g,2,-1.1);bx(I.g,.9,.2,.7,0xffd23f,1.4,.1,.8);const sl=I.g.children[I.g.children.length-1];ob(I.g,1.4,.8,1.8,.8);
+  T3.upd.push(t=>{sl.position.x=1.4+Math.sin(t*.8)*.4});
+  return{ext:{c:[0,1.6,0],r:11,h:4.5,cam:[7,4,10],look:[0,1.6,0],at:[-1,3.6],ag:[.6,3.9]},int:I,f:{bone:{cam:[82.6,2,2.6],look:[82,.4,-1.1],at:[81.2,.2],ag:[82.6,.6]}},d:{}}},
+ slide(sc,p){bx(sc,5,4.6,4,0xf7c6a3,0,0,0);ob(sc,0,0,5,4);roof(sc,5.4,4.4,2,0xd9534f,0,4.6,0);[[-1.2,1],[1.2,1],[-1.2,3.2],[1.2,3.2]].forEach(([x,y])=>bx(sc,.9,.8,.05,0x9fd3ff,x,y,2.02,{emissive:0x23415e}));bx(sc,.9,1.8,.05,0x6b4a33,0,0,2.02);
+  const sl=(par,x1,y1,x2,y2,z)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);const m=new THREE.Mesh(new THREE.BoxGeometry(L,.1,1.1),mat(0xffd23f,{roughness:.4}));m.position.set((x1+x2)/2,(y1+y2)/2,z);m.rotation.z=Math.atan2(dy,dx);m.castShadow=true;par.add(m);[-.55,.55].forEach(o=>{const r=new THREE.Mesh(new THREE.BoxGeometry(L,.25,.06),mat(0xff5a3c));r.position.set((x1+x2)/2,(y1+y2)/2+.15,z+o);r.rotation.z=Math.atan2(dy,dx);par.add(r)})};
+  sl(sc,2.5,3.2,7,.2,1.2);ob(sc,5.2,1.2,3.2,1.3);lbl(sc,'階段はありません',2,.4,0,2.2,2.03,'#ffffff','#ff5a3c');bx(sc,9,.04,5,0x7cc35e,3,0,5);
+  const I=intr(sc,{w:5,d:4,h:4.6,f:0xd8b48a,wl:0xfaf0e6});bx(I.g,3,.15,4,0xd8b48a,-1,2.3,0);F.bed(I.g,-1.6,-1.2,0x4f7dff);F.sofa(I.g,1.4,-1.4);sl(I.g,.5,2.4,2.3,.15,.8);
+  return{ext:{c:[2,2.2,1],r:13,h:6,cam:[10,5,11],look:[2,2,0],at:[3.4,3.8],ag:[2,4.4]},int:I,f:{nostairs:{cam:[81.6,3.6,6.4],look:[80.6,1.4,0],at:[82.6,.8],ag:[81,1.4],cy:0,start:[80.4,2.45,.8]}},d:{noup:{cam:[82.4,1.4,4.4],look:[79.4,2.6,0],at:[82.4,.9],ag:[81,1.4]}}}},
+ ball(sc,p){bx(sc,6,3,5,0xffffff,0,0,0);ob(sc,0,0,6,5);bx(sc,4,2,.05,0x9fd3ff,0,.5,2.53,{transparent:true,opacity:.55,roughness:.1});[[-1,.8],[0,1.1],[1.2,.7],[.5,.9],[-1.4,1.2]].forEach(([x,y],i)=>sp(sc,.2,[0xff5a3c,0xffd23f,0x4f7dff,0x3fbf6a,0xff8ac0][i],x,y,2.2));lbl(sc,'ボールプールの家',2.6,.45,0,2.6,2.54,'#ff5a3c','#ffffff');
+  const I=intr(sc,{w:5,d:4,h:2.6,f:0xffffff,wl:0xf2f2f2});const N=520,im=new THREE.InstancedMesh(new THREE.SphereGeometry(.12,10,8),new THREE.MeshStandardMaterial({roughness:.35}),N);const o=new THREE.Object3D(),cols=[0xff5a3c,0xffd23f,0x4f7dff,0x3fbf6a,0xff8ac0].map(c=>new THREE.Color(c));for(let i=0;i<N;i++){o.position.set((R()-.5)*4.8,.15+R()*.45,(R()-.5)*3.8);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,cols[i%5])}if(im.instanceColor)im.instanceColor.needsUpdate=true;I.g.add(im);
+  const eyes=[-.08,.08].map(z=>sp(I.g,.04,0xffff66,1.4,.42,-.9+z,{emissive:0xffff00,emissiveIntensity:1}));T3.upd.push(t=>eyes.forEach(e=>e.scale.y=Math.sin(t*2)>.85?.1:1));
+  return{ext:{c:[0,1.4,0],r:10,h:4,cam:[7,3.4,9.6],look:[0,1.4,0],at:[-1,3.8],ag:[.6,4]},int:I,f:{},d:{under:{cam:[81.6,1.6,1.8],look:[81.4,.4,-.9],at:[80.4,.2],ag:[81.8,.8]}},cy:-.2}},
+ gondola(sc,p){const W=new THREE.Group();W.position.set(0,10,-2);sc.add(W);const ring=new THREE.Mesh(new THREE.TorusGeometry(8,.18,8,60),mat(0xf2f2f2));W.add(ring);for(let i=0;i<8;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(16,.08,.08),mat(0xf2f2f2));s.rotation.z=i*Math.PI/8;W.add(s)}
+  [-1,1].forEach(k=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.4,11,.4),mat(0xdddddd));l.position.set(k*3,5,-2);l.rotation.z=k*.28;sc.add(l)});ob(sc,0,-2,8,1);
+  const gs=[];for(let i=0;i<12;i++){const g=new THREE.Group();sc.add(g);bx(g,1,.9,1,i===0?0xff5a3c:[0x4f7dff,0xffd23f,0x3fbf6a][i%3],0,-.45,0,{emissive:i===0?0x551100:0x000000});gs.push(g)}
+  T3.upd.push(t=>{const a=t*.06;W.rotation.z=a;gs.forEach((g,i)=>{const b=a+i*Math.PI/6;g.position.set(Math.cos(b)*8,10+Math.sin(b)*8-.7,-2)})});
+  lbl(sc,'観覧車のりば',2,.5,0,1.2,2,'#ff5a3c','#ffffff');bx(sc,4,1,1,0xffffff,0,0,2.4);ob(sc,0,2.4,4,1);
+  const I=intr(sc,{w:3.2,d:2.8,h:2.2,f:0x444a55,wl:0xff5a3c});I.back.material=new THREE.MeshStandardMaterial({color:0x88aaff,transparent:true,opacity:.18});bx(I.g,2.6,.4,.5,0x2b2f3a,0,.1,.9);ob(I.g,0,.9,2.6,.5);city(sc,80,.2,260,70);
+  return{ext:{c:[0,7,-2],r:20,h:8,cam:[2,4,16],look:[0,7,-2],at:[-1,4.6],ag:[1,4.6]},int:I,f:{view:{cam:[80.3,1.6,2.6],look:[80,1,-6],at:[79.5,-.2],ag:[80.7,-.1]}},d:{rotate:{cam:[80.6,1.7,2.8],look:[80,1,-3],at:[79.5,-.2],ag:[80.7,-.1],roll:1}}}},
+ heiya(sc,p){bx(sc,7,3,5,0xf6f1e7,0,0,0);ob(sc,0,0,7,5);roof(sc,7.6,5.6,2,0x6b4a33,0,3,0);bx(sc,.9,2,.05,0x6b4a33,-1.8,0,2.53);[[0,1],[2,1]].forEach(([x,y])=>bx(sc,1.3,1,.05,0x9fd3ff,x,y,2.53,{emissive:0x23415e}));bx(sc,10,.04,6,0x7cc35e,0,0,5.5);
+  for(let i=-10;i<=10;i++)bx(sc,.1,.8,.1,0xffffff,i*.5,0,8.4);ob(sc,0,8.4,10,.2);cy(sc,.25,.3,1.6,0x7a5236,4.2,0,4.4);sp(sc,1.3,0x4f9f4a,4.2,2.5,4.4);ob(sc,4.2,4.4,.7,.7);
+  if(hasF(p,'run')){for(let i=0;i<3;i++){bx(sc,.08,.6,.08,0xff5a3c,-3.4+i*.9,0,6);bx(sc,.08,.6,.08,0xff5a3c,-3.4+i*.9,0,6.8);bx(sc,.06,.06,.9,0xffd23f,-3.4+i*.9,.5,6.4)}ob(sc,-2.5,6.4,2.2,1);lbl(sc,'ドッグラン',1.4,.4,-2.5,1,7.6,'#4f7dff','#ffffff')}
+  const I=intr(sc,{w:6.4,d:4.8,h:2.6,f:0xd8b48a,wl:0xfaf6ee});F.sofa(I.g,-1.4,-1.6);F.tv(I.g,-1.4,.5);F.table(I.g,1,.3);F.kitchen(I.g,2,-1.95);F.bed(I.g,2.4,1.4,0xffd23f);F.plant(I.g,-2.8,1.8);
+  return{ext:{c:[0,1.5,1.5],r:13,h:5.5,cam:[9,4.4,11],look:[0,1.5,1],at:[-1,4.4],ag:[.6,4.8]},int:I,f:{garden:{cam:[5,3,11],look:[1,0,5.5],at:[1.6,6.2],ag:[2.8,7]},run:{cam:[-1,2.6,11],look:[-2.6,.4,6.4],at:[-2.6,5.2],ag:[-1,5.3]}},d:{}}},
+ mansion(sc,p){const m=new THREE.Mesh(new THREE.BoxGeometry(7,14,6),new THREE.MeshStandardMaterial({map:winTex(5,10,'#e9e4da','#9fd3ff',.9)}));m.position.set(0,7,0);m.castShadow=true;sc.add(m);ob(sc,0,0,7,6);bx(sc,2.4,2.2,.1,0x9fd3ff,0,0,3.02,{transparent:true,opacity:.7});lbl(sc,p.name.split(' ')[0],3,.5,0,2.6,3.04,'#241c2b','#ffffff');lbl(sc,'EV',.4,.3,1.6,1.6,3.04,'#4f7dff','#ffffff');
+  const I=intr(sc,{w:5.4,d:4.2,h:2.5,f:0xcfa77a,wl:0xffffff});F.sofa(I.g,-1.2,-1.4,0x3a3d44);F.tv(I.g,-1.2,.5);F.bed(I.g,1.8,-1.3);F.kitchen(I.g,1.5,1.4);F.plant(I.g,-2.3,1.5);
+  return{ext:{c:[0,6,0],r:16,h:8,cam:[10,5,13],look:[0,4,0],at:[-1,4.6],ag:[.6,4.8]},int:I,f:{},d:{}}},
+ tower(sc,p){const t=new THREE.Mesh(new THREE.BoxGeometry(8,60,8),new THREE.MeshStandardMaterial({color:0x1d2540,map:winTex(6,40,'#1d2540','#ffe3a0',.6),emissive:0xffffff,emissiveMap:winTex(6,40,'#000000','#ffe3a0',.6),emissiveIntensity:.7,roughness:.3}));t.position.set(0,30,-4);sc.add(t);ob(sc,0,-4,8,8);cone(sc,2,4,0xff5a3c,0,60,-4,4);bx(sc,4,3,.1,0xffe3a0,0,0,.02,{emissive:0xffd16a,emissiveIntensity:.6});lbl(sc,p.name.replace(' PH',''),4,.6,0,3.4,.1,'#241c2b','#ffd23f');
+  [[-12,30],[12,24],[-20,18],[20,34]].forEach(([x,h])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(6,h,6),new THREE.MeshStandardMaterial({color:0x2a3050,emissive:0xffffff,emissiveMap:winTex(4,16,'#000','#ffd98a',.4),emissiveIntensity:.5}));b.position.set(x,h/2,-10);sc.add(b)});
+  if(p.def.includes('cat')){const c=new THREE.Mesh(new THREE.BoxGeometry(6,40,6),new THREE.MeshStandardMaterial({color:0xf2a03d,emissive:0x331a00}));c.position.set(96,0,-26);sc.add(c);[-1.8,1.8].forEach(x=>cone(sc,1.6,4,0xf2a03d,96+x,20,-26,4));lbl(sc,'ねこタワー',4,1,96,14,-22.9,'#241c2b','#ffd23f')}
+  const I=intr(sc,{w:10,d:7,h:3.2,f:0xf1ede6,wl:0x2a2f3a});I.back.material=new THREE.MeshStandardMaterial({color:0x88aaff,transparent:true,opacity:.15});city(sc,80,.2,500,100);
+  bx(I.g,4,.32,2,0x3fa9f5,2.4,.05,-1.8,{transparent:true,opacity:.8,emissive:0x0a3a66,roughness:.1});ob(I.g,2.4,-1.8,4,2);F.sofa(I.g,-2.6,-2.2,0xffffff);F.table(I.g,-2.6,-.2,0x241c2b);F.chand(I.g,-1,2.6,0);F.plant(I.g,-4.4,2.8);
+  const cc=dog3(13,{suit:1});cc.position.set(4.2,.1,2.6);cc.rotation.y=Math.PI*.8;I.g.add(cc);ob(I.g,4.2,2.6,1.2,1.2);
+  return{ext:{c:[0,6,-4],r:26,h:12,cam:[10,4,16],look:[0,6,-4],at:[-1.6,2.8],ag:[.2,3]},int:I,f:{view:{cam:[81,2.2,2.8],look:[80,0,-10],at:[79,-1.4],ag:[80.6,-.8]}},d:{cat:{cam:[84,2.6,3],look:[96,10,-26],at:[82,-.4],ag:[83.4,0]}}}},
+ palace(sc,p){const G=0xe3b341,gm={metalness:.55,roughness:.35};bx(sc,14,6,8,G,0,0,-2,gm);ob(sc,0,-2,14,8);[[-7,-6],[7,-6],[-7,2],[7,2]].forEach(([x,z])=>{cy(sc,1.2,1.2,9,G,x,0,z,gm);cone(sc,1.5,3,0xc4301f,x,9,z);ob(sc,x,z,2.4,2.4)});bone3(sc,0,4.8,2.1,4,0xfff6d8);bx(sc,2.4,3.2,.1,0x7a1c1c,0,0,2.05);bx(sc,2,.02,12,0xc4301f,0,0,8);
+  cy(sc,2,2.2,.5,0xffffff,-5,0,9);cy(sc,1.8,1.8,.1,0x3fa9f5,-5,.45,9,{emissive:0x0a3a66});cy(sc,.2,.2,1.6,0xffffff,-5,.5,9);bone3(sc,-5,2.3,9,2,G);ob(sc,-5,9,4.4,4.4);
+  for(let i=0;i<4;i++){bx(sc,.1,.7,.1,0xffffff,4+i*1,0,7);bx(sc,.1,.7,.1,0xffffff,4+i*1,0,11)}lbl(sc,'ドッグラン',1.8,.5,5.5,1,11.1,'#c4301f','#ffffff');
+  const I=intr(sc,{w:12,d:9,h:4.5,f:0xf3e6c4,wl:0xb88a2e});[-4,4].forEach(x=>[-3,1].forEach(z=>{cy(I.g,.35,.35,4.4,0xfff6d8,x,.1,z);ob(I.g,x,z,.8,.8)}));bx(I.g,2,.02,9,0xc4301f,0,.1,0);F.chand(I.g,0,3.8,-1);F.chand(I.g,0,3.8,2);bx(I.g,1.6,.8,1,G,0,.1,-3.6,gm);bx(I.g,1.2,.3,.8,0xc4301f,0,.9,-3.6);ob(I.g,0,-3.6,1.6,1);bone3(I.g,3.8,1.6,-3.8,3,G);ob(I.g,3.8,-3.8,1.6,.6);
+  for(let i=0;i<5;i++)bx(I.g,.8,1.8,.05,0x7a1c1c,-5+i*2.5,.1,-4.42);
+  if(p.def.includes('butler')){cat3(I.g,-1.6,.1,2.6,{c:0x1b1b1b,tux:1,ry:-Math.PI/2});ob(I.g,-1.6,2.6,.7,.7)}
+  return{ext:{c:[0,3,-1],r:22,h:9,cam:[16,7,22],look:[0,3,0],at:[-1,11.4],ag:[.8,11.8]},int:I,f:{run:{cam:[9,3.4,15],look:[5.5,.4,9],at:[5.4,8.6],ag:[6.8,8.6]}},d:{lost:{cam:[80,3.2,5],look:[80,1.4,-4.4],at:[78.6,-2],ag:[80.6,-2]},butler:{cam:[79.4,1.8,5.6],look:[78.4,.6,2.6],at:[77.2,1.4],ag:[79.4,1.2]}}}}};
+function addRand(sc,p,Rm){
+ const I=Rm.int,X=I.X,E=Rm.ext;
+ p.def.forEach(k=>{
+  if(Rm.d[k])return;
+  if(k==='cat'&&I.win){const [x,y,z]=I.win;bx(sc,1.6,.06,.6,0x8a8f96,x,y-.5,z-.5);cat3(sc,x,y-.44,z-.55,{ry:Math.PI/2});bx(sc,.5,2,.5,0xf2d6b3,x+1.2,0,z-1.4);Rm.d.cat={cam:[x+.2,y+.5,z+I.d*.75],look:[x,y-.2,z-.5],at:[x-.5,z+1],ag:[x+.7,z+1.4]}}
+  else if(k==='vet'){const [cx,,cz]=E.c;bx(sc,4,3,4,0xffffff,cx+8,0,cz-2);ob(sc,cx+8,cz-2,4,4);lbl(sc,'動物病院 予防接種あります',3.6,.6,cx+8,2.5,cz+.02,'#3fa9f5','#ffffff');cone(sc,.3,.6,0xff5a3c,cx+8,3,cz-2,4);Rm.d.vet={cam:[cx+5,3,cz+8],look:[cx+7,1.6,cz-1],at:[cx+5.4,cz+3],ag:[cx+6.8,cz+3.4]}}
+  else if(k==='post'){const [cx,,cz]=E.c;bx(sc,.4,1,.4,0xff5a3c,cx-3,0,cz+3.5);ob(sc,cx-3,cz+3.5,.4,.4);const bike=new THREE.Group();sc.add(bike);bx(bike,1.2,.5,.4,0xff5a3c,0,.3,0);[-.45,.45].forEach(x=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.12,16),mat(0x241c2b));w.rotation.x=Math.PI/2;w.position.set(x,.3,0);bike.add(w)});T3.upd.push(t=>{bike.position.set(cx-12+((t*4)%24),0,cz+6)});Rm.d.post={cam:[cx-1,2.4,cz+10],look:[cx-3,.6,cz+4],at:[cx-1.6,cz+2.6],ag:[cx-.2,cz+3]}}
+  else if(k==='thin'&&I.back){I.back.material=I.back.material.clone();I.back.material.transparent=true;I.back.material.opacity=.45;const n=dog3(pick([8,13,14,5]));n.position.set(X-I.w*.2,.1,-I.d/2-.9);n.rotation.y=-Math.PI/2;sc.add(n);T3.upd.push(t=>{n.position.y=.1+Math.max(0,Math.sin(t*2))*.15});Rm.d.thin={cam:[X-I.w*.1,I.h*.7,I.d*.7],look:[X-I.w*.2,.6,-I.d/2],at:[X-I.w*.3,-I.d/2+.9],ag:[X+.5,-I.d/2+1.3]}}
+  else if(k==='leak'){const ds=[0,1,2,3].map(i=>sp(I.g,.05,0x7ec8ff,.3+i*.15,I.h,.2,{roughness:.1}));cy(I.g,.25,.2,.3,0x8a8f96,.5,.1,.2);ob(I.g,.5,.2,.5,.5);T3.upd.push(t=>ds.forEach((d,i)=>{d.position.y=I.h-((t*2+i*.5)%I.h)}));Rm.d.leak={cam:[X+.8,I.h*.9,I.d*.8],look:[X+.5,I.h*.5,.2],at:[X-.5,.6],ag:[X+1.3,.9]}}
+  else if(k==='tilt'){I.g.rotation.z=.05;const b=sp(I.g,.12,0xff5a3c,0,.24,.6);T3.upd.push(t=>{b.position.x=((t*.7)%2)*I.w*.4-I.w*.4})}
+  else if(k==='ghost'){const g=dog3(rint(0,23));g.position.set(X-I.w*.3,.3,-I.d*.25);const ms=[];g.traverse(o=>{if(o.isMesh){o.material=new THREE.MeshStandardMaterial({color:0xcfe6ff,transparent:true,opacity:0,emissive:0x7fb0ff,emissiveIntensity:.4});o.castShadow=false;ms.push(o.material)}});g.userData.mats=ms;sc.add(g);T3.ghost=g;Rm.d.ghost={cam:[X+.2,I.h*.8,I.d*.8],look:[X-I.w*.3,.8,-I.d*.25],at:[X+.4,.6],ag:[X+1.3,.9],ghost:1}}
+  else if(k==='excat'){for(let i=0;i<4;i++)bx(I.g,.02,.5,.03,0x6b4a33,-I.w/2+.02,.5+i*.08,-.4+i*.1);bone3(I.g,-I.w*.3,.15,.4,.6,0xdddddd);Rm.d.excat={cam:[X-I.w*.1,1.6,I.d*.7],look:[X-I.w/2,.7,0],at:[X-I.w*.2,.9],ag:[X+.4,1.1]}}
+ })}
+
+/* ---------- tour ---------- */
+function intSpot(I,v){const a=[.25,-.4,.55][v%3],D=Math.max(I.w,I.d)*.85+2.2;return{cam:[I.X+Math.sin(a)*D,I.h+1.3,Math.cos(a)*D],look:[I.X,.6,-I.d*.1],at:[I.X-I.w*.18,I.d*.15],ag:[I.X+I.w*.22,I.d*.22]}}
+function tourStart(pid){
+ const c=S.cur,p=prop(pid);if(!p)return;if(spend(c,1))return;
+ c.stage='tour';c.tv={pid,hid:[],told:[],disc:false,caught:0,seenF:[],done:0};if(!c.seen.includes(pid))c.seen.push(pid);
+ c.say='どんな家か楽しみだワン';render()}
+function vTour(c,el){
+ const p=prop(c.tv.pid);if(!p){c.stage='search';renderWork();return}
+ el.innerHTML=head(`内見：${esc(p.name)}`,`${GRADE[p.g]}物件・${p.lay}・${fm(p.rent)}。画面をタップするとセリフが進みます。`)+`
+ <div class="tour" id="tour"><div class="v3h" id="v3t"><div class="nar" id="nar" hidden></div><div class="bub" id="bub" hidden><b></b><br><span></span></div></div><div class="fade" id="fade"></div><div class="thud" id="thud"></div><button class="tskip" data-t="skip" type="button">内見を切り上げる</button><div class="tbar" id="tbar"></div></div>`;
+ const host=document.getElementById('v3t');
+ if(TR&&TR.pid===p.id&&TR.done){if(TR.ok)attach3(host);else T3.bub={el:host.querySelector('.bub'),nar:host.querySelector('.nar')};showResult();return}
+ const ok=attach3(host);let Rm=null;
+ if(ok){Rm=build3(p,'tour');const cu=dog3(c.b),ag=dog3(0,{suit:1});[cu,ag].forEach(g=>T3.sc.add(g));T3.act={cu:{g:cu,src:'cu',ty:0,by:0,spd:2.2,r:cu.userData.r,path:[],face:()=>[T3.act.ag.g.position.x,T3.act.ag.g.position.z]},ag:{g:ag,src:'ag',ty:0,by:0,spd:2.2,r:ag.userData.r,path:[],face:()=>[T3.act.cu.g.position.x,T3.act.cu.g.position.z]}}}
+ else{host.insertAdjacentHTML('afterbegin',`<div class="fb2d">${dog(c.b,c.mood)}${dog(0,70,{suit:1})}</div>`);T3.bub={el:host.querySelector('.bub'),nar:host.querySelector('.nar')}}
+ TR={pid:p.id,p,spots:mkSpots(p,Rm,c),i:-1,lines:[],ch:null,Rm,ok,busy:0,done:0};
+ tourSpot(0)}
+function mkSpots(p,Rm,c){
+ const I=Rm?Rm.int:{X:80,w:4,d:4,h:2.5},L=[];
+ L.push(Object.assign({k:'intro'},Rm?Rm.ext:{}));
+ L.push(Object.assign({k:'room',cut:1},intSpot(I,0)));
+ const want=[...c.musts,c.honne.t==='f'?c.honne.k:null].filter(Boolean);
+ const fs=[...p.feat.filter(k=>want.includes(k)),...shuf(p.feat.filter(k=>!want.includes(k)))].slice(0,3);
+ fs.forEach((k,i)=>L.push(Object.assign({k:'feat',key:k},(Rm&&Rm.f[k])||intSpot(I,i+1))));
+ p.def.slice(0,3).forEach((k,i)=>L.push(Object.assign({k:'def',key:k},(Rm&&Rm.d[k])||intSpot(I,i+2))));
+ L.push(Object.assign({k:'verdict'},intSpot(I,1)));
+ L.forEach((s,i)=>{if(i>0&&s.cam&&L[i-1].cam&&Math.abs(s.cam[0]-L[i-1].cam[0])>30)s.cut=1});
+ return L}
+function moveTo(s){
+ if(!TR.ok||!s.cam)return;
+ const go=snap=>{T3.camTo.copy(V(s.cam));T3.lookTo.copy(V(s.look));const A=T3.act,inside=s.cam[0]>40,cy0=inside?((TR.Rm&&TR.Rm.cy!=null)?TR.Rm.cy:.1):0;
+  const cuT=freePt(s.at[0],s.at[1],A.cu.r),agT=freePt(s.ag[0],s.ag[1],A.ag.r,[cuT[0],cuT[1],A.cu.r+A.ag.r+.15]);
+  A.cu.ty=s.cy!=null?s.cy:cy0;A.ag.ty=cy0;T3.ghostOn=s.ghost?1:0;T3.roll=s.roll?1:0;
+  if(s.start){A.cu.g.position.set(s.start[0],s.start[1],s.start[2]);A.cu.by=s.start[1];A.cu.path=[cuT]}else goTo(A.cu,cuT[0],cuT[1],snap);
+  goTo(A.ag,agT[0],agT[1],snap);
+  if(snap){T3.cam.position.copy(T3.camTo);T3.camL.copy(T3.lookTo);[A.cu,A.ag].forEach(a=>{if(!s.start||a===A.ag){a.g.position.y=a.ty;a.by=a.ty}})}};
+ if(s.cut||TR.i===0){const f=document.getElementById('fade');if(f&&TR.i>0){f.style.opacity=1;setTimeout(()=>{go(true);f.style.opacity=0},380)}else go(true)}else go(false)}
+function tourSpot(i){
+ TR.i=i;const s=TR.spots[i];if(!s){tourEnd();return}
+ moveTo(s);TR.lines=linesFor(s);TR.ch=null;hud();
+ TR.busy=1;setTimeout(()=>{TR.busy=0;stepLine()},s.cut||i===0?700:1100)}
+function hud(){const h=document.getElementById('thud');if(h)h.innerHTML=`<span>機嫌 ${S.cur.mood}</span><span>${Math.min(TR.i+1,TR.spots.length)}/${TR.spots.length}</span>`}
+function stepLine(){
+ const bar=document.getElementById('tbar');if(!bar)return;
+ hud();renderSide();
+ if(TR.lines.length){const [w,t]=TR.lines.shift();
+  if(w==='n')setBub(null,null,t);else{const keep=T3.bub&&T3.bub.nar&&!T3.bub.nar.hidden?T3.bub.nar.textContent:null;setBub(w,t,keep)}
+  bar.innerHTML=`<button class="btn w" data-t="next">次へ ${ic('next')}</button>`;return}
+ if(TR.ch){bar.innerHTML=TR.ch.map((c,j)=>`<button class="btn ${c[2]||'w'}" data-t="ch-${j}">${esc(c[0])}</button>`).join('');return}
+ setBub(null,null,null);tourSpot(TR.i+1)}
+function tourTap(){if(!TR||TR.busy||TR.done)return;if(TR.ch&&!TR.lines.length)return;stepLine()}
+function choose(j){const ch=TR.ch[j];TR.ch=null;const out=ch[1]()||[];TR.lines.push(...out);stepLine()}
+function linesFor(s){
+ const c=S.cur,p=TR.p,A=AK(p.ak),L=[],nose=c.pers==='鼻がきく';
+ if(s.k==='intro'){let d=0;if(c.area)d+=p.area===c.area?5:-6;if(c.lay)d+=p.lay===c.lay?4:-3;if(c.pers==='セレブ'&&p.g==='low')d-=18;if(p.g==='lux')d+=8;if(p.g==='odd'&&['見栄っ張り','わがまま'].includes(c.pers))d+=8;if(p.g==='low'&&c.budget<3)d+=4;mood(c,d);
+  L.push(['ag',`こちらが「${p.name}」です。${A.catch}`]);
+  L.push(['cu',c.pers==='セレブ'&&p.g==='low'?'……ここ、本気でおっしゃってますの？':p.g==='lux'?'ひゃあ…すごいワン…！':p.g==='odd'?(d>0?'なにこれ、映えるワン！':'なんだこれワン…'):d>=4?'雰囲気いいワン':d<0?'うーん、思ってたのと違うワン':'ふむふむ、中も見せてほしいワン']);return L}
+ if(s.k==='room'){const nd=[0,8,15,25,40][BREEDS[c.b][1]];const ok=p.size>=nd;mood(c,ok?5:-6);
+  L.push(['ag',`${p.lay}、${p.size}㎡。${p.age?`築${p.age}年`:'新築'}の${p.st}です`]);L.push(['cu',ok?(p.size>=nd*3?'広いワン！ 走れるワン！':'ちょうどいい広さだワン'):'せまいワン…しっぽが壁に当たるワン']);return L}
+ if(s.k==='feat'){const k=s.key,want=c.musts.includes(k)||(c.honne.t==='f'&&c.honne.k===k);L.push(['n',`（${FEAT[k][0]}）`]);
+  TR.ch=[['アピールする',()=>{c.tv.seenF.push(k);if(want){mood(c,12+S.sk.talk*3);T3.act.cu&&(T3.act.cu.hop=1);return[['ag',FEAT[k][1]],['cu',FEAT[k][2]]]}if(R()<.3){mood(c,-2);return[['ag',FEAT[k][1]],['cu','それ、そんなに大事ワン？']]}mood(c,2);return[['ag',FEAT[k][1]],['cu',FEAT[k][3]]]},'r'],['何も言わない',()=>{if(want){mood(c,6);return[['cu',FEAT[k][2]]]}return[]},'w']];return L}
+ if(s.k==='def'){const k=s.key,ng=c.ng.includes(k)||(c.honne.t==='n'&&c.honne.k===k);
+  if(k==='ghost'){S.t.ghosts++;const sc=c.pers==='こわがり';mood(c,sc?-20:-6);L.push(['n',DEF.ghost[1]]);L.push(['cu',sc?DEF.ghost[4]:'い、今の見たワン…？'])}
+  else L.push(['n',DEF[k][1]]);
+  TR.ch=[
+   ['正直に伝える',()=>{c.tv.told.push(k);if(k==='ghost'||k==='excat')c.tv.disc=true;mood(c,ng?-12:-4);return[['ag',DEF[k][2]],['cu',ng?DEF[k][4]:DEF[k][5]]]},'w'],
+   ['ごまかす',()=>{S.black+=5;S.t.lies++;const det=cl(.3+(nose?.35:0)+(ng?.15:0)-S.sk.talk*.07,.05,.9);if(R()<det){c.tv.caught++;S.t.caught++;mood(c,-22);return[['ag',DEF[k][3]],['cu','…ウソの匂いがするワン。'+(ng?DEF[k][4]:'')]]}c.tv.hid.push(k);mood(c,2);return[['ag',DEF[k][3]],['cu','そっか、安心したワン']]},'k'],
+   ['気づかないふり',()=>{S.black+=2;const nt=cl(.5+(ng?.2:0)+(nose?.2:0),.1,.95);if(k==='ghost'||R()<nt){mood(c,(ng?-14:-5)-4);return[['cu',(ng?DEF[k][4]:DEF[k][5])+' …なんで黙ってるワン？']]}c.tv.hid.push(k);return[['n','（お客さんは気づかなかったようだ）']]},'k']];
+  return L}
+ if(s.k==='verdict'){const miss=c.musts.filter(k=>!hasF(p,k));mood(c,5*(c.musts.length-miss.length)-8*miss.length);if(c.honne.t==='f'&&!hasF(p,c.honne.k))mood(c,-6);if(c.honne.t==='f'&&hasF(p,c.honne.k))mood(c,6);const tot=p.rent+p.kanri;
+  if(miss.length)L.push(['cu',`でも「${miss.map(k=>FEAT[k][0]).join('」「')}」がないワン…`]);
+  L.push(['cu',c.mood>=need(c)?(tot>c.budget?'気に入ったワン！ でも家賃がちょっと高いワン…':'ここ、気に入ったワン！'):c.mood>=40?'悪くはないけど、決め手がないワン':'ここはナシだワン']);return L}
+ return L}
+function tourEnd(){TR.done=1;const c=S.cur;c.tv.done=1;c.say=c.mood>=need(c)?'申し込んでもいいワン':'うーん…';setBub(null,null,null);T3.ghostOn=0;T3.roll=0;showResult()}
+function showResult(){
+ const c=S.cur,bar=document.getElementById('tbar');if(!bar)return;
+ if(TR.ok&&TR.Rm){const E=TR.Rm.ext;T3.camTo.copy(V(E.cam));T3.lookTo.copy(V(E.look));T3.cam.position.copy(T3.camTo);T3.camL.copy(T3.lookTo);const A=T3.act;const cuT=freePt(E.at[0],E.at[1],A.cu.r),agT=freePt(E.ag[0],E.ag[1],A.ag.r,[cuT[0],cuT[1],A.cu.r+A.ag.r+.15]);[[A.cu,cuT],[A.ag,agT]].forEach(([a,t])=>{a.g.position.set(t[0],0,t[1]);a.ty=a.by=0;a.path=[]})}
+ const ok=c.mood>=need(c);hud();renderSide();
+ const t=document.querySelector('.tskip');if(t)t.remove();
+ bar.innerHTML=`${ok||c.used.close?'':`<button class="btn y" data-t="close">${ic('chat')}もうひと押しトーク<small>時間-1</small></button>`}<button class="btn r" data-t="apply">${ic('doc')}申し込みをすすめる</button><button class="btn w" data-t="back">${ic('search')}他の物件</button><button class="btn w" data-t="home">お帰りいただく</button>`;
+ setBub('cu',ok?'申し込んでもいいワン！':c.mood>=40?'うーん、まだ迷ってるワン':'ここはナシだワン',`内見終了・機嫌${c.mood}（申込ライン${need(c)}）${c.tv.hid.length?`・隠した欠点${c.tv.hid.length}つ`:''}`)}
+function tourCmd(x){
+ const c=S.cur;
+ if(x==='next'){tourTap();return}
+ if(x.startsWith('ch-')){choose(+x.slice(3));return}
+ if(x==='skip'){TR.lines=[];TR.ch=null;tourEnd();return}
+ if(x==='close'){c.used.close=1;mood(c,8+S.sk.talk*3+(c.pers==='わがまま'?-4:0));c.say=pick(['そこまで言うなら…前向きに考えるワン','たしかに、悪くない気がしてきたワン']);if(spend(c,1))return;showResult();return}
+ if(x==='back'){c.stage='search';TR=null;c.tv=null;render();return}
+ if(x==='home'){S.combo=0;S.rep=cl(S.rep-1,0,100);TR=null;nextCust();return}
+ if(x==='apply'){
+  if(c.mood<need(c)){mood(c,-3);c.say='まだ決めきれないワン…';if(spend(c,1))return;showResult();toast('まだ乗り気じゃないようだ');return}
+  const p=TR.p;c.deal={pid:p.id,rent0:p.rent,rent:p.rent,kanri:p.kanri,rei:p.rei,shiki:p.shiki,free:0,ad:p.ad,llm:55,llp:LLT[p.ll.t].pat,log:[],used:{},wantRei0:R()<.45,bluff:0,nyan:0,fake:0,opts:{},hid:c.tv.hid.slice(),disc:c.tv.disc||!p.notice,caught:c.tv.caught,told:c.tv.told.slice()};
+  const tot=p.rent+p.kanri,L=LLT[p.ll.t];
+  c.deal.log.push(['c',tot>c.budget?`申し込みたいけど、あと${fm(tot-c.budget)}安くならないワン？`:(c.deal.wantRei0&&p.rei?'申し込むワン！ できれば礼金なしだとうれしいワン':'この条件で申し込むワン！')]);
+  c.deal.log.push(['s',`${L.n}の${L.nm}が店に来てくれた`]);c.deal.log.push(['l',L.hi]);
+  c.stage='nego';TR=null;c.say='大家さん、いい人だといいワン';render()}}
+
+/* ---------- landlord negotiation ---------- */
+function vNego(c,el){
+ const d=c.deal,p=prop(d.pid),L=LLT[p.ll.t],tot=d.rent+d.kanri,over=tot>c.budget+1e-9,out=d.llp<=0,cut=r1(d.rent0-d.rent);
+ const mv=[['cut1',`家賃を${fm(stepAmt(d,.03))}下げて`,'小さめのお願い'],['cut2',`家賃を${fm(stepAmt(d,.07))}下げて`,'ふつうのお願い'],['cut3',`家賃を${fm(stepAmt(d,.12))}下げて`,'強気のお願い'],['rei0','礼金をゼロに',d.rei?'お客さんが喜ぶ':'もうゼロ'],['free','フリーレント1ヶ月','初月の家賃をタダに'],['appeal','いい子なんですよ','入居者アピール'],['bribe','手土産の骨（0.5万）','大家の機嫌を取る'],['bluff','他にも申込が来てます','ウソ・ブラック+5'],['adup','広告料を上げてほしい','自分の取り分・ブラック+2']];
+ el.innerHTML=head('大家と条件交渉',`お客さんの上限は${fm(c.budget)}。家賃を下げるほどお客さんは喜ぶが、大家は不機嫌になる。`)+stageHTML(`${L.n}・${L.nm}が来店中`)+`
+ <div class="card llbar" style="margin-top:14px"><h3>${L.nm}</h3><span class="note" style="margin:0">${L.n}・${esc(p.name)}</span><div class="ml" style="margin:0"><span>機嫌</span><div class="meter"><i style="width:${d.llm}%"></i></div><b>${d.llm}</b></div><span class="note" style="margin:0">あと${Math.max(0,d.llp)}回まで聞いてくれる</span></div>
+ <div class="split"><div><div class="res" style="margin-bottom:12px"><div><span>家賃</span><b class="${cut>0?'d':''}">${fm(d.rent)}</b></div><div><span>管理費込み</span><b class="${over?'x':'d'}">${fm(tot)}</b></div><div><span>礼金</span><b class="${d.rei<p.rei?'d':''}">${d.rei}ヶ月</b></div><div><span>フリーレント</span><b class="${d.free?'d':''}">${d.free?'1ヶ月':'なし'}</b></div><div><span>広告料（取り分）</span><b>${d.ad}ヶ月</b></div></div>
+ <ul class="chat" id="chat">${d.log.map(([w,t])=>`<li class="${w}">${esc(t)}</li>`).join('')}</ul></div>
+ <div><div class="moves">${mv.map(([k,t,s])=>`<button class="btn ${['bluff','adup'].includes(k)?'k':''}" data-g="${k}" ${out||d.used[k]&&!['cut1','cut2','cut3','bribe'].includes(k)||(k==='rei0'&&!d.rei)||(k.startsWith('cut')&&cut>=d.rent0*.25)||(k==='bribe'&&S.money<.5)?'disabled':''}>${t}<small>${s}</small></button>`).join('')}</div>
+ <div class="row" style="margin-top:14px"><button class="btn r" data-g="done">${ic('doc')}この条件で審査に進む</button><span class="note">${over?'まだお客さんの予算を超えている':'お客さんの予算内に収まっている'}</span></div></div></div>`;
+ const ch=document.getElementById('chat');if(ch)ch.scrollTop=ch.scrollHeight;
+ const last=d.log[d.log.length-1],wm={l:'ll',m:'ag',c:'cu'};shopStage([['ag'],['cu'],['ll']],last&&wm[last[0]]?[wm[last[0]],last[1]]:null)}
+function stepAmt(d,r){return Math.max(.1,r1(d.rent0*r))}
+function nego(k){
+ const c=S.cur,d=c.deal,p=prop(d.pid),L=LLT[p.ll.t],lg=(w,t)=>d.log.push([w,t]);
+ if(k==='done'){const tot=d.rent+d.kanri,lim=c.budget*(c.mood>=80?1.08:1);
+  if(tot>lim+1e-9){mood(c,-8);c.say='やっぱり高いワン…他を探してほしいワン';c.stage='search';c.deal=null;if(spend(c,1))return;render();toast('予算オーバーで申し込みが流れた');return}
+  c.stage='screen';c.say='審査、通るといいワン…';render();return}
+ const base=L.base*(d.llm/60)+S.sk.nego*.07+(d.bluff?.12:0);let ok=false;
+ const tag={cut1:.03,cut2:.07,cut3:.12};
+ if(tag[k]){const a=stepAmt(d,tag[k]),after=(d.rent0-(d.rent-a))/d.rent0;lg('m',`家賃をあと${fm(a)}下げていただけませんか？`);ok=R()<cl(base*(1-after*L.k),.03,.95);if(ok){d.rent=r1(d.rent-a);mood(c,4)}}
+ else if(k==='rei0'){lg('m','礼金をゼロにしていただけませんか？');ok=R()<cl(base*.6,.05,.9);if(ok){d.rei=0;if(d.wantRei0)mood(c,8)}}
+ else if(k==='free'){lg('m','最初の1ヶ月をフリーレントにできませんか？');ok=R()<cl(base*.45,.05,.85);if(ok){d.free=1;mood(c,6);d.llm-=6}}
+ else if(k==='appeal'){lg('m','とってもいい子なんですよ。きっと長く住みます');if(c.rec==='なし'){ok=true;d.llm+=10}else if(R()<.4){d.llm-=10;lg('l',`${c.rec}の噂を聞いてるぞ…`);d.used[k]=1;d.llp--;return fin()}else{ok=true;d.llm+=6}}
+ else if(k==='bribe'){S.money=r1(S.money-.5);lg('m','つまらないものですが…（骨を差し出す）');ok=true;d.llm+=15}
+ else if(k==='bluff'){S.black+=5;S.t.lies++;lg('m','実は、他にも申し込みが来てまして…');ok=R()<L.bluff;if(ok){d.llm+=8;d.bluff=1}else d.llm-=20}
+ else if(k==='adup'){S.black+=2;lg('m','うちの広告料、もう少し上げていただけると…');ok=R()<L.ad;if(ok)d.ad++}
+ d.used[k]=1;d.llp--;if(!ok)d.llm-=12;
+ lg('l',ok?pick(L.ok):pick(L.ng));
+ if(ok&&T3.act.cu&&tag[k])T3.act.cu.hop=.8;
+ return fin();
+ function fin(){d.llm=cl(d.llm,0,100);if(d.llp<=0)lg('l',L.end);if(d.llm<=0){lg('l','もういい、この話はなかったことに！');c.stage='search';c.deal=null;mood(c,-10);c.say='大家さん、怒っちゃったワン…';if(spend(c,1))return;render();toast('大家が怒って交渉決裂');return}render()}}
+
+/* ---------- screening ---------- */
+function chk(c){const d=c.deal,tot=d.rent+d.kanri;return{inc:c.income>=tot*3,rec:c.rec==='なし',gua:c.gua||d.nyan}}
+function vScreen(c,el){
+ const d=c.deal,p=prop(d.pid),k=chk(c),pr=[!k.inc,!k.rec,!k.gua].filter(Boolean).length;
+ el.innerHTML=head('入居審査','大家と保証会社が申込書をチェックします。')+stageHTML('店内・申込書を確認中')+`
+ <div class="split" style="margin-top:14px"><div class="card doc"><h3>入居申込書</h3><table>
+ <tr><th>申込者</th><td>${esc(c.name)}（${BREEDS[c.b][0]}）</td></tr><tr><th>物件</th><td>${esc(p.name)}</td></tr><tr><th>月額</th><td class="r">${fm(d.rent+d.kanri)}</td></tr>
+ <tr><th>収入（家賃の3倍）</th><td class="${k.inc?'':'n'}">月収${fm(c.income)} → ${k.inc?'OK':'足りない'}</td></tr>
+ <tr><th>前科</th><td class="${k.rec?'':'n'}">${c.rec}</td></tr><tr><th>保証</th><td class="${k.gua?'':'n'}">${c.gua?'保証犬あり':d.nyan?'ニャン保証（猫の保証会社）':'保証犬なし'}</td></tr></table></div>
+ <div class="card pad"><h4>問題点：${pr}つ</h4><p class="note" style="margin-bottom:12px">${LLT[p.ll.t].n}の審査${p.ll.t==='toushi'?'はきびしめ':'はふつう'}。</p><div class="row" style="flex-direction:column;align-items:stretch">
+ <button class="btn y" data-s="nyan" ${d.nyan||c.gua?'disabled':''}>ニャン保証をつける<small>機嫌-6・紹介料0.5万</small></button>
+ <button class="btn r" data-s="honest">${ic('doc')}このまま審査に出す</button>
+ <button class="btn k" data-s="fake" ${pr?'':'disabled'}>申込書をちょっと盛る<small>ブラック+10</small></button></div></div></div>`;
+ shopStage([['ag'],['cu']],['ag','では、審査に出しますね'])}
+function screen(k){
+ const c=S.cur,d=c.deal,p=prop(d.pid),ch=chk(c),pr=[!ch.inc,!ch.rec,!ch.gua].filter(Boolean).length,tough=p.ll.t==='toushi';
+ if(k==='nyan'){d.nyan=1;mood(c,-6);S.money=r1(S.money+.5);S.black+=2;c.say='ね、猫の保証会社…？ まあいいワン';render();return}
+ let pass,msg;
+ if(k==='honest'){pass=R()<cl(.95-pr*.28-(tough?.1:0)+(d.nyan?.15:0),.05,.98);msg=pass?'審査に通った！':'審査に落ちてしまった…'}
+ else{S.black+=10;S.t.fake++;const det=cl(.25+(tough?.15:0)-S.sk.talk*.05,.05,.8);if(R()<det){pass=false;S.rep=cl(S.rep-6,0,100);msg='盛った申込書がバレた！ 大家「ふざけるな」'}else{pass=true;d.fake=1;msg='盛った申込書で審査に通った（入居後にバレるかも）'}}
+ if(pass){c.stage='jus';c.say='やったワン！';if(T3.act.cu)T3.act.cu.hop=1;openM(`<h2>${msg}</h2><p>次は重要事項説明。契約の前に、大事なことを説明します。</p><button class="btn r" data-m="close">重要事項説明へ</button>`);render();return}
+ c.stage='search';c.deal=null;mood(c,-12);c.say='審査に落ちたワン…別の家を探すワン';S.rep=cl(S.rep-2,0,100);
+ openM(`<h2>${msg}</h2><p>別の物件を探し直します。</p><button class="btn" data-m="close">物件探しに戻る</button>`);if(spend(c,2))return;render()}
+
+/* ---------- 重要事項説明 ---------- */
+function vJus(c,el){
+ const d=c.deal,p=prop(d.pid),nt=p.notice,und=nt&&!d.disc;
+ el.innerHTML=head('重要事項説明',`契約の前に、大事なことを説明する義務があります。${und?'告知事項があります。':''}`)+stageHTML('店内・重要事項説明中')+`
+ <div class="split" style="margin-top:14px"><div class="card doc"><h3>重要事項説明書</h3><table>
+ <tr><th>物件</th><td>${esc(p.name)}（${p.type}）</td></tr><tr><th>賃料 / 管理費</th><td>${fm(d.rent)} / ${fm(d.kanri)}</td></tr><tr><th>敷金 / 礼金</th><td>${d.shiki}ヶ月 / ${d.rei}ヶ月</td></tr>
+ <tr><th>契約期間</th><td>2年（更新料：骨1本）</td></tr><tr><th>ペット</th><td>可（入居者は全員犬）</td></tr>
+ <tr><th>特約</th><td>退去時、庭に埋めた骨はすべて掘り出すこと。夜10時以降の遠吠えは3回まで。</td></tr>
+ <tr><th>告知事項</th><td class="${nt?'n':''}">${nt?NOTICE[nt]:'なし'}</td></tr>
+ <tr><th>説明した欠点</th><td>${d.told&&d.told.length?d.told.map(k=>DEF[k][0]).join('、'):'なし'}</td></tr></table></div>
+ <div class="card pad"><h4>どう説明する？</h4><div class="row" style="flex-direction:column;align-items:stretch;margin-top:10px">
+ <button class="btn r" data-j="read">${ic('doc')}一言一句ていねいに読む<small>時間-1</small></button>
+ <button class="btn k" data-j="fast" ${und?'':'disabled'}>早口で読み流す<small>ブラック+6</small></button>
+ <button class="btn k" data-j="cough" ${und?'':'disabled'}>告知事項で咳をする<small>ブラック+8</small></button></div></div></div>`;
+ shopStage([['ag'],['cu']],['ag','それでは、重要事項をご説明します'])}
+function jus(k){
+ const c=S.cur,d=c.deal,p=prop(d.pid),nt=p.notice,und=nt&&!d.disc;
+ if(k==='read'){if(spend(c,1))return;
+  if(und){const cp=cl(.25+(nt==='ghost'&&c.pers==='こわがり'?.45:0)-(c.mood-60)/120,.05,.85);d.disc=true;
+   if(R()<cp){S.rep=cl(S.rep+1,0,100);c.stage='search';c.deal=null;mood(c,-10);c.say=`${NOTICE[nt]}…!? やっぱりやめるワン`;openM(`<h2>キャンセルになった</h2><p>告知事項「${NOTICE[nt]}」を聞いて、${esc(c.name)}は考え直した。正直に説明したので評判+1。</p><button class="btn" data-m="close">物件探しに戻る</button>`);render();return}
+   mood(c,-6);c.say=`${NOTICE[nt]}…でも、正直に言ってくれたから信じるワン`}else{mood(c,3);c.say='ちゃんと説明してくれて安心したワン'}
+  c.stage='con';render();return}
+ S.black+=k==='fast'?6:8;S.t.fast++;mood(c,2);
+ c.say=k==='fast'?'……はやすぎて何もわからなかったワン。まあいいワン':'お大事にワン。で、なんて言ったワン？';
+ openM(`<h2>${k==='fast'?'早口で読み流した':'ゴホッ（告知事項）ゴホッ'}</h2><p>告知事項「${NOTICE[nt]}」は伝わらなかった。入居後にバレるとクレームになる。</p><button class="btn" data-m="close">契約へ</button>`);
+ c.stage='con';render()}
+
+/* ---------- contract ---------- */
+function vCon(c,el){
+ const d=c.deal,fee=r1(d.rent*1.1),ops=OPTS.filter(o=>d.opts[o[0]]),os=ops.reduce((a,o)=>a+o[2],0);
+ const first=r1(d.shiki*d.rent+d.rei*d.rent+(d.free?0:d.rent+d.kanri)+fee+os);
+ el.innerHTML=head('契約と鍵渡し','見積もりを出して、肉球ハンコをもらいましょう。オプションを盛るほど店はもうかるが、機嫌は下がる。')+stageHTML('店内・契約中')+`
+ <div class="split" style="margin-top:14px"><div class="card doc"><h3>初期費用のお見積り</h3><table>
+ <tr><th>敷金</th><td class="r">${fm(d.shiki*d.rent)}</td></tr><tr><th>礼金</th><td class="r">${fm(d.rei*d.rent)}</td></tr><tr><th>前家賃</th><td class="r">${d.free?'0万（フリーレント）':fm(d.rent+d.kanri)}</td></tr><tr><th>仲介手数料</th><td class="r">${fm(fee)}</td></tr>
+ ${ops.map(o=>`<tr><th>${o[1]}</th><td class="r">${fm(o[2])}</td></tr>`).join('')}<tr><th>合計</th><td class="r" style="font-size:18px">${fm(first)}</td></tr></table></div>
+ <div class="card pad"><h4>オプション</h4>${OPTS.map(o=>`<div class="opt"><div><b>${o[1]}</b><small>${fm(o[2])}・機嫌-4${o[3]?`・ブラック+${o[3]}`:''}</small></div><button class="tgl ${d.opts[o[0]]?'on':''}" data-o="${o[0]}">${d.opts[o[0]]?ic('check')+'つける':'つけない'}</button></div>`).join('')}
+ <p class="note" style="margin:10px 0">店の収入：仲介手数料${fm(fee)}＋広告料${fm(d.ad*d.rent)}＋オプション${fm(os)}</p>
+ <button class="btn r" data-c="sign" style="width:100%">${ic('paw')}肉球ハンコをもらう</button></div></div>`;
+ shopStage([['ag'],['cu']],['cu',c.say])}
+function sign(){
+ const c=S.cur,d=c.deal,p=prop(d.pid),ops=OPTS.filter(o=>d.opts[o[0]]);
+ mood(c,-4*ops.length);ops.forEach(o=>S.black+=o[3]);
+ if(c.mood<25){c.stage='search';c.deal=null;c.say='なんか高すぎるワン！ やめるワン';openM(`<h2>土壇場でキャンセル</h2><p>オプションを盛りすぎて、${esc(c.name)}が怒ってしまった。</p><button class="btn" data-m="close">物件探しに戻る</button>`);if(spend(c,1))return;render();return}
+ const fee=r1(d.rent*1.1),ad=r1(d.ad*d.rent),os=ops.reduce((a,o)=>a+o[2],0),bonus=Math.min(.25,.05*S.combo),earn=r1((fee+ad+os)*(1+bonus));
+ S.combo++;S.money=r1(S.money+earn);S.t.sales++;S.t.earn=r1(S.t.earn+earn);
+ const okN=c.musts.filter(k=>hasF(p,k)).length/Math.max(1,c.musts.length);
+ const stars=cl(1+Math.round(okN*2)+(c.mood>=80?1:0)+(c.mood>=95?1:0),1,5);
+ S.rep=cl(S.rep+2+stars+(c.vip?6:0),0,100);gainExp(20+(c.vip?20:0));
+ const txt=['二度と来ないワン','まあまあだワン','いい家が見つかったワン','店長、話がわかるワン！','一生ここに住むワン！'][stars-1];addRev(c,stars,txt);
+ const r={n:c.name,b:c.b,p:p.name,rent:d.rent,ll:LLT[p.ll.t].nm,sat:okN-d.hid.length*.2-(p.notice&&!d.disc?.3:0)};S.res.push(r);
+ d.hid.forEach(k=>{const ng=c.ng.includes(k)||(c.honne.t==='n'&&c.honne.k===k);if(R()<(ng?.8:.3))S.claims.push({due:S.day+1,r,kind:'def',k})});
+ if(p.notice&&!d.disc&&R()<.85)S.claims.push({due:S.day+1,r,kind:'notice',k:p.notice});
+ if(d.fake&&c.rec!=='なし'&&R()<.6)S.claims.push({due:S.day+1,r,kind:'rec',k:c.rec});
+ S.tot.deals++;if(p.g==='odd')S.tot.odd++;if(c.vip&&S.day>=7)S.tot.vip++;if(p.ak==='palace')S.tot.palace++;if(p.notice&&d.disc&&!d.fake)S.tot.noticeOk++;if(S.day>=4&&S.day<=6)S.ch2.ours++;
+ const info={g:p.g,cut:d.rent<d.rent0,honest:!d.hid.length&&d.disc&&!d.fake&&!d.caught,stars,opts:ops.length};
+ S.list=S.list.filter(x=>x.id!==p.id);
+ news(`${c.name}（${BREEDS[c.b][0]}）が${p.name}に入居`);
+ c.stage='gone';if(T3.act.cu)T3.act.cu.hop=2;
+ chkGoals(info);
+ openM(`<h2>${ic('key')} 契約成立！ 鍵をお渡ししました</h2><div class="doc card"><h3>賃貸借契約書</h3><table><tr><th>借主</th><td>${esc(c.name)}（${BREEDS[c.b][0]}）</td></tr><tr><th>物件</th><td>${esc(p.name)}</td></tr><tr><th>月額</th><td>${fm(d.rent+d.kanri)}${d.rent<d.rent0?`（交渉で${fm(d.rent0-d.rent)}値下げ）`:''}</td></tr><tr><th>店の収入</th><td>${fm(earn)}${bonus?`（連続成約+${Math.round(bonus*100)}%）`:''}</td></tr><tr><th>口コミ</th><td><span style="color:#e0a800;letter-spacing:2px">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</span><br>「${txt}」</td></tr></table>
+ <svg class="stamp" viewBox="0 0 100 100" aria-label="肉球ハンコ"><circle cx="50" cy="50" r="46" fill="none" stroke="#ff5a3c" stroke-width="5"/><ellipse cx="50" cy="62" rx="18" ry="15" fill="#ff5a3c"/><ellipse cx="28" cy="42" rx="7" ry="9" fill="#ff5a3c"/><ellipse cx="42" cy="30" rx="7" ry="9" fill="#ff5a3c"/><ellipse cx="58" cy="30" rx="7" ry="9" fill="#ff5a3c"/><ellipse cx="72" cy="42" rx="7" ry="9" fill="#ff5a3c"/></svg></div>
+ ${d.hid.length||(p.notice&&!d.disc)||d.fake?`<p style="margin-top:12px;color:var(--ng);font-weight:800">隠したこと：${[...d.hid.map(k=>DEF[k][0]),p.notice&&!d.disc?NOTICE[p.notice]:null,d.fake?'申込書を盛った':null].filter(Boolean).join('、')}。明日クレームが来るかも。</p>`:''}
+ <div class="row" style="margin-top:16px"><button class="btn r" data-m="next">${ic('next')}次のお客さん</button></div>`);
+ render()}
+
+/* ---------- night ---------- */
+function startNight(){
+ S.phase='night';S.cur=null;TR=null;const cs=3+S.staff;S.money=r1(S.money-cs);let def=0;if(S.money<0){def=-S.money;S.debt=r1(S.debt+def);S.money=0}
+ const cat=S.day>=4?rint(0,2)+(S.day>=7?1:0):0;S.rival+=cat;if(S.day>=4&&S.day<=6)S.ch2.cat+=cat;
+ const due=S.claims.filter(x=>x.due<=S.day);S.claims=S.claims.filter(x=>x.due>S.day);
+ const ev=[];
+ if(S.black>=40&&R()<.35)ev.push({k:'tax'});
+ if(S.baitUsed&&R()<.3)ev.push({k:'bait'});
+ const gone=[];S.list=S.list.filter(p=>{if(S.day-p.day>=3&&R()<.4&&p.ak!=='palace'){gone.push(p.name);return false}return true});
+ const dn=S.list.filter(p=>p.ak==='danbo');if(S.weather==='雨'&&dn.length){S.list=S.list.filter(p=>p.ak!=='danbo');ev.push({k:'melt',done:1,res:`雨で段ボールハウスが${dn.length}件溶けた`})}
+ const nw=[];for(let i=0;i<4;i++){const p=mkProp();p.day=S.day+1;S.list.push(p);nw.push(p.name)}
+ S.night={cs,def,cat,claims:due.map(x=>({...x,done:0,res:''})),ev,gone,nw,paper:null};
+ chkGoals();
+ render();renderNight()}
+function paper(){
+ const t=S.t;let h;
+ if(t.ignored)h='「話が違う」入居犬が怒りの告発 わんわん不動産に批判';
+ else if(t.caught)h='内見中のごまかしがバレる 店長「ラジオの音だと思った」';
+ else if(t.stolen)h='猫不動産、また客を横取り 犬業界に衝撃';
+ else if(t.ghosts)h='内見中に幽霊犬が出現 「アオーン」と証言';
+ else if(t.sales>=3)h=`わんわん不動産、1日${t.sales}件の大型成約`;
+ else if(!t.sales)h='わんわん不動産に閑古鳥 店長「明日こそ」';
+ else h=`わんわん不動産、本日${t.sales}件成約`;
+ const a=[`本日の売上は${fm(t.earn)}。借金は残り${fm(S.debt)}、期限まであと${DAYS-S.day}日。`];
+ if(S.day>=4)a.push(`向かいのニャンコ・エステートは本日${S.night.cat}件を成約。ミケ社長は「犬の店は時間の問題にゃ」と語った。`);
+ if(t.vip)a.push('町長の紹介でVIP客が来店し、関係者は色めき立った。');
+ if(t.lies)a.push(`内見や交渉でのウソが${t.lies}回あったとの情報もある。`);
+ if(t.fake)a.push('申込書の年収欄に不自然な修正の跡があったという。');
+ if(t.fast)a.push('重要事項説明が「早すぎて聞き取れなかった」との声。');
+ if(t.bait)a.push('ポータルサイトの格安物件に問い合わせが殺到。「行ったら決まっていた」との声も。');
+ if(S.black>=60)a.push('警察犬がこの店の動向を注視しているという。');
+ a.push(`町の犬口は${S.res.length}匹に。新着物件は${S.night.nw.length}件。${S.night.gone.length?`「${S.night.gone[0]}」ほか${S.night.gone.length}件は他社で決まった。`:''}`);
+ return{h,a}}
+function renderNight(){
+ const N=S.night;if(!N)return;const pend=N.claims.some(x=>!x.done)||N.ev.some(x=>!x.done);
+ let h=`<h2>閉店後</h2><p class="note">${S.day}日目の営業終了。店の家賃と社員犬の給料で${fm(N.cs)}支払った${N.def?`（足りない${fm(N.def)}は借金に）`:''}。</p>`;
+ if(N.claims.length){h+=`<h3>${ic('phone')} クレーム電話</h3>`;N.claims.forEach((x,i)=>{const t=x.kind==='def'?`${esc(x.r.n)}（${esc(x.r.p)}）「${DEF[x.k][0]}なんて聞いてないワン！」`:x.kind==='notice'?`${esc(x.r.n)}（${esc(x.r.p)}）「${NOTICE[x.k]}って本当ワン!? 説明されてないワン！」`:`大家の${esc(x.r.ll)}「入居した${esc(x.r.n)}、${x.k}じゃないか！ 審査はどうなっとる」`;h+=`<div class="call"><p>${t}</p>${x.done?`<span>${esc(x.res)}</span>`:`<div class="row"><button class="btn" data-n="apo-${i}">謝って補償する</button><button class="btn" data-n="ign-${i}">無視する</button><button class="btn k" data-n="gom-${i}">ごまかす</button></div>`}</div>`})}
+ N.ev.forEach((e,i)=>{
+  if(e.k==='melt')h+=`<div class="call"><p>${esc(e.res)}</p></div>`;
+  if(e.k==='tax')h+=`<div class="call"><p>ドーベルマン税務署が来た。「帳簿を見せてもらおうか」</p>${e.done?esc(e.res):`<div class="row"><button class="btn" data-n="tpay-${i}">素直に払う</button><button class="btn k" data-n="tbr-${i}">骨でワイロ（1万）</button></div>`}</div>`;
+  if(e.k==='bait')h+=`<div class="call"><p>宅建協会のシェパードが来た。「おとり物件の広告について話を聞きたい」</p>${e.done?esc(e.res):`<div class="row"><button class="btn" data-n="bpay-${i}">認めて罰金</button><button class="btn k" data-n="bden-${i}">しらを切る</button></div>`}</div>`});
+ if(pend){openM(h+'<p class="note">電話と来客に対応すると新聞が届く。</p>',1);return}
+ if(!N.paper)N.paper=paper();const P=N.paper,ch=chapter();
+ h+=`<div class="paper"><div class="mast"><b>わんわん新聞</b><span>第${S.day}日・天気 ${S.weather}</span></div><h2 class="hl">${esc(P.h)}</h2><div class="cols">${P.a.map(x=>`<p>${esc(x)}</p>`).join('')}<p>口コミ：${S.reviews.slice(0,3).map(r=>`${esc(r.n)}「${esc(r.t)}」${'★'.repeat(r.s)}`).join(' / ')||'まだなし'}</p></div></div>
+ <div class="grid2" style="margin-top:16px">
+ <div class="card box"><h4>${ch.n} ${ch.t}</h4><ul class="goals">${ch.g.map(g=>`<li><span class="ck ${S.gd[g[0]]?'on':''}">${S.gd[g[0]]?ic('check'):''}</span><span>${g[1]}</span><span class="p">${S.gd[g[0]]?'達成':g[3]()}</span></li>`).join('')}</ul></div>
+ <div class="card box"><h4>決算</h4><div class="kv"><span>本日の売上</span><b>${fm(S.t.earn)}</b><span>手持ち</span><b>${fm(S.money)}</b><span>借金</span><b>${fm(S.debt)}</b><span>評判 / ブラック度</span><b>${S.rep} / ${S.black}</b></div><div class="row" style="margin-top:10px"><button class="btn r" data-n="pay10" ${S.money<10||S.debt<=0?'disabled':''}>10万返済</button><button class="btn" data-n="payall" ${S.money<=0||S.debt<=0?'disabled':''}>払えるだけ返済</button></div></div>
+ <div class="card box"><h4>集客</h4><p class="note" style="margin-bottom:8px">新着：${N.nw.map(esc).join('、')}</p><div class="row"><button class="btn b" data-n="ad" ${S.money<2||S.ads>=2?'disabled':''}>ポータル掲載 2万<small>客+1${S.ads?` 済${S.ads}`:''}</small></button><button class="btn k" data-n="bait" ${S.bait?'disabled':''}>おとり物件広告<small>客+2・ブラック+10</small></button></div></div>
+ <div class="card box"><h4>お店</h4><div class="kv"><span>社員犬（給料1万/日・機嫌+4、時間+1）</span><b>${S.staff}/3</b></div><div class="row" style="margin-top:8px"><button class="btn" data-n="hire" ${S.staff>=3?'disabled':''}>社員犬を雇う</button></div></div>
+ <div class="card box"><h4>店長スキル（Lv${S.lvl}・ポイント${S.sp}）</h4><div class="kv"><span>口がうまい（ごまかし・盛り）</span><b>${S.sk.talk}/3</b><span>交渉上手（大家交渉）</span><b>${S.sk.nego}/3</b><span>鼻が利く（しっぽ読み）</span><b>${S.sk.nose}/3</b></div><div class="row" style="margin-top:8px">${[['talk','口がうまい'],['nego','交渉上手'],['nose','鼻が利く']].map(([k,t])=>`<button class="btn" data-n="sk-${k}" ${!S.sp||S.sk[k]>=3?'disabled':''}>${t}+1</button>`).join('')}</div></div>
+ <div class="card box"><h4>町の住人 ${S.res.length}匹・図鑑 ${Object.keys(S.dex).length}/${BREEDS.length}種</h4><div class="town">${S.res.slice(-24).map(r=>dog(r.b,r.sat>=.6?80:r.sat>=.2?50:20,{mini:1})).join('')||'<span class="note">まだ誰も住んでいない</span>'}</div><p class="note" style="margin-top:6px">怒り顔は、欠点を隠して入居させた犬。</p></div></div>
+ <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn" data-n="restart">最初からやり直す</button><button class="btn r" data-n="nextday">${ic('next')}${S.debt<=0?'完済して結末へ':S.day>=DAYS?'最終決算へ':`${S.day+1}日目を始める`}</button></div>`;
+ openM(h,1)}
+function night(cmd){
+ const N=S.night,[k,a]=cmd.split('-'),i=+a;
+ if(k==='apo'){const x=N.claims[i],f=r1(Math.max(1,x.r.rent*.6));S.money=r1(Math.max(0,S.money-f));S.rep=cl(S.rep+2,0,100);S.black=Math.max(0,S.black-3);x.done=1;x.res=`平謝りして${fm(f)}補償した。評判+2`}
+ else if(k==='ign'){const x=N.claims[i];S.rep=cl(S.rep-10,0,100);S.black+=8;S.t.ignored++;x.done=1;x.res='電話を切った。評判-10、ブラック度+8'}
+ else if(k==='gom'){const x=N.claims[i];if(R()<.5+S.sk.talk*.1){S.black+=10;x.res='「それは気のせいです」で押し切った。ブラック度+10'}else{S.rep=cl(S.rep-15,0,100);S.black+=12;S.money=r1(Math.max(0,S.money-3));S.t.ignored++;x.res='ごまかしきれず大炎上。罰金3万、評判-15'}x.done=1}
+ else if(k==='tpay'){const e=N.ev[i],f=r1(Math.min(S.money,4+S.black/20));S.money=r1(S.money-f);S.black=Math.max(0,S.black-10);e.done=1;e.res=`追徴金${fm(f)}を払った。ブラック度-10`}
+ else if(k==='tbr'){const e=N.ev[i];S.money=r1(Math.max(0,S.money-1));if(R()<.5){S.black+=10;e.res='ドーベルマンは骨をくわえて帰っていった。ブラック度+10'}else{S.black+=20;S.money=r1(Math.max(0,S.money-6));e.res='「ワイロとはいい度胸だ」罰金6万、ブラック度+20'}e.done=1}
+ else if(k==='bpay'){const e=N.ev[i];S.money=r1(Math.max(0,S.money-10));S.rep=cl(S.rep-5,0,100);S.baitUsed=0;e.done=1;e.res='罰金10万を払った。評判-5'}
+ else if(k==='bden'){const e=N.ev[i];if(R()<.5){S.black+=8;e.res='「たまたま決まっただけです」で切り抜けた。ブラック度+8'}else{S.money=r1(Math.max(0,S.money-20));S.rep=cl(S.rep-12,0,100);S.black+=10;e.res='証拠を突きつけられた。罰金20万、評判-12'}e.done=1}
+ else if(k==='pay10'){S.money=r1(S.money-10);S.debt=r1(Math.max(0,S.debt-10))}
+ else if(k==='payall'){const v=r1(Math.min(S.money,S.debt));S.money=r1(S.money-v);S.debt=r1(S.debt-v);toast(`${fm(v)}返済した`)}
+ else if(k==='ad'){S.money=r1(S.money-2);S.ads++}
+ else if(k==='bait'){S.bait=1;S.baitUsed=1;S.black+=10;toast('格安すぎる物件の広告を出した')}
+ else if(k==='hire'){S.staff++;toast('柴の新人が入社した')}
+ else if(k==='sk'){S.sp--;S.sk[a]++}
+ else if(k==='restart'){openM(`<h2>最初からやり直す？</h2><p>今の店の記録は消える。</p><div class="row"><button class="btn r" data-m="reset">やり直す</button><button class="btn" data-m="backnight">戻る</button></div>`);return}
+ else if(k==='nextday'){if(S.black>=100){endGame('arrest');return}if(S.debt<=0){endGame('paid');return}if(S.day>=DAYS){endGame('broke');return}S.day++;startDay();return}
+ chkGoals();
+ if(S.black>=100){endGame('arrest');return}
+ render();renderNight()}
+function endGame(k){
+ let t,h,b;const win=S.tot.deals>S.rival;
+ if(k==='sold'){t='猫の手先エンド';h='わんわん不動産、猫に買収される';b='ハンコひとつで借金は消えた。翌朝から看板は「ニャンコ・エステート 2号店」。店長は猫の下で、今日も犬に物件を紹介している。'}
+ else if(k==='arrest'){t='逮捕エンド';h='悪徳不動産の店長、ついに逮捕';b='欠点をごまかし、申込書を盛り、告知事項は咳でかき消した。ドーベルマン刑事に、肉球ハンコならぬ手錠をかけられた。ミケ社長は「計画通りにゃ」とほほえんだ。'}
+ else if(k==='broke'){t='倒産エンド';h='わんわん不動産、倒産';b=`期限の${DAYS}日を過ぎても借金が${fm(S.debt)}残った。店の看板は猫不動産に買い取られた。ハチ爺は「よくがんばった」とだけ言った。`}
+ else if(S.black<30){t='善人エンド';h='町いちばんの不動産屋、借金を完済';b=`欠点も告知事項も正直に話し、犬の本音に寄り添い続けた。${win?'向かいの猫不動産は、ひっそりと看板を下ろした。':'猫不動産とは、今日も向かい合わせで競っている。'}ハチ爺は店の奥で、うれしそうにしっぽを振っている。`}
+ else if(S.black<60){t='ふつうエンド';h='わんわん不動産、なんとか完済';b=`きれいごとだけでは済まなかったが、店は残った。${win?'猫不動産は「次は負けないにゃ」と言い残して引っ越した。':'向かいの猫とは、今もにらみ合いが続いている。'}`}
+ else{t='悪徳王エンド';h='黒い完済 町を牛耳る不動産王';b='借金は返した。そのかわり、町のあちこちで「話が違う」と吠える声が聞こえる。猫のミケ社長でさえ「あいつはヤバいにゃ」と震えている。'}
+ S.end={t,h,b,day:S.day,res:S.res.length,rep:S.rep,black:S.black,share:`${S.tot.deals}対${S.rival}`};S.phase='end';save();showEnd()}
+function showEnd(){const E=S.end;openM(`<div class="paper"><div class="mast"><b>わんわん新聞 号外</b><span>${E.t}</span></div><h2 class="hl">${esc(E.h)}</h2><div class="cols"><p>${esc(E.b)}</p><p>営業日数${E.day}日、入居させた犬${E.res}匹、評判${E.rep}、ブラック度${E.black}、猫不動産との契約数${E.share||''}。</p></div></div><div class="row" style="margin-top:16px"><button class="btn r" data-m="reset">${ic('paw')}もう一度開店する</button></div>`,1)}
+function help(first){openM(`<h2>わんわん不動産</h2><p>つぶれかけの不動産屋を継いだ新店長。${DAYS}日以内に、骨ローンの借金${DEBT}万を返そう。向かいには、町を乗っ取ろうとする猫の不動産屋も…。</p><ol class="howto"><li><b>ストーリー</b>：毎朝ミーティングがあり、章ごとの目標が左に出る。今日のミッションを達成するとボーナス。</li><li><b>ヒアリング</b>：店のカウンターで希望を聞く。しっぽを読むと本音がわかる。</li><li><b>物件探し</b>：絞り込んで選ぶと3Dで外観が見られる。</li><li><b>内見</b>：3Dで家を案内。良いところはアピール、欠点は正直に言うか、ごまかすか。</li><li><b>大家交渉・審査・重説・契約</b>：大家が店に来て交渉。悪いこともできるが、隠したことは翌日クレームになる。</li></ol><p>ブラック度が100になると逮捕。</p><p class="note">データはこのブラウザに保存される。</p><button class="btn r" data-m="close">${ic('paw')}${first?'開店する':'閉じる'}</button>`)}
+
+/* ---------- modal / events ---------- */
+function openM(h,wide){$('#mod').className='mod'+(wide?' wide':'');$('#mod').innerHTML=h;$('#ov').hidden=false;$('#mod').scrollTop=0}
+function closeM(){$('#ov').hidden=true}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1)return s}catch(e){}return null}
+document.addEventListener('click',e=>{
+ const tr=e.target.closest('#tour');const t=e.target.closest('button');
+ if(!t){if(tr&&TR)tourTap();return}
+ if(t.disabled)return;const D=t.dataset;
+ if(t.id==='help'){help(0);return}
+ if(D.cut){cutCmd(D.cut);return}
+ if(D.a){hearAct(D.a);return}
+ if(D.f){S.f.must=S.f.must?0:1;renderWork();save();return}
+ if(D.sel!=null){S.sel=+D.sel||null;renderWork();const s=document.getElementById('stg');if(S.sel&&s)s.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ if(D.tour){tourStart(+D.tour);return}
+ if(D.t){tourCmd(D.t);return}
+ if(D.g){nego(D.g);return}
+ if(D.s){screen(D.s);return}
+ if(D.j){jus(D.j);return}
+ if(D.o){const d=S.cur.deal;d.opts[D.o]=!d.opts[D.o];renderWork();return}
+ if(D.c){sign();return}
+ if(D.n){night(D.n);return}
+ const m=D.m;
+ if(m==='close'){closeM();if(S.cur&&S.cur.stage==='tour'&&TR)renderSide();else render()}
+ else if(m==='next')nextCust();
+ else if(m==='backnight')renderNight();
+ else if(m==='reset'){closeM();newGame();help(1)}});
+document.addEventListener('change',e=>{
+ const id=e.target.id;if(!S||!S.cur)return;
+ if(id==='fArea')S.f.area=e.target.value;else if(id==='fLay')S.f.lay=e.target.value;else if(id==='fSort')S.f.sort=e.target.value;else if(id==='fMax'){const v=+e.target.value;S.f.max=v>=150?0:v}else return;
+ renderWork();save()});
+document.addEventListener('input',e=>{if(e.target.id==='fMax'){const v=+e.target.value,o=document.getElementById('fMaxV');if(o)o.textContent=v>=150?'なし':fm(v)}});
+const start=d=>{
+ S=(d&&d.v===1&&d.tot&&d)||load();
+ if(!S){newGame();help(1);return}
+ if(S.cur&&S.cur.stage==='tour'){S.cur.stage='search';S.cur.tv=null}
+ render();
+ if(S.phase==='end'&&S.end)showEnd();else if(S.phase==='night')renderNight()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body></html>
