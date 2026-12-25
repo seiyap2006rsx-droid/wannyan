@@ -307,6 +307,151 @@ h4.grp small{font-family:var(--sans);font-size:11px;color:var(--dim);letter-spac
 .paper .fire{margin-top:0;white-space:nowrap}
 
 #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#120d0a;color:var(--dim);font-size:14px;z-index:50;transition:opacity .6s}
+
+/* --- 新聞の種類ごとの見た目 --- */
+.paper .pgrid{grid-template-columns:1fr 1fr}
+.paper .pgrid .pbox.ed,.paper .pgrid .pbox.koma{grid-column:1/-1}
+.paper .pbox.small{font-size:11.5px}
+.paper .lt.sr{font-weight:700;letter-spacing:.06em}.paper .lt.sr small{display:block;font-weight:400;font-size:10px;letter-spacing:0;opacity:.7}
+.paper .lt.idx{display:flex;justify-content:space-between;gap:6px}.paper .lt.idx b{margin-left:auto}
+.paper .up{color:#b42318}.paper .dn{color:#1f5fa8}
+.paper.st-tab{background:#fff8e1}
+.paper.st-tab .np h3{color:#d1001f;font-family:var(--sans);font-style:italic;letter-spacing:.05em}
+.paper.st-tab .midashi{font-family:var(--sans);font-size:34px;color:#fff;background:#d1001f;padding:6px 10px;transform:rotate(-1deg);line-height:1.2}
+.paper.st-tab .komi{border-left-color:#d1001f;color:#d1001f;font-family:var(--sans)}
+.paper.st-tab .pbox h4{background:#d1001f}
+.paper.st-tab .honbun{columns:1;font-family:var(--sans);font-weight:600}
+.paper.st-kid{background:#fffdf4;font-family:var(--sans)}
+.paper.st-kid .np h3{color:#2b7a3f;letter-spacing:.08em;font-size:22px}
+.paper.st-kid .midashi{color:#2b7a3f;font-size:26px}
+.paper.st-kid .honbun{columns:1;font-size:15px;line-height:2.1}
+.paper.st-kid .pbox{border:2px solid #2b7a3f;border-radius:12px}.paper.st-kid .pbox h4{background:#2b7a3f;border-radius:8px}
+.paper.st-kid .komi{border-left-color:#f2a23a}
+.paper.st-pro{background:#f4f4f0}
+.paper.st-pro .np h3{font-size:20px;letter-spacing:.06em}
+.paper.st-pro .midashi{font-size:22px;border-top:2px solid #141210;border-bottom:1px solid #141210;padding:6px 0}
+.paper.st-pro .honbun{font-size:12.5px;line-height:1.75}
+.paper.st-pro .pbox h4{background:#3a4a6a}
+.paper.st-gai{background:#f3ede0}
+.paper.st-gai .np h3{font-family:'Times New Roman',var(--mincho);font-size:19px;letter-spacing:.02em}
+.paper.st-gai .midashi{font-style:italic;font-size:26px}
+.paper.st-gai .honbun{columns:1}
+.paper.st-gos{background:#1c1416;color:#f3e6e8}
+.paper.st-gos .np{border-bottom-color:#e5457a}.paper.st-gos .np2{border-bottom-color:#e5457a}
+.paper.st-gos .np h3{color:#e5457a;font-family:var(--sans)}
+.paper.st-gos .midashi{color:#ffd400;font-family:var(--sans);font-size:30px;text-shadow:2px 2px 0 #e5457a}
+.paper.st-gos .komi{border-left-color:#e5457a}
+.paper.st-gos .pbox{border-color:#e5457a}.paper.st-gos .pbox h4{background:#e5457a;color:#fff}
+.paper.st-gos .ad{border-color:#e5457a}.paper.st-gos .ad small{border-color:#e5457a}
+.paper.st-gos .poll .pb{background:#3a2a2e;border-color:#e5457a}.paper.st-gos .poll .pb i{background:#e5457a}
+.paper.st-gos .lt{border-top-color:#6a4a52}
+.paper.st-loc{background:#f1f6ec}
+.paper.st-loc .np h3{color:#3b6b2a;font-size:22px}
+.paper.st-loc .midashi{color:#24421a}
+.paper.st-loc .pbox h4{background:#3b6b2a}
+@media (max-width:380px){.paper .pgrid{grid-template-columns:1fr}}
+
+/* --- 暴れるパネル --- */
+.chaosBtn{background:linear-gradient(135deg,#b42318,#e0572a)!important;color:#fff!important;border-color:#ff8a5a!important;font-weight:800}
+#overlay .chaos{position:absolute;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));max-height:78vh;overflow:auto;background:rgba(20,14,11,.96);border:1px solid #e0572a;border-radius:16px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.7);font-family:var(--sans)}
+.chaos .chhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#ffb38a;font-size:16px}
+.chaos .chlab{font-size:12px;color:var(--dim,#bba);margin:10px 0 5px}
+.chaos .chrow{display:flex;gap:6px;flex-wrap:wrap}
+.chaos .chgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chaos .chx{flex:1;min-width:90px;padding:10px 8px;border-radius:10px;border:1px solid #5a4636;background:#2a1f18;color:#f3e6d6;font-size:13px;font-weight:700;text-align:center;line-height:1.35}
+.chaos .chx.red{background:#5a1410;border-color:#e0572a;color:#ffd6c8}
+.chaos .chx.sm{flex:none;min-width:0;padding:5px 10px;font-size:12px}
+.chaos .chx.dis{opacity:.55;margin-top:10px;text-align:left}.chaos .chx.dis small{display:block;font-weight:400;font-size:11px}
+.chaos .chnote{font-size:11px;color:#a99;margin-top:8px;text-align:center}
+.chainbox div{font-size:13px;padding:2px 0}.chainbox b{display:block;margin-bottom:4px;color:var(--gold2)}
+
+/* =========================================================
+   法廷バトル風UI（ブラッシュアップ）
+   ========================================================= */
+:root{--aa1:#0d1b3d;--aa2:#1a2f66;--aaw:#f4f6ff;--aar:#d8262b;--aab:#2f6be0}
+#dialog{left:6px;right:6px;bottom:calc(8px + var(--sb));min-height:128px;padding:26px 18px 16px;border-radius:6px;
+  background:linear-gradient(180deg,rgba(14,24,56,.93),rgba(6,12,30,.96));border:3px solid var(--aaw);
+  box-shadow:0 0 0 3px rgba(8,14,34,.9),0 0 0 5px rgba(244,246,255,.25),0 12px 30px rgba(0,0,0,.6)}
+#dialog::before{inset:4px;border:1px solid rgba(160,190,255,.25);border-radius:3px}
+#dialog::after{content:"";position:absolute;left:0;right:0;top:0;height:40%;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent);pointer-events:none}
+#name{left:10px;top:-19px;padding:4px 18px 5px 14px;border-radius:4px 14px 0 0;font-family:var(--sans);font-weight:900;font-size:15px;letter-spacing:.04em;
+  background:linear-gradient(180deg,#3d5fb8,#1f3a85);border:2px solid var(--aaw);border-bottom:none;color:#fff!important;text-shadow:0 1px 0 #000;box-shadow:none}
+#name[data-r=pros]{background:linear-gradient(180deg,#d8414a,#8e1a20)}
+#name[data-r=def]{background:linear-gradient(180deg,#3b7cf0,#1a4ab0)}
+#name[data-r=judge]{background:linear-gradient(180deg,#6b5a8e,#35284f)}
+#name[data-r=wit]{background:linear-gradient(180deg,#2fa877,#156a48)}
+#name[data-r=defn]{background:linear-gradient(180deg,#f08a2a,#a8520f)}
+#name[data-r=gal],#name[data-r=clerk]{background:linear-gradient(180deg,#7a7f8e,#454a58)}
+#name[data-r=dog]{background:linear-gradient(180deg,#e0a050,#9a5a1a)}
+#name[data-r=jur]{background:linear-gradient(180deg,#c9a23a,#7a5a14)}
+#text{font-family:var(--sans);font-weight:600;font-size:16.5px;color:#fff;letter-spacing:.02em}
+#text.narr{color:#9fd0ff;font-style:normal}
+#dialog[data-r=narr]{background:linear-gradient(180deg,rgba(10,14,24,.9),rgba(4,6,12,.95))}
+#next{color:#fff;font-size:16px;right:14px;bottom:6px}
+#choices{left:16px;right:16px;bottom:calc(152px + var(--sb));gap:8px;max-height:52vh;overflow:auto;padding:2px}
+.ch{text-align:center;padding:11px 16px;border-radius:4px;font-family:var(--sans);font-size:14.5px;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,#3a4f8a 0%,#22346a 48%,#1a2a58 52%,#24386f 100%);border:2px solid #e8ecff;
+  box-shadow:0 0 0 2px #0b1430,0 5px 12px rgba(0,0,0,.45);text-shadow:0 1px 0 #000}
+.ch::before{content:"";left:8px;width:8px;height:8px;border-radius:50%;background:#ffd24a;box-shadow:0 0 6px #ffd24a;color:transparent}
+.ch:active{transform:scale(.97);box-shadow:0 0 0 2px #0b1430}
+.ch:hover{filter:brightness(1.15)}
+.ch.act{background:linear-gradient(180deg,#6a4a2a 0%,#4a3018 48%,#3c2612 52%,#523519 100%)}
+.ch.act::before{content:"";background:#9fd0ff;box-shadow:0 0 6px #9fd0ff}
+.ch.hot{background:linear-gradient(180deg,#b0303a,#7a1018);border-color:#ffd0d0}
+.ch.hot::before{content:"";background:#fff}
+#hud{border-radius:6px;background:linear-gradient(180deg,rgba(14,24,56,.88),rgba(6,12,30,.9));border:2px solid rgba(244,246,255,.8);box-shadow:0 0 0 2px rgba(8,14,34,.9)}
+#phase{font-family:var(--sans);font-weight:900;color:#fff}
+#timer{color:#ffe27a;text-shadow:0 0 10px rgba(255,210,80,.5)}
+.gbar{height:8px!important;border-radius:2px!important;background:#06102a!important;border:1px solid rgba(255,255,255,.5)}
+#card .ttl{font-family:var(--sans);font-weight:900;letter-spacing:.18em;background:linear-gradient(90deg,transparent,rgba(13,27,61,.9),transparent);border-color:#fff}
+#card .no{color:#9fd0ff}
+/* 叫びのふきだし */
+#flash .burst{position:relative;padding:34px 40px;animation:slam .5s cubic-bezier(.2,1.6,.3,1) both;transform:rotate(-6deg)}
+#flash .burst::before{content:"";position:absolute;inset:0;background:#fff;filter:drop-shadow(0 0 0 #000);
+  clip-path:polygon(50% 0,58% 16%,72% 4%,73% 22%,92% 14%,85% 32%,100% 38%,86% 50%,100% 64%,84% 68%,92% 88%,72% 80%,66% 100%,55% 84%,44% 100%,36% 82%,18% 94%,22% 74%,0 70%,14% 56%,2% 40%,18% 34%,8% 14%,28% 20%,30% 2%,42% 16%);
+  box-shadow:none;outline:6px solid transparent}
+#flash .burst::after{content:"";position:absolute;inset:-8px;z-index:-1;background:#c01818;
+  clip-path:polygon(50% 0,58% 16%,72% 4%,73% 22%,92% 14%,85% 32%,100% 38%,86% 50%,100% 64%,84% 68%,92% 88%,72% 80%,66% 100%,55% 84%,44% 100%,36% 82%,18% 94%,22% 74%,0 70%,14% 56%,2% 40%,18% 34%,8% 14%,28% 20%,30% 2%,42% 16%)}
+#flash .burst.blue::after{background:#1a4ab0}#flash .burst.gold::after{background:#b07a10}
+#flash .burst span{position:relative;display:block;animation:none;transform:none;font-family:var(--sans);font-size:50px;font-weight:900;color:#d8262b;-webkit-text-stroke:2px #5a0000;text-shadow:3px 3px 0 #5a0000;padding:0;white-space:nowrap}
+#flash .burst span.blue{color:#1f5fd8;-webkit-text-stroke-color:#081a50;text-shadow:3px 3px 0 #081a50}
+#flash .burst span.gold{color:#e0a010;-webkit-text-stroke-color:#4a2a00;text-shadow:3px 3px 0 #4a2a00}
+@keyframes slam{from{transform:scale(2.6) rotate(-6deg);opacity:0}to{transform:scale(1) rotate(-6deg);opacity:1}}
+#verdict .res{font-family:var(--sans);border:4px solid #fff;background:linear-gradient(180deg,rgba(14,24,56,.92),rgba(6,12,30,.95));box-shadow:0 0 0 3px #0b1430,0 0 40px rgba(80,140,255,.5)}
+/* 暴れるボタン */
+.chaosFab{position:absolute;right:12px;bottom:calc(152px + var(--sb));z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff8a5a,#c01818 70%);border:3px solid #fff;box-shadow:0 0 0 3px #5a0a0a,0 6px 16px rgba(0,0,0,.5);color:#fff;animation:fabPulse 1.6s ease-in-out infinite}
+.chaosFab.on{display:flex}
+.chaosFab span{font-size:22px;line-height:1}.chaosFab b{font-size:11px;font-weight:900;letter-spacing:.05em}
+@keyframes fabPulse{50%{box-shadow:0 0 0 3px #5a0a0a,0 0 22px 6px rgba(255,90,60,.6)}}
+body .chaosFab.on ~ #choices{right:84px}
+#choices:not(.hide){padding-right:66px}
+#overlay .chaos{border-radius:8px;border:3px solid #fff;background:linear-gradient(180deg,rgba(14,24,56,.98),rgba(6,12,30,.98));box-shadow:0 0 0 3px #0b1430,0 20px 50px rgba(0,0,0,.7);padding:12px 12px 14px}
+.chaos .chhead b{color:#fff;font-size:17px}.chaos .chhead small{font-size:11px;color:#9fb4e0;font-weight:400}
+.chtabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:4px 0 10px}
+.chtabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border-radius:4px;background:#14244e;border:1.5px solid #3a5290;color:#c8d6f8;font-size:10.5px;font-weight:800}
+.chtabs button span{font-size:18px}
+.chtabs button.on{background:linear-gradient(180deg,#ffd24a,#d89a10);border-color:#fff;color:#1a1000}
+.chlist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.chaos .chx{background:linear-gradient(180deg,#2a3f7a,#18285a);border:1.5px solid #8ea4e0;color:#fff;border-radius:4px}
+.chaos .chx.item,.chaos .chx.big{display:block;text-align:left;padding:9px 12px;position:relative}
+.chaos .chx.item b,.chaos .chx.big b{display:block;font-size:14px}.chaos .chx.item small,.chaos .chx.big small{display:block;font-size:11px;font-weight:400;color:#b8c8f0;margin-top:2px}
+.chaos .chx.big{margin-bottom:6px;background:linear-gradient(180deg,#4a5a8a,#283a6a)}
+.chaos .bd{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.chaos .bd i{font-style:normal;font-size:10px;font-weight:800;padding:1px 5px;border-radius:3px;background:#5a1a20;color:#ffc8c8}
+.chaos .bd i.g{background:#14502e;color:#b8f0cc}.chaos .bd i.r{background:#5a1a20;color:#ffc8c8}
+.chaos .chx.red{background:linear-gradient(180deg,#c0262c,#7a1014);border-color:#ffd0d0;font-size:14px}
+.chwarn{padding:8px 10px;border-radius:4px;background:rgba(192,24,24,.18);border:1.5px solid #c01818;color:#fff;font-weight:900;font-size:14px;margin-bottom:6px}
+.chwarn small{display:block;font-weight:400;font-size:11px;color:#ffc8c8}
+.chaos .chlab{color:#9fb4e0}
+
+#overlay:not(.hide) ~ .chaosFab{display:none!important}
+.chaos .chx.big{width:100%}
+.chaos .chhead small{display:block;margin-top:2px}
+
+body.alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:rgba(255,20,20,.0);animation:alarmP .5s steps(2) infinite}
+@keyframes alarmP{0%{background:rgba(255,20,20,.28)}100%{background:rgba(255,20,20,0)}}
+body.camflash::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:rgba(255,255,255,.85)}
 </style>
 </head>
 <body>
@@ -1355,6 +1500,7 @@ function headWorld(a,out=new THREE.Vector3()){ return a.rig.head.getWorldPositio
 const _hv=new THREE.Vector3(), _tv=new THREE.Vector3();
 function animateActor(a,t,dt){
   const R=a.rig, D=R.dims, s=Math.sin;
+  if(a.dead){ a.deadK=Math.min(1,(a.deadK||0)+dt*2.5); a.walk=null; a.sit=false; a.talking=false; a.g.rotation.order='YXZ'; a.g.rotation.z=Math.PI/2*0.97*(a.deadK*a.deadK); animateHuman(R,'idle',0); applyRig(R,1-Math.exp(-dt*10)); R.face.mat.map=R.face.closed; return; }
   // 歩き
   if(a.walk){ const w=a.walk; const k=clamp((t-w.t0)/w.dur,0,1); const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
     a.g.position.lerpVectors(w.from,w.to,e);
@@ -1528,6 +1674,122 @@ function makeStars(){
 }
 
 
+
+/* =========================================================
+   物の演出（投げる・飛ぶ・散らばる）と、その後も残る見た目
+   ========================================================= */
+const FXG=new THREE.Group(); scene.add(FXG);
+const FX_T=[];               // 動いている演出
+let FX_ATT=[];               // 人にくっつけた物（クリームなど）
+function updateFx(dt,t){
+  for(let i=FX_T.length-1;i>=0;i--){ const f=FX_T[i]; f.t+=dt; const done=f.step(Math.min(1,f.t/f.dur),dt,f); if(done||f.t>=f.dur){ if(f.end) f.end(); FX_T.splice(i,1); if(f.res) f.res(); } }
+}
+function fxRun(dur,step,end){ return new Promise(res=>FX_T.push({t:0,dur,step,end,res})); }
+function clearFx(){
+  for(const c of [...FXG.children]){ FXG.remove(c); disposeTree(c); }
+  for(const o of FX_ATT){ if(o.parent) o.parent.remove(o); disposeTree(o); } FX_ATT=[];
+  FX_T.length=0;
+  if(DOG&&DOG.home0){ DOG.g.position.copy(DOG.home0); DOG.g.rotation.y=Math.PI; }
+  renderer.toneMappingExposure=0.98; document.body.classList.remove('alarm');
+}
+const fm=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:0.55,...o});
+const fsph=(r,c,o)=>new THREE.Mesh(new THREE.SphereGeometry(r,14,10),fm(c,o));
+const fbox=(x,y,z,c,o)=>new THREE.Mesh(new THREE.BoxGeometry(x,y,z),fm(c,o));
+const fcyl=(a,b,h,c,o)=>new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,20),fm(c,o));
+function actorOf(sp){ if(!sp) return null; if(sp==='あなた') return player(); return actorFor(sp); }
+function chest(a){ const p=headWorld(a,new THREE.Vector3()); p.y-=a.rig.dims.R*1.4; return p; }
+function feet(a,fwd=0.45,side=0){ const ry=a.g.rotation.y; return a.g.position.clone().add(V3(Math.sin(ry)*fwd+Math.cos(ry)*side,0.02,Math.cos(ry)*fwd-Math.sin(ry)*side)); }
+function dogPos(){ return DOG?DOG.g.position.clone():V3(0,0,3.6); }
+function camBetween(a,b,speed=5){ const m=a.clone().lerp(b,0.5); const d=a.distanceTo(b); const p=m.clone().add(V3(0,Math.max(1.4,d*0.4),Math.max(2.6,d*0.75))); camCut(p,m); }
+
+/* 物を投げる（放物線） */
+async function fxThrow(mesh,from,to,{dur=0.95,arc=0.8,spin=8,cam=true}={}){
+  FXG.add(mesh); mesh.position.copy(from);
+  if(cam) camBetween(from,to,6);
+  SFX.blip(700);
+  await fxRun(dur,k=>{ mesh.position.lerpVectors(from,to,k); mesh.position.y+=Math.sin(k*Math.PI)*arc; mesh.rotation.x+=spin*0.016; mesh.rotation.z+=spin*0.011; });
+  return mesh;
+}
+/* 床に落とす */
+async function fxDrop(mesh,toY=0.03,dur=0.35){
+  const y0=mesh.position.y; const x=mesh.position.x, z=mesh.position.z;
+  await fxRun(dur,k=>{ mesh.position.set(x+k*0.15,y0+(toY-y0)*k*k,z); });
+  mesh.rotation.set(0,Math.random()*6,0); mesh.position.y=toY;
+}
+function attachHead(a,obj,x,y,z){ const R=a.rig.dims.R; obj.position.set(x*R,y*R,z*R); a.rig.head.add(obj); FX_ATT.push(obj); return obj; }
+function hit(a,motion='surprise'){ if(!a) return; a.motion=motion; a.motionUntil=clock.elapsedTime+1.4; SFX.shock(); react(GALLERY,'surprise',1.2); }
+
+/* ---------- 物の部品 ---------- */
+function mkPie(){ const g=new THREE.Group(); const tin=fcyl(0.13,0.1,0.05,'#c9c3b8',{metalness:0.6,roughness:0.3}); g.add(tin); const c=fsph(0.12,'#fffaf0'); c.scale.y=0.45; c.position.y=0.03; g.add(c); const s=fsph(0.03,'#d8202a'); s.position.y=0.08; g.add(s); return g; }
+function mkCream(R){ const g=new THREE.Group(); for(let i=0;i<9;i++){ const b=fsph(R*(0.22+Math.random()*0.16),'#fffaf2',{roughness:0.35}); b.scale.z=0.55; b.position.set((Math.random()-0.5)*R*1.1,(Math.random()-0.45)*R*0.9,0); g.add(b); } const s=fsph(R*0.1,'#d8202a'); s.position.set(R*0.1,R*0.2,R*0.12); g.add(s); return g; }
+function mkEraser(){ const g=new THREE.Group(); const a=fbox(0.07,0.03,0.035,'#f4f4f0'); g.add(a); const b=fbox(0.045,0.032,0.037,'#3a6ad8'); b.position.x=-0.015; g.add(b); return g; }
+function mkPlane(txt){ const g=new THREE.Group(); const m=fm('#ffffff',{side:THREE.DoubleSide});
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0.18, -0.09,0,-0.1, 0,-0.03,-0.08,  0,0,0.18, 0.09,0,-0.1, 0,-0.03,-0.08],3)); geo.computeVertexNormals();
+  g.add(new THREE.Mesh(geo,m)); if(txt){ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(128,64,(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#c01818';c.font='bold 40px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,w/2,h/2);})})); sp.scale.set(0.16,0.08,1); sp.position.y=0.09; g.add(sp); } return g; }
+function mkBowl(){ const g=new THREE.Group(); const b=fcyl(0.075,0.05,0.06,'#7a1a14'); g.add(b); const r=fcyl(0.07,0.07,0.012,'#e8b04a'); r.position.y=0.03; g.add(r); const l=fsph(0.03,'#f5e06a'); l.scale.y=0.4; l.position.y=0.04; g.add(l); return g; }
+function mkPizza(){ const g=new THREE.Group(); const bx=fbox(0.42,0.05,0.42,'#d9b98a'); g.add(bx); const lid=fbox(0.42,0.01,0.42,'#e8cfa4'); lid.position.set(0,0.21,-0.2); lid.rotation.x=-1.3; g.add(lid); const p=fcyl(0.18,0.18,0.012,'#e8a040'); p.position.y=0.032; g.add(p);
+  for(let i=0;i<7;i++){ const s=fcyl(0.025,0.025,0.006,'#b82018'); s.position.set(Math.cos(i)*0.1,0.04,Math.sin(i*1.7)*0.1); g.add(s); } return g; }
+function mkCushion(){ const g=fsph(0.16,'#ff7ab0',{roughness:0.4}); g.scale.set(1,0.28,1); const n=fcyl(0.025,0.035,0.08,'#ff7ab0'); n.rotation.z=Math.PI/2; n.position.x=0.17; const G=new THREE.Group(); G.add(g); G.add(n); return G; }
+function mkToyHammer(){ const g=new THREE.Group(); const h=fcyl(0.07,0.07,0.2,'#e8302a'); h.rotation.z=Math.PI/2; g.add(h); for(const s of [-1,1]){ const c=fcyl(0.072,0.072,0.03,'#ffd84a'); c.rotation.z=Math.PI/2; c.position.x=s*0.1; g.add(c); } const st=fcyl(0.02,0.02,0.3,'#ffd84a'); st.position.y=-0.15; g.add(st); return g; }
+function mkGavel(){ const g=new THREE.Group(); const h=fcyl(0.045,0.045,0.16,'#5a3418'); h.rotation.z=Math.PI/2; g.add(h); const st=fcyl(0.014,0.014,0.24,'#7a4a24'); st.position.y=-0.12; g.add(st); return g; }
+function mkMustache(R){ const g=new THREE.Group(); for(const s of [-1,1]){ const m=fsph(R*0.2,'#2a1a12'); m.scale.set(1.3,0.45,0.5); m.position.set(s*R*0.2,0,0); m.rotation.z=s*0.25; g.add(m); } return g; }
+function mkGlasses(R){ const g=new THREE.Group(); const m=fm('#111'); for(const s of [-1,1]){ const r=new THREE.Mesh(new THREE.TorusGeometry(R*0.2,R*0.035,8,20),m); r.position.x=s*R*0.3; g.add(r); } const b=fbox(R*0.2,R*0.04,R*0.04,'#111'); g.add(b); return g; }
+function mkConfettiPiece(){ const c=['#ff5a5a','#ffd84a','#5ab0ff','#6ad88a','#ff8ad0','#ffffff'][Math.floor(Math.random()*6)]; const m=new THREE.Mesh(new THREE.PlaneGeometry(0.05,0.035),fm(c,{side:THREE.DoubleSide})); return m; }
+
+/* ---------- 演出の本体 ---------- */
+const FX={
+  async pie(o){ const me=player(), to=actorOf(o.to); if(!to) return; const pie=mkPie(); await fxThrow(pie,chest(me),headWorld(to,new THREE.Vector3()).add(V3(0,0,0)),{dur:0.95,arc:0.7,spin:4}); SFX.shock();
+    FXG.remove(pie); attachHead(to,mkCream(to.rig.dims.R),0,-0.05,0.86); const tin=fcyl(0.13,0.1,0.05,'#c9c3b8',{metalness:0.6,roughness:0.3}); tin.position.copy(feet(to,0.35)); tin.position.y=0.03; FXG.add(tin); hit(to); camActor(to,7); },
+  async eraser(o){ const me=player(); const to=o.to==='dog'?null:actorOf(o.to); const e=mkEraser(); const target=to?headWorld(to,new THREE.Vector3()):dogPos().add(V3(0,0.25,0));
+    await fxThrow(e,chest(me),target,{dur:0.8,arc:0.6,spin:14}); if(to) hit(to); else if(DOG){ DOG.motion='bark'; DOG.until=clock.elapsedTime+1.5; SFX.bark(); }
+    await fxDrop(e,0.02); if(o.to==='dog'&&DOG){ e.position.copy(feet(me,0.5)); e.position.y=0.02; } },
+  async water(o){ const me=player(), to=actorOf(o.to||'検察官'); const from=chest(me), dst=headWorld(to,new THREE.Vector3());
+    camBetween(from,dst,6); const drops=[];
+    for(let i=0;i<22;i++){ const d=fsph(0.025,'#7ac8ff',{transparent:true,opacity:0.85,roughness:0.1}); FXG.add(d); drops.push(d); d.position.copy(from); }
+    SFX.blip(900);
+    await fxRun(0.9,k=>{ drops.forEach((d,i)=>{ const kk=clamp(k*1.6-i*0.03,0,1); d.position.lerpVectors(from,dst,kk); d.position.y+=Math.sin(kk*Math.PI)*0.35; d.visible=kk>0&&kk<1; }); });
+    drops.forEach(d=>{ FXG.remove(d); disposeTree(d); }); hit(to);
+    const R=to.rig.dims.R; for(let i=0;i<6;i++){ const d=fsph(R*0.07,'#8ad0ff',{transparent:true,opacity:0.8,roughness:0.05}); d.scale.y=1.4; attachHead(to,d,(Math.random()-0.5)*1.4,(Math.random()-0.2)*1.1,0.92); }
+    const pd=new THREE.Mesh(new THREE.CircleGeometry(0.35,24),fm('#6ab8f0',{transparent:true,opacity:0.55,roughness:0.05,metalness:0.2})); pd.rotation.x=-Math.PI/2; pd.position.copy(feet(to,0.25)); pd.position.y=0.012; FXG.add(pd); camActor(to,7); },
+  async plane(o){ const me=player(); const pl=mkPlane(o.txt); let dst, stick=null;
+    if(o.to==='back'){ dst=chest(me); } else { const t=actorOf(o.to); stick=o.stick?t:null; dst=t?headWorld(t,new THREE.Vector3()).add(V3(0,t.rig.dims.R*0.9,0)):V3(0,1,-2); }
+    pl.scale.setScalar(1.8); FXG.add(pl); pl.position.copy(chest(me)); const from=pl.position.clone(); camWide('floor',3);
+    await fxRun(o.to==='back'?2.2:1.3,k=>{ if(o.to==='back'){ const a=k*Math.PI*2; pl.position.set(from.x+Math.sin(a)*2.2*(1-k*0.2),from.y+0.9*Math.sin(k*Math.PI),from.z+(1-Math.cos(a))*1.6); pl.rotation.y=a+Math.PI/2; }
+      else { pl.position.lerpVectors(from,dst,k); pl.position.y+=Math.sin(k*Math.PI)*0.9; pl.lookAt(dst); } });
+    if(stick){ FXG.remove(pl); pl.rotation.set(0.3,0.5,0); attachHead(stick,pl,0,1.05,0.1); pl.scale.setScalar(1.8/(stick.rig.root.scale.x||1)); hit(stick,'idle'); camActor(stick,7); }
+    else if(o.to==='back'){ pl.position.copy(feet(me,0.35)); pl.position.y=0.03; camActor(me,7); }
+    else { await fxDrop(pl,0.03); } },
+  async confetti(o){ const c=o&&o.at==='me'?chest(player()):V3(0,2.6,-2.2); camWide('floor',3); const ps=[];
+    for(let i=0;i<90;i++){ const m=mkConfettiPiece(); m.position.copy(c); FXG.add(m); ps.push({m,v:V3((Math.random()-0.5)*3.2,Math.random()*2.2+0.6,(Math.random()-0.5)*3.2),r:V3(Math.random()*6,Math.random()*6,0)}); }
+    SFX.card();
+    await fxRun(2.4,(k,dt)=>{ for(const p of ps){ if(p.m.position.y<=0.012) continue; p.v.y-=4.2*dt; p.v.multiplyScalar(0.985); p.m.position.addScaledVector(p.v,dt); p.m.rotation.x+=p.r.x*dt; p.m.rotation.y+=p.r.y*dt; if(p.m.position.y<=0.012){ p.m.position.y=0.012; p.m.rotation.set(-Math.PI/2,0,Math.random()*6); } } });
+    for(const p of ps){ if(p.m.position.y>0.012){ p.m.position.y=0.012; p.m.rotation.set(-Math.PI/2,0,Math.random()*6); } } },
+  async cushion(o){ const c=mkCushion(); if(o.at==='judge'){ c.position.set(0.0,BENCH_TOP+0.06,-5.9); } else { c.position.copy(SPOT.stand.p).add(V3(0.0,0.05,-0.6)); } FXG.add(c);
+    camTo(c.position.clone().add(V3(0.8,0.9,1.4)),c.position,6); SFX.blip(200); await sleep(500); },
+  async hammer(o){ const h=o.toy?mkToyHammer():mkGavel(); if(o.toy){ h.position.set(0.35,BENCH_TOP+0.2,-5.8); h.rotation.z=1.3; camActor(ACT['裁判長'],7); } else { h.position.copy(feet(player(),0.45)); h.position.y=0.04; h.rotation.z=Math.PI/2; } FXG.add(h); await sleep(300); },
+  async pizza(){ const p=mkPizza(); p.position.set(0.6,0.03,-1.0); FXG.add(p); camTo(p.position.clone().add(V3(0.9,1.3,1.5)),p.position,6); await sleep(400); },
+  async bowls(o){ const base=o.at==='me'?feet(player(),0.5):SPOT.clerk.p.clone().add(V3(0,0,0.6)); for(let i=0;i<6;i++){ const b=mkBowl(); b.position.copy(base).add(V3((i%3-1)*0.18,0.035,Math.floor(i/3)*0.18)); FXG.add(b); } camTo(base.clone().add(V3(0.7,1.1,1.2)),base,6); await sleep(400); },
+  async disguise(){ const me=player(); attachHead(me,mkMustache(me.rig.dims.R),0,-0.32,0.95); attachHead(me,mkGlasses(me.rig.dims.R),0,0.08,0.98); camActor(me,7); await sleep(400); },
+  async dogTo(o){ if(!DOG) return; if(!DOG.home0) DOG.home0=DOG.g.position.clone(); const from=DOG.g.position.clone(); const to=o.to==='lawyer'?SPOT.lawyer.p.clone().add(V3(0.9,0,0.5)):o.to==='center'?V3(0.3,0,-1.2):o.to==='me'?feet(player(),0.55):DOG.home0.clone();
+    DOG.motion='walk'; DOG.until=clock.elapsedTime+1.2; const dir=to.clone().sub(from); DOG.g.rotation.y=Math.atan2(dir.x,dir.z);
+    camBetween(from,to,5);
+    await fxRun(1.1,k=>{ DOG.g.position.lerpVectors(from,to,k); });
+    DOG.motion=o.to==='home'?'down':'sit'; DOG.until=clock.elapsedTime+999; SFX.bark(); },
+  async lightsOff(){ await fxRun(0.4,k=>{ renderer.toneMappingExposure=0.98-0.82*k; }); },
+  async lightsOn(){ await fxRun(0.4,k=>{ renderer.toneMappingExposure=0.16+0.82*k; }); },
+  async alarm(){ document.body.classList.add('alarm'); },
+  async alarmOff(){ document.body.classList.remove('alarm'); },
+  async portal(){ const me=player(); const ring=new THREE.Mesh(new THREE.RingGeometry(0.35,0.55,40),new THREE.MeshBasicMaterial({color:'#9a6aff',transparent:true,opacity:0.9,side:THREE.DoubleSide})); ring.rotation.x=-Math.PI/2; ring.position.copy(me.g.position); ring.position.y=0.03; FXG.add(ring);
+    const pil=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,3,24,1,true),new THREE.MeshBasicMaterial({color:'#c8aaff',transparent:true,opacity:0,side:THREE.DoubleSide})); pil.position.copy(me.g.position).add(V3(0,1.5,0)); FXG.add(pil); camActor(me,6);
+    await fxRun(1.6,k=>{ ring.rotation.z+=0.08; ring.scale.setScalar(1+k*0.6); pil.material.opacity=Math.sin(k*Math.PI)*0.7; if(k>0.55){ me.g.visible=false; me.chaosHidden=true; } }); },
+  async gun(){ const me=player(); const fl=new THREE.PointLight('#ffcc66',0,4); fl.position.copy(chest(me)); FXG.add(fl); await fxRun(0.25,k=>{ fl.intensity=k<0.3?30:30*(1-k); }); FXG.remove(fl); },
+  async dive(){ const me=player(); const home={p:me.g.position.clone(),ry:me.g.rotation.y}; walkTo(me,{p:V3(-0.6,0,ROWS[0]-0.3),ry:Math.PI},false,1.0); camWide('gallery',4); await sleep(1100); me.motion='cheer'; me.motionUntil=clock.elapsedTime+2; me.diveHome=home; },
+  async diveBack(){ const me=player(); if(me.diveHome){ walkTo(me,{p:me.diveHome.p,ry:me.diveHome.ry},true,1.0); me.diveHome=null; await sleep(900); } },
+  async stand(){ for(const a of GALLERY){ a.sit=false; a.motion='cheer'; a.motionUntil=clock.elapsedTime+2.5; } camWide('gallery',4); await sleep(1500); for(const a of GALLERY) a.sit=true; },
+  async flashes(){ for(let i=0;i<5;i++){ document.body.classList.add('camflash'); await sleep(90); document.body.classList.remove('camflash'); await sleep(140); } },
+  async pudding(){ if(puddings) puddings.visible=true; for(const a of [...BENCHERS(),ACT['検察官'],ACT['弁護人'],ACT['書記官']].filter(Boolean)){ if(a.dead) continue; const p=new THREE.Group(); const b=fcyl(0.04,0.05,0.06,'#f2c55a'); p.add(b); const c=fcyl(0.035,0.04,0.012,'#6a3a14'); c.position.y=0.035; p.add(c); p.position.copy(feet(a,0.5)); p.position.y=0.03; FXG.add(p); } camWide('court',4); await sleep(500); }
+};
+async function runFx(spec){ if(!spec) return; const list=Array.isArray(spec)?spec:[spec]; for(const s of list){ const o=typeof s==='string'?{k:s}:s; const f=FX[o.k]; if(f){ try{ await f(o); }catch(e){ console.warn('fx',o.k,e); } } } }
 /* =========================================================
    事件ファイル（実際の判例がモデル ＋ 荒唐無稽）
    P=検察官 B=弁護人 J=裁判長 W=証人 D=被告人 G=傍聴席
@@ -2815,6 +3077,196 @@ CASES.push(
  absurd:{name:'料亭で全員にごちそう',line:'被告人は、本日の傍聴人全員に、料亭でごちそうすること。'}}
 );
 
+
+/* =========================================================
+   追加の事件（実際の判例3件 ＋ 荒唐無稽2件）
+   ========================================================= */
+CASES.push(
+/* ---------------- 自動車引き揚げ事件 ---------------- */
+{id:'hikiage',cat:'real',title:'自動車引き揚げ事件',charge:'窃盗',era:'平成',ref:'最高裁 平成元年7月7日 決定（第三小法廷）',len:2,
+ def:{name:'金貸ゴウ',nick:'回収の鬼',H:{...SUIT('#3a2a3a','#d0a040'),hair:'spiky',hairC:'#1d1714',eyes:'sharp',brows:'angry',mouth:'grin',acc:['glasses']}},
+ wit:{name:'車の持ち主・加藤',role:'お金を借りた人',H:CASUAL({hair:'short',hairC:'#5a4a3a',top:'jacket',topC:'#4a6a5a',brows:'worried'}),intro:'証人は、お金を借りていた加藤さんです。',say:'朝起きたら、家の前に置いていた車が消えていたんです！',say2:'契約のあとも、車はふつうに自分で使っていい、という話でした。'},
+ summary:'平成の最高裁判例がモデル（名前は架空）。「車を預けずに融資」とうたう貸金業者の被告人は、客の車を担保に、形式上「車を買い取る」契約を結んでお金を貸していた。返済が少し遅れると、被告人は合鍵やレッカー車を使い、客の家の前から無断で車を持ち去って転売した。被告人は「契約上、車はもう自分の物だ」と主張している。',
+ issue:'契約上は自分の物でも、相手が使っている車を勝手に持ち去れば窃盗になるか',
+ kiso:'被告人は、借主が保管・使用していた自動車を、合鍵を使用するなどして、借主に無断で引き揚げ、窃取したものである。罪名、窃盗。',
+ deny:'自分の車を引き取っただけです',admit:'勝手に持っていきました',defClaim:'弁護側は無罪を主張します！契約上、車の所有権は被告人にありました！自分の物は盗めません！',
+ ninpi:'契約書に、車は私の物だと書いてあります。自分の物を取りに行っただけです。',plea2:'お客さんには「引き揚げるのは100人に1人くらい」と説明していましたけどね。',
+ ev:[{p:'甲第1号証、被告人の広告です。「車預からず融資」と大きく書かれています。',
+      c:[{t:'「契約書のほうが大事です」',r:[[J,'……契約書の内容、ですね。記録します。']],e:{s:8}},
+         {t:'「広告は、少し盛るものです」',r:[[P,'今のは、誤解を招いたと認めたのと同じです。'],[G,'（ざわざわ）']],e:{s:-10,z:10,e:10},news:'被告人は「広告は盛るもの」と述べた。'}],
+      obj:'異議あり！広告の文句と、車の所有権は関係ありません！',objOk:false},
+     {p:'甲第2号証。被告人は、返済期限の翌朝、合鍵とレッカー車で、借主に無断で車を持ち去っています。',
+      c:[{t:'「契約どおり、期限を過ぎていました」',r:[[J,'……記録します。']],e:{s:8}},
+         {t:'その場でレッカー車の音まねをする',a:1,r:[[J,'静粛に！'],[G,'（ウィーン、ガチャン……）']],e:{s:-10,z:20,e:12},p:5,news:'被告人が法廷でレッカー車の音まねを始め、制止された。'}],
+      obj:'異議あり！期限が過ぎた以上、車は被告人の物です！',objOk:false}],
+ wq:[{t:'「契約のあとも、車を使っていましたか」',r:[[W,'はい。毎日、仕事で使っていました。']]},
+     {t:'「車の色は何色ですか」',r:[[W,'……シルバーです。']]}],
+ wq2:[{t:'「契約書に、車は被告人の物と書いてありましたね」',r:[[W,'……書いてありました。読んでいませんでしたけど。'],[G,'（ざわっ）']],e:{s:15,z:10},news:'証人が「契約書は読んでいなかった」と認めた。'},
+      {t:'「返済が遅れたあなたが悪いのでは？」',r:[[W,'……っ。'],[J,'証人を責める質問は控えてください。']],e:{s:-8,z:10,e:8}}],
+ final:{t:'「契約は、契約です」',r:[[J,'……分かりました。']]},
+ speech:'契約書を読まない人を守るのが、法律の役目でしょうか！',song:'♪か〜え〜せ〜な〜い〜……',
+ jur:{p:'被告人は、借主が毎日使っていた車を、合鍵とレッカー車で無断で持ち去りました。',d:'契約上、車の所有権は被告人にありました。自分の物を取り戻しただけです。',w:'朝起きたら、家の前の車が消えていたんです！',
+      memos:[{t:'「契約上は被告人の物」をメモする',f:'m1',me:'（所有権は被告人……と）'},{t:'「借主が毎日使っていた」をメモする',f:'m2',me:'（借主の手の内にあった……と）'}],
+      reveal:[[P,'証人、契約のあとも車を使っていいと言われましたか。'],[W,'はい。そういう話でした。']],
+      memo2:'「使っていいという話だった」をメモする',open:'勝手に持っていったんだから、有罪でしょう。',
+      args:[{t:'「契約上は、被告人の車だったんです」',if:'m1',r:[['3番 大学生','自分の物を取り返しただけ、とも言えますね。']],j:-14},
+            {t:'「借主が使っていた車を、勝手に持ち去っています」',if:['m2','m3'],r:[['1番 会社員','使っていいと言っておいて、それはない。'],['4番 元校長','自分の物でも、勝手に取ってはいかん。']],j:24},
+            {t:'「合鍵とレッカー車なんて、やり方がひどい」',r:[['5番 料理人','夜逃げならぬ、朝持ち逃げだ。']],j:12},
+            {t:'「契約書を読まない方も悪い」',r:[['2番 主婦','……それは、そうなんだけど。']],j:-8}]},
+ pWin:{name:'窃盗で有罪',tag:'窃盗',line:'被告人を窃盗罪で有罪とする。たとえ所有権があっても、借主が占有していた車を無断で持ち去る行為は、社会通念上許される限度を超えている。'},
+ dWin:{name:'無罪（自分の車）',tag:'無罪',line:'被告人は無罪。自分の所有する車を引き揚げたにすぎない。'},
+ truth:'p',note:'最高裁（平成元年7月7日）は、契約上は被告人に車の所有権があったとしても、借主が事実上支配していた車を無断で引き揚げた行為は、社会通念上借主に受忍を求める限度を超えた違法なものだとして、窃盗罪が成り立つとしました。',
+ hint:'契約書の上では被告人の車でも、実際に使っていたのは借主です。勝手に持ち去ってよかったのでしょうか？',
+ absurd:{name:'車を法廷に展示する',line:'問題の車は、本日より法廷のロビーに展示する。'}},
+
+/* ---------------- ネット書き込み名誉毀損事件 ---------------- */
+{id:'netmeiyo',cat:'real',title:'ホームページ中傷事件',charge:'名誉毀損',era:'平成',ref:'最高裁 平成22年3月15日 決定',len:2,
+ def:{name:'書込マサル',nick:'ネットの正義',H:CASUAL({hair:'bob',hairC:'#2a2a2a',top:'hoodie',topC:'#3a3a4a',acc:['glasses','headphones'],brows:'angry'})},
+ wit:{name:'ラーメン会社の広報・岡',role:'書かれた会社の広報',H:SUIT('#8a2a2a','#f0e0c0'),intro:'証人は、書きこまれた会社の広報の岡さんです。',say:'あの書きこみのせいで、加盟店の募集がぱったり止まりました。',say2:'被告人から、一度も取材や問い合わせはありませんでした。'},
+ summary:'平成の最高裁判例がモデル（名前は架空）。被告人は、自分のホームページに、ラーメン店をチェーン展開する会社について「インチキ」などと、確かな裏付けのない悪評を書きこんだ。被告人は、ネットで見た情報を信じて書いたと言い、「個人がネットに書いたことは、もともと信頼性が低いのだから、新聞などより基準をゆるくすべきだ」と主張している。',
+ issue:'ネットの個人の書きこみは、新聞などより名誉毀損の基準をゆるくしてよいか',
+ kiso:'被告人は、インターネット上の自己のホームページに、被害会社に関する虚偽の事実を掲載し、公然と事実を摘示して同社の名誉を毀損したものである。罪名、名誉毀損。',
+ deny:'個人のホームページに書いただけです',admit:'言い過ぎました',defClaim:'弁護側は無罪を主張します！個人のネットの書きこみを、新聞と同じ基準で裁くのはおかしい！',
+ ninpi:'ネットで見た情報を信じて書きました。個人のホームページです。',plea2:'反論したければ、会社もネットで反論すればいいんです。',
+ ev:[{p:'甲第1号証、被告人のホームページの記録です。「インチキ」などと、会社を名指しで批判しています。',
+      c:[{t:'「個人のつぶやきみたいなものです」',r:[[J,'……個人の表現、ですね。記録します。']],e:{s:8}},
+         {t:'「アクセス数は、ほとんどありません」',r:[[P,'誰でも見られる状態でした。'],[G,'（クスクス）']],e:{s:-5,z:8,e:5}}],
+      obj:'異議あり！個人のホームページの書きこみは、読む人も信頼性が低いと分かっています！',objOk:false},
+     {p:'甲第2号証。被告人は、ほかのサイトの書きこみを見ただけで、会社に確認もせずに書いています。',
+      c:[{t:'「ネットで調べました。ちゃんと」',r:[[P,'ネットだけを、ですね。']],e:{s:-4,z:5}},
+         {t:'その場でスマホで「検索」してみせる',a:1,r:[[J,'法廷で、スマホは使わないでください！'],[G,'（何を調べてるんだ……）']],e:{s:-10,z:15,e:12},p:5,news:'被告人が法廷でスマホを取り出して「検索」を始め、注意された。'}],
+      obj:'異議あり！個人に、新聞記者と同じ取材を求めるのは無理です！',objOk:false}],
+ wq:[{t:'「会社は、ネットで反論しましたか」',r:[[W,'……ホームページに、反論文は載せました。']]},
+     {t:'「おすすめのラーメンは何ですか」',r:[[W,'……みそです。']]}],
+ wq2:[{t:'「反論できたなら、それで十分だったのでは」',r:[[W,'……でも、書きこみは消えませんでした。'],[G,'（ざわっ）']],e:{s:12,z:10},news:'証人の広報担当が「会社もネットで反論していた」と認めた。'},
+      {t:'「みそより、しょうゆでは？」',r:[[W,'……好みの問題です。'],[J,'事件に関係のある質問をしてください。']],e:{s:-6,z:10,e:8}}],
+ final:{t:'「ネットにも、言論の自由はあるはずです」',r:[[J,'……分かりました。']]},
+ speech:'ネットの声を封じれば、誰も声を上げられなくなります！',song:'♪ク〜リック〜、ひ〜とつ〜で〜……',
+ jur:{p:'被告人は、会社に確認もせず、ネットの情報だけで、会社を「インチキ」と書きました。',d:'個人のホームページの書きこみは、読む人も信頼性が低いと分かっています。新聞と同じ基準はおかしいです。',w:'あの書きこみのせいで、加盟店の募集が止まりました。',
+      memos:[{t:'「個人の書きこみ」をメモする',f:'m1',me:'（個人のホームページ……と）'},{t:'「確認もせずに書いた」をメモする',f:'m2',me:'（裏付けなし……と）'}],
+      reveal:[[P,'証人、被告人から取材や問い合わせは。'],[W,'一度もありませんでした。']],
+      memo2:'「一度も問い合わせなし」をメモする',open:'ろくに調べずに悪口を書いたんだから、有罪でしょう。',
+      args:[{t:'「個人の書きこみは、みんな話半分で読みます」',if:'m1',r:[['3番 大学生','ネットの書きこみ、ぼくも全部は信じないです。']],j:-14},
+            {t:'「ネットでも、調べずに書けば同じです」',if:['m2','m3'],r:[['1番 会社員','誰でも見られる場所だ。'],['4番 元校長','新聞でもネットでも、責任は同じだ。']],j:24},
+            {t:'「書かれた会社は、本当に困っています」',r:[['5番 料理人','ラーメン屋にとって、評判は命だ。']],j:12},
+            {t:'「会社もネットで反論できたはず」',r:[['2番 主婦','言い返せる場所はあったのよね。']],j:-10}]},
+ pWin:{name:'名誉毀損で有罪',tag:'有罪',line:'被告人を名誉毀損罪で有罪とする。インターネットの個人利用者であっても、基準をゆるめる理由はない。'},
+ dWin:{name:'無罪（ネットの基準はゆるい）',tag:'無罪',line:'被告人は無罪。個人のネット上の表現は、新聞などとは別の、ゆるやかな基準で考えるべきである。'},
+ truth:'p',note:'最高裁（平成22年3月15日）は、個人がネットに書いたものだからといって、読む人が信頼性の低い情報として受け取るとは限らず、ほかの表現手段と区別する理由はないとしました。確実な資料や根拠にもとづいて真実と信じた相当の理由がない以上、名誉毀損罪が成り立つとして、有罪（罰金30万円）を支持しました。一審は無罪、二審は有罪でした。',
+ hint:'ネットの個人の書きこみでも、誰でも読めます。新聞と区別する理由はあるでしょうか？',
+ absurd:{name:'被告人のホームページを法廷の公式サイトにする',line:'被告人のホームページを、本日より当法廷の公式サイトとする。'}},
+
+/* ---------------- エレベーター放火事件 ---------------- */
+{id:'elevator',cat:'real',title:'エレベーター放火事件',charge:'現住建造物等放火',era:'平成',ref:'最高裁 平成元年7月7日 決定（第二小法廷）',len:3,serious:1,
+ def:{name:'火野ツケル',nick:'エレベーターの番人',H:CASUAL({hair:'short',hairC:'#3a2a20',top:'jacket',topC:'#3a3a3a',accC:'#c04040',brows:'angry'})},
+ wit:{name:'消防士の水島',role:'消防士',H:{...SUIT('#2a3a6a','#f0e040'),hat:'cap',hatC:'#2a3a6a',hair:'short',hairC:'#1d1714'},intro:'証人は、現場に出動した消防士の水島さんです。',say:'12階建てマンションの、エレベーターの中が燃えていました。',say2:'燃えたのは、かごの壁の表面、ほんの一部です。でも、火が人の住む建物の中で出たことに変わりはありません。'},
+ summary:'平成の最高裁判例がモデル（名前は架空）。被告人は、12階建てのマンションに設置されたエレベーターのかごの中で、火を放った。かごの壁に使われていた化粧鋼板の表面が、約0.3平方メートル燃えた。マンションは燃えにくい材料で建てられていて、燃え広がることはなかった。',
+ issue:'燃えにくい建物の、エレベーターの壁が一部燃えただけでも、人が住む建物への放火（既遂）になるか',
+ kiso:'被告人は、12階建て集合住宅内に設置されたエレベーターのかご内で放火し、その側壁の化粧鋼板の表面を燃焼させたものである。罪名、現住建造物等放火。',
+ deny:'エレベーターは、家ではありません',admit:'火をつけました',defClaim:'弁護側は、現住建造物放火は成り立たないと主張します！燃えたのはエレベーターの壁の、ほんの一部です！',
+ ninpi:'燃えたのは、エレベーターの壁のほんの一部です。家に火をつけたわけじゃない。',plea2:'むしゃくしゃしていて……。でも、燃え広がらないと分かっていました。',
+ ev:[{p:'甲第1号証、現場写真です。エレベーターのかごの壁が、約0.3平方メートル燃えています。',
+      c:[{t:'「0.3平方メートルなんて、ノートくらいです」',r:[[J,'……燃えた範囲の大きさ、ですね。記録します。']],e:{s:8}},
+         {t:'「エレベーターなら、また作ればいい」',r:[[P,'住民は、毎日使っています。'],[G,'（ざわざわ）']],e:{s:-10,z:12,e:12},news:'被告人は「エレベーターはまた作ればいい」と述べ、批判を浴びた。'}],
+      obj:'異議あり！エレベーターは住居ではなく、ただの機械です！',objOk:false},
+     {p:'甲第2号証。このエレベーターは、マンションの住民が毎日使う、建物の一部です。',
+      c:[{t:'「燃えにくい建物なので、危険はありませんでした」',r:[[J,'……記録します。']],e:{s:10}},
+         {t:'法廷でライターを取り出す',a:1,r:[[J,'しまいなさい！今すぐに！'],[G,'（ひっ……！）']],e:{s:-18,z:30,e:20},p:8,news:'被告人が法廷でライターを取り出し、騒然となった。'}],
+      obj:'異議あり！燃えにくい建物では、エレベーターの火は建物全体に広がりません！',objOk:false}],
+ wq:[{t:'「建物全体に、燃え広がる危険はありましたか」',r:[[W,'建物は燃えにくい作りなので、すぐに広がることはなかったと思います。']]},
+     {t:'「消防士さんの好きな季節は」',r:[[W,'……冬は忙しいので、春です。']]}],
+ wq2:[{t:'「では、ほとんど危険はなかったのでは」',r:[[W,'……ただ、煙は建物の中に広がっていました。住民の方は、怖い思いをしたはずです。'],[P,'そこです。']],e:{s:-4,z:8},news:'消防士が「煙は建物の中に広がっていた」と証言した。'},
+      {t:'「あなた、消すのが遅かったのでは？」',r:[[W,'通報から、全力で駆けつけました。'],[J,'証人を責める質問は控えてください。']],e:{s:-12,z:10,e:10}}],
+ final:{t:'「取り返しのつかないことをしました」',r:[[J,'……分かりました。']]},
+ speech:'燃えにくい建物の放火まで、同じ重さで罰するべきでしょうか！',song:'♪う〜え〜へ〜ま〜いり〜ま〜す〜……',
+ jur:{p:'被告人は、人の住むマンションの中で火を放ち、エレベーターの壁を燃やしました。',d:'燃えたのは、エレベーターの壁の表面のほんの一部です。家に火をつけたのとは違います。',w:'エレベーターの中が燃えていました。煙も広がっていました。',
+      memos:[{t:'「燃えたのは0.3平方メートル」をメモする',f:'m1',me:'（ほんの一部……と）'},{t:'「エレベーターは建物の一部」をメモする',f:'m2',me:'（住民が毎日使う……と）'}],
+      reveal:[[P,'証人、エレベーターは、建物と切り離せますか。'],[W,'壊さなければ、取り外せません。建物の一部です。']],
+      memo2:'「壊さなければ取り外せない」をメモする',open:'人の住む建物の中で火をつけたんだから、重い罪でしょう。',
+      args:[{t:'「燃えたのは、ノートくらいの広さです」',if:'m1',r:[['3番 大学生','思ったより、小さいんですね。']],j:-12},
+            {t:'「エレベーターは、建物の一部です」',if:['m2','m3'],r:[['1番 会社員','住民が毎日使う場所だ。'],['4番 元校長','壊さなければ外せないなら、建物そのものだ。']],j:24},
+            {t:'「煙で、住民は怖い思いをしたはず」',r:[['2番 主婦','夜中だったら、と思うとぞっとするわ。']],j:12},
+            {t:'「燃えにくい建物なら、危険は小さかった」',r:[['5番 料理人','……それも、一理ある。']],j:-8}]},
+ pWin:{name:'現住建造物等放火で有罪',tag:'放火',line:'被告人を現住建造物等放火罪で有罪とする。'},
+ dWin:{name:'現住建造物放火は不成立',tag:'不成立',line:'現住建造物等放火罪は成立しない。燃えたのは、建物の一部とはいえないエレベーターの壁の表面にすぎない。'},
+ truth:'p',note:'最高裁（平成元年7月7日）は、12階建て集合住宅のエレベーターのかご内で火を放ち、その側壁の化粧鋼板の表面約0.3平方メートルを燃焼させた行為について、現住建造物等放火罪が成り立つとした原審の判断を正当としました。',
+ hint:'エレベーターは、住民が毎日使い、壊さなければ取り外せません。建物の一部ではないでしょうか？',
+ absurd:{name:'全国のエレベーターを階段にする',line:'本日より、全国のエレベーターを階段に作り替える。'}},
+
+/* ---------------- 自販機大当たり事件 ---------------- */
+{id:'jihanki',cat:'fun',title:'自販機大当たり事件',charge:'窃盗',era:'令和',len:1,
+ def:{name:'当田リン',nick:'自販機の申し子',H:CASUAL({hair:'twintail',hairC:'#e07a3a',top:'hoodie',topC:'#40a0e0',mouth:'grin',acc:[]})},
+ wit:{name:'自販機会社の坂本',role:'自販機の管理会社の人',H:{...SUIT('#2a8a5a','#f0f0f0'),hat:'cap',hatC:'#2a8a5a'},intro:'証人は、自販機を管理している会社の坂本さんです。',say:'あの自販機から、一晩でジュースが100本も消えたんです！',say2:'……実は、あの自販機、前の日に「当たり機能」の設定を間違えていまして。'},
+ summary:'被告人が駅前の自販機でジュースを1本買ったところ、「当たり」が出て、もう1本。それも当たり。延々と当たり続け、被告人は一晩で100本のジュースを持ち帰った。自販機の会社は「機械をいじって盗んだ」と訴えている。',
+ issue:'被告人は、自販機に細工をしたのか（ただの大当たりだったのか）',secret:'自販機の会社が設定を間違え、「当たりが100%」になっていた。被告人は何もしていない。',
+ kiso:'被告人は、駅前の自動販売機から、清涼飲料水100本を窃取したものである。罪名、窃盗。',
+ deny:'ボタンを押しただけです',admit:'100本、全部飲みました',defClaim:'弁護側は無罪を主張します！被告人は、お金を入れて、ボタンを押しただけです！',
+ ninpi:'1本買ったら、当たりが出て……。押しても押しても、当たりでした。',plea2:'途中から、こわくなってきました。でも、止まらなかったんです。',
+ ev:[{p:'甲第1号証、自販機の記録です。被告人がお金を入れたのは、最初の1回だけです。',
+      c:[{t:'「当たりが出たら、もう1本もらえるルールです」',r:[[J,'……自販機のルール、ですね。記録します。']],e:{s:12}},
+         {t:'「100本は、さすがに飲みきれませんでした」',r:[[P,'……何本、残っていますか。'],[G,'（クスクス）']],e:{s:-3,z:10,e:8}}],
+      obj:'異議あり！当たりでもらったジュースは、自販機が出した物です！',objOk:true},
+     {p:'甲第2号証、自販機の写真です。ボタンが、少しすり減っています。',
+      c:[{t:'「100回押せば、すり減ります」',r:[[J,'……記録します。']],e:{s:8}},
+         {t:'法廷で当たりの音楽を口ずさむ',a:1,r:[[J,'静粛に！'],[G,'（ピロピロピロ……）']],e:{s:-6,z:18,e:12},p:3,news:'被告人が法廷で自販機の当たりの音楽を口ずさんだ。'}],
+      obj:'異議あり！ボタンがすり減ったのは、ふつうに押したからです！',objOk:true}],
+ wq:[{t:'「自販機の当たりの確率は、何%ですか」',r:[[W,'……ふつうは、1%くらいです。ふつうは。']]},
+     {t:'「おすすめのジュースは」',r:[[W,'……コーンポタージュです。']]}],
+ wq2:[{t:'「前の日、自販機の設定を変えませんでしたか」',r:[[W,'……変えました。当たりの確率を……100%に。……あっ。'],[G,'えええーっ！'],[P,'証人！？']],e:{s:25,z:20},news:'自販機会社の担当者が「設定を間違えて当たり100%にしていた」と証言し、法廷がどよめいた。'},
+      {t:'「あなたも、100本当てたことあるでしょう」',r:[[W,'ありません！'],[J,'証人を困らせないように。']],e:{s:-6,z:12,e:8}}],
+ final:{t:'「ジュース、全部お返しします。……飲んだ分以外」',r:[[J,'……分かりました。']]},
+ speech:'当たりを当てた者が罰せられる社会に、夢はあるのでしょうか！',song:'♪あ〜た〜り〜、も〜う〜い〜っぽん〜',
+ jur:{p:'被告人は、お金を1回しか入れずに、自販機からジュースを100本も持ち去りました。',d:'被告人は、ボタンを押しただけです。当たりが出続けたのは、自販機のほうの問題です。',w:'一晩で、ジュースが100本も消えたんです！',
+      memos:[{t:'「お金を入れたのは1回だけ」をメモする',f:'m2',me:'（1回だけ……と）'},{t:'「当たりが出続けた」をメモする',f:'m1',me:'（当たりが止まらない……と）'}],
+      reveal:[[B,'証人、前の日に、自販機の設定を変えましたか。'],[W,'……当たりを、100%にしていました。']],
+      memo2:'「当たり100%の設定」をメモする',open:'100本も持っていったんだから、有罪でしょう。',
+      args:[{t:'「当たりが出続けたのは、自販機の問題です」',if:'m1',r:[['2番 主婦','当たったら、もらうわよね。']],j:-14},
+            {t:'「会社が、当たり100%に設定していたんです」',if:'m3',r:[['1番 会社員','それは、会社のミスだ。'],['4番 元校長','被告人は、何もしておらん。']],j:-30},
+            {t:'「100本は、さすがに取りすぎです」',if:'m2',r:[['5番 料理人','途中で止めるべきだった。']],j:14},
+            {t:'「途中で、おかしいと気づいたはず」',r:[['3番 大学生','10本目くらいで、気づきますよね。']],j:10}]},
+ pWin:{name:'有罪（窃盗）',tag:'有罪',line:'被告人を窃盗罪で有罪とする。'},
+ dWin:{name:'無罪（設定ミスの大当たり）',tag:'無罪',line:'被告人は無罪。当たりが出続けたのは、自販機の設定ミスによるものである。'},
+ truth:'d',note:'荒唐無稽な事件です。真相：自販機の会社が前の日に設定を間違え、当たりの確率が100%になっていました。被告人は、お金を入れてボタンを押しただけでした。',
+ hint:'当たりが100回も続く自販機……。おかしいのは、被告人でしょうか、自販機でしょうか？',
+ absurd:{name:'法廷に自販機を設置する',line:'本日より、法廷に当たり100%の自販機を設置する。'}},
+
+/* ---------------- カラオケ百点グラス事件 ---------------- */
+{id:'karaoke',cat:'fun',title:'カラオケ百点グラス事件',charge:'器物損壊',era:'令和',len:3,
+ def:{name:'歌川ヒビキ',nick:'百点の声',H:CASUAL({hair:'long',hairC:'#c03a6a',top:'jacket',topC:'#f0d040',accC:'#1d1d1d',mouth:'o',eyes:'sparkle',acc:[]})},
+ wit:{name:'カラオケ店の店長・音無',role:'カラオケ店の店長',H:{...SUIT('#5a2a8a','#f0f0f0'),hair:'spiky',hairC:'#f0f0f0'},intro:'証人は、カラオケ店の店長の音無さんです。',say:'あのお客さんが高い声を出した瞬間、部屋のグラスが全部割れたんです！',say2:'……そういえば、店のキャンペーンで「グラスを割るくらいの声で百点を！」とあおったのは、私でした。'},
+ summary:'被告人がカラオケ店で高音を響かせたところ、採点は百点。同時に、部屋のグラス12個がすべて割れた。カラオケ店は、器物損壊で被告人を訴えた。被告人は「ただ歌っただけ」と言っている。',
+ issue:'グラスを割ったのは「わざと」か。店は、割れることを承知していたのか',secret:'店は「グラスを割るくらいの声で百点を出したら賞金」というキャンペーンをしていて、店長自身がそれをあおっていた。',
+ kiso:'被告人は、カラオケ店の個室において、高音を発してグラス12個を破損させたものである。罪名、器物損壊。',
+ deny:'歌っただけです',admit:'割るつもりで歌いました',defClaim:'弁護側は無罪を主張します！被告人は、ただ心をこめて歌っただけです！',
+ ninpi:'サビで高い声を出したら、パリーンって……。私、歌っただけです。',plea2:'お店のポスターに、何か書いてあった気がします。',
+ ev:[{p:'甲第1号証、割れたグラス12個です。',
+      c:[{t:'「声でグラスが割れるなんて、ふつうは思いません」',r:[[J,'……記録します。']],e:{s:8}},
+         {t:'その場で高音を出してみせる',a:1,r:[[J,'やめなさい！法廷のコップが……！'],[G,'（パリーン！）']],e:{s:-12,z:25,e:20},p:5,news:'被告人が法廷で高音を披露し、裁判長の水のコップにひびが入った。'}],
+      obj:'異議あり！歌声でグラスが割れるのは、予想できないことです！',objOk:true},
+     {p:'甲第2号証、採点の記録です。百点満点でした。',
+      c:[{t:'「百点は、努力の結果です」',r:[[J,'……おめでとうございます。いえ、記録します。']],e:{s:5,z:5}},
+         {t:'「お店のポスターを出してください」',r:[[B,'弁第1号証！店のキャンペーンのポスターです！「グラスを割るくらいの声で百点を！」'],[G,'（ざわっ）']],e:{s:15},news:'弁護側が「グラスを割るくらいの声で百点を！」という店のポスターを提出した。'}],
+      obj:'異議あり！店のキャンペーンが、まさに割れるほどの声を求めていました！',objOk:true}],
+ wq:[{t:'「店のキャンペーンの内容を教えてください」',r:[[W,'……「百点を出したら賞金」です。']]},
+     {t:'「店長の十八番は何ですか」',r:[[W,'……演歌です。']]}],
+ wq2:[{t:'「『グラスを割るくらいの声で』とあおったのは、あなたですね」',r:[[W,'……はい。マイクで、そう言いました。……あっ。'],[G,'えええーっ！'],[P,'証人！？']],e:{s:25,z:20},news:'店長が「グラスを割るくらいの声で、とあおったのは自分」と証言し、法廷がどよめいた。'},
+      {t:'「店長も、一曲どうですか」',r:[[W,'……では、少しだけ。'],[J,'歌わないでください！']],e:{s:-4,z:18,e:12}}],
+ final:{t:'「最後に、一曲だけ歌わせてください」',r:[[J,'絶対にだめです。']]},
+ speech:'芸術の力を、器物損壊で裁くのですか！',song:'♪ラ〜〜〜〜〜〜〜〜〜〜！（超高音）',
+ jur:{p:'被告人は高音を出して、店のグラス12個を割りました。',d:'被告人は、ただ歌っただけです。店も、割れるほどの声をあおっていました。',w:'高い声を出した瞬間、グラスが全部割れたんです！',
+      memos:[{t:'「ただ歌っただけ」をメモする',f:'m1',me:'（歌っただけ……と）'},{t:'「グラス12個が割れた」をメモする',f:'m2',me:'（12個……と）'}],
+      reveal:[[B,'証人、「グラスを割るくらいの声で」とあおったのは。'],[W,'……私です。']],
+      memo2:'「店長があおった」をメモする',open:'グラスを割ったんだから、弁償も含めて有罪でしょう。',
+      args:[{t:'「歌声でグラスが割れるなんて、誰も思いません」',if:'m1',r:[['3番 大学生','映画の中の話だと思ってました。']],j:-14},
+            {t:'「店長が、割れるくらいの声をあおっていました」',if:'m3',r:[['2番 主婦','店がやらせたようなものね。'],['4番 元校長','店も承知の上だった、ということか。']],j:-30},
+            {t:'「12個は多すぎます」',if:'m2',r:[['5番 料理人','グラスは高いんだぞ。']],j:14},
+            {t:'「一度割れたら、歌うのをやめるべき」',r:[['1番 会社員','1個目で止めていれば。']],j:10}]},
+ pWin:{name:'有罪（器物損壊）',tag:'有罪',line:'被告人を器物損壊罪で有罪とする。'},
+ dWin:{name:'無罪（店があおっていた）',tag:'無罪',line:'被告人は無罪。店は、グラスが割れるほどの声を自らあおっていた。'},
+ truth:'d',note:'荒唐無稽な事件です。真相：店は「グラスを割るくらいの声で百点を出したら賞金」というキャンペーン中で、店長自身がマイクでそうあおっていました。',
+ hint:'店のポスター、そして店長のマイク……。店は、割れることを望んでいたのでは？',
+ absurd:{name:'裁判長も一曲歌う',line:'閉廷の前に、裁判長が一曲歌うこととする。'}}
+);
 /* =========================================================
    どの事件にも出る追加の選択肢（1場面あたり5個前後にする）
    ========================================================= */
@@ -2897,6 +3349,220 @@ function buildTree(C,mode){
 }
 
 
+
+/* =========================================================
+   毎回ちがう裁判にする仕組み
+   ・事件ごと／毎回の「審理の長さ」（短い・ふつう・長い）
+   ・法廷ハプニング（1回の裁判で1〜3個、ランダムに割りこむ）
+   ・場面ごとの「おまけ選択肢」を毎回ランダムに足して並べかえる
+   ========================================================= */
+const LEN_NAME=['','短い','ふつう','長い'];
+function rnd(n){ return Math.floor(Math.random()*n); }
+function shuffleArr(a){ for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function caseLen(C){
+  let L=C.len||(C.serious?3:([...C.id].reduce((s,c)=>s+c.charCodeAt(0),0)%3)+1);
+  const r=Math.random(); if(r<0.2) L--; else if(r>0.8) L++;
+  return Math.max(1,Math.min(3,L));
+}
+
+/* 裁判長モードでは、勝手に「裁判長（あなた）」がしゃべらないように右陪席に言いかえる */
+function remapLines(lines,mode){ if(mode!=='judge'||!Array.isArray(lines)) return lines; return lines.map(l=>l&&l[0]===J?['右陪席',l[1]]:l); }
+/* ---------- 法廷ハプニング ---------- */
+/* where: 'court'＝法廷のみ / 'any'＝評議室でもOK。ch(mode,C) で選択肢を返す */
+const HAPPEN=[
+ {id:'teiden',name:'停電',where:'court',fx:'lightsOff',chfx:'lightsOn',lines:C=>[['narr','――バチン！　突然、部屋の明かりが消えた。'],[G,'（うわっ、まっくら！）'],[J,'み、みなさん、落ち着いてください！']],
+  ch:(m,C)=>[
+   {t:'「スマホのライトで照らします」',a:1,r:[[J,'……助かります。'],['narr','30秒後、明かりが戻った。']],e:{z:-5,s:3,f:3},p:3},
+   {t:'暗闇にまぎれて、こっそり席を移る',a:1,r:[['narr','明かりが戻ると、あなたは検察官の席に座っていた。'],[P,'……そこ、私の席です。']],e:{z:15,e:12,s:-5,f:-6},p:4,news:'停電の間に、席を勝手に移った人物がいた。'},
+   {t:'「この暗さ、真実が見えなくなりそうです」',r:[[J,'……うまいことを言っている場合ではありません。'],[G,'（クスッ）']],e:{z:6,e:4}},
+   {t:'怪談を話しはじめる',a:1,r:[['あなた','……昔、この法廷で、判決を待ちきれなかった男が……'],[G,'（ひぃぃ……）'],[J,'やめなさい！']],e:{z:18,e:15},p:5,news:'停電中の法廷で、なぜか怪談が語られた。'},
+   {t:'じっと待つ',a:1,r:[['narr','30秒後、明かりが戻った。']],p:4}]},
+ {id:'ranyu',name:'傍聴人の乱入',where:'court',lines:C=>[[G,'ちょっと待ったぁぁ！　その裁判、異議あり！'],['narr','傍聴席から、見知らぬ男が柵を乗りこえようとしている。'],[J,'あなたは誰ですか！']],
+  ch:(m,C)=>[
+   {t:'「どうぞ、話を聞きましょう」',r:[[G,'……いや、言ってみたかっただけです。'],[J,'座りなさい。']],e:{z:10,e:8,f:-4},p:3,news:'傍聴人が「異議あり」と叫んで乱入しかけたが、「言ってみたかっただけ」だった。'},
+   {t:'「退廷してください」',r:[[J,'係員、お願いします。'],[G,'すみませんでしたぁ……'],['narr','男は連れ出された。']],e:{z:-6,f:6}},
+   {t:'「その異議、却下します」',notIn:['judge'],r:[[G,'くっ……！'],[J,'……それは、裁判長である私のセリフです。']],e:{z:8,e:6}},
+   {t:'男と一緒に「異議あり！」と叫ぶ',a:1,r:[['あなた','異議あり！'],[G,'異議あり！'],[J,'静粛に！静粛に！']],e:{z:25,e:18,s:-8,f:-10},p:5,news:'法廷で傍聴人と一緒に「異議あり」と叫ぶ人物が現れた。'},
+   {t:'見なかったことにする',a:1,r:[['narr','男は、そっと席に戻った。']],e:{z:3}}]},
+ {id:'inu',name:'犬の脱走',where:'court',fx:{k:'dogTo',to:'center'},lines:C=>[['narr','傍聴席の柴犬が、リードを振りほどいて法廷の真ん中へ走ってきた！'],[G,'（あっ、ポチが！）'],[J,'だ、誰の犬ですか！']],
+  ch:(m,C)=>[
+   {t:'「おいで」と手を広げる',a:1,fx:{k:'dogTo',to:'me'},r:[['narr','柴犬は、あなたの足元で丸くなった。'],[G,'（かわいい……）']],e:{z:-8,s:5,e:6,f:2},news:'審理中に柴犬が脱走し、なぜか一人の足元で眠りはじめた。'},
+   {t:'「犬にも証言してもらいましょう」',r:[[J,'……証人として、ですか。'],['柴犬','ワン！'],[P,'記録には何と書けば……。']],e:{z:18,e:14,f:-6},p:5,news:'法廷に乱入した柴犬に「証言」が求められた。'},
+   {t:'おやつで気を引く',a:1,fx:{k:'dogTo',to:'home'},r:[['narr','柴犬はおやつを食べ、満足して傍聴席に戻っていった。']],e:{z:-4},p:2},
+   {t:'一緒に走り回る',a:1,r:[[J,'あなたまで走らないでください！'],[G,'（なにこれ）']],e:{z:28,e:20,s:-10,f:-12},p:8,news:'脱走した柴犬を追って、法廷で追いかけっこが始まった。'},
+   {t:'「この犬、有罪」',r:[[J,'……犬は起訴されていません。'],['柴犬','クゥン……']],e:{z:12,e:10},fx:{k:'dogTo',to:'home'}}]},
+ {id:'chikoku',name:'証人の寝坊',where:'court',lines:C=>[['書記官','裁判長、大変です。証人が……まだ来ていません。'],[J,'え？さっきまで、いたはずでは。'],['書記官','トイレに行ったきり、戻ってきません。']],
+  ch:(m,C)=>[
+   {t:'「探しに行きます」',a:1,r:[['narr','証人は、廊下の自販機の前で迷っていた。'],[W,C.wit.dog?'ワン……':'どれにしようか、決められなくて……']],p:8,e:{z:6,s:3,f:2}},
+   {t:'「いないまま、進めましょう」',r:[[B,'それは困ります！'],[J,'……少し待ちましょう。']],p:4,e:{z:5,f:-5}},
+   {t:'「代わりに、私が証言します」',r:[[J,'あなたは証人ではありません。'],[G,'（ざわざわ）']],e:{z:15,e:10,s:-4,f:-8},news:'証人が席を外した間に「代わりに証言する」と申し出た人物がいた。'},
+   {t:'しりとりで時間をつぶす',a:1,r:[['あなた','さいばん。'],[P,'……「ん」で終わっています。'],['narr','証人が戻ってきた。']],e:{z:12,e:8},p:6},
+   {t:'館内放送で呼び出す',a:1,r:[['narr','ピンポンパンポーン♪「証人の'+C.wit.name+'さん、至急法廷へ」'],[W,C.wit.dog?'ワンッ！':'す、すみません！']],p:3,e:{z:4}}]},
+ {id:'kahou',name:'火災報知器の誤作動',where:'court',fx:'alarm',chfx:'alarmOff',lines:C=>[['narr','ジリリリリリ！！　火災報知器が鳴りだした！'],[G,'（えっ、火事！？）'],['書記官','……誤作動のようです。たぶん。']],
+  ch:(m,C)=>[
+   {t:'「念のため、全員避難しましょう」',r:[['narr','全員で外に出て、10分後に戻ってきた。'],[J,'……再開します。']],p:12,e:{z:-10,f:6}},
+   {t:'「たぶん、では困ります」',r:[['書記官','……確認しました。誤作動です。'],[J,'続けましょう。']],p:4,e:{f:3}},
+   {t:'音に合わせて踊る',a:1,m:'dance',r:[[J,'踊らないでください！'],[G,'（ジリリリ♪）']],e:{z:25,e:18,s:-6,f:-10},p:4,news:'火災報知器が誤作動した法廷で、音に合わせて踊る人物がいた。'},
+   {t:'耳をふさいで、そのまま続ける',a:1,r:[['narr','報知器が鳴りやむまで、誰も何も聞こえなかった。']],p:6,e:{z:5}},
+   {t:'「被告人が火をつけたのでは」',notIn:['defendant'],r:[[D,'つけてません！'],[B,'異議あり！']],e:{z:15,e:12,s:-3,f:-8}}]},
+ {id:'chakushin',name:'着信音',where:'any',lines:C=>[['narr','♪ピロリロリ〜ン　どこかでスマホが鳴った。しかも着信音は、なぜか演歌だ。'],[J,'……誰ですか。']],
+  ch:(m,C)=>[
+   {t:'「私です。すみません」と正直に言う',r:[[J,'電源を切ってください。'],[G,'（正直だ……）']],e:{z:-3,s:4,f:2},p:2},
+   {t:'検察官を指さす',a:1,r:[[P,'私ではありません！……あ、私でした。'],[G,'（えーっ）']],e:{z:15,e:10},news:'法廷で鳴ったスマホは、検察官のものだった。'},
+   {t:'電話に出る',a:1,r:[['あなた','はい、もしもし。……今、裁判中です。'],[J,'切りなさい！']],e:{z:22,e:18,s:-8,f:-10},p:4,news:'法廷で電話に出て「今、裁判中です」と話す人物がいた。'},
+   {t:'着信音に合わせて歌う',a:1,r:[['あなた','♪こ〜ぶし〜を〜にぎ〜って〜'],[J,'静粛に！']],e:{z:25,e:20},p:4},
+   {t:'聞こえないふりをする',a:1,r:[['narr','演歌は、2番まで流れた。']],p:5,e:{z:8}}]},
+ {id:'shinshoko',name:'新証拠の発見',where:'court',lines:C=>[['書記官','裁判長！法廷の机の下から、こんなものが……！'],['narr','出てきたのは、古いレシートだった。'],[J,'……これは、事件と関係ありますか？']],
+  ch:(m,C)=>[
+   {t:'「重要な証拠かもしれません。調べましょう」',r:[[P,'……コンビニで、おにぎりを買ったレシートです。'],[J,'関係ありませんね。']],p:6,e:{f:4,z:4}},
+   {t:'「それ、私のです。返してください」',r:[[J,'……どうぞ。'],[G,'（なんで机の下に）']],e:{z:10,e:6}},
+   {t:'レシートの裏に、判決を書いて渡す',a:1,r:[[J,'……受け取れません。']],e:{z:12,e:10,f:-6},p:3,news:'レシートの裏に判決文を書いて渡そうとした人物がいた。'},
+   {t:'「これで'+(m==='defendant'||C.truth==='d'?'無罪':'有罪')+'が証明されました」',r:[[P,'されていません！'],[B,'されていません！'],[G,'（検察と弁護が初めて一致した）']],e:{z:14,e:10},news:'法廷で、検察官と弁護人の意見が初めて一致した。'},
+   {t:'「捨てておいてください」',r:[['書記官','はい。']],e:{f:1}}]},
+ {id:'kushami',name:'くしゃみの連鎖',where:'court',lines:C=>[['narr','裁判長が「ハックション！」とくしゃみをした。すると――'],[P,'ハックション！'],[B,'ハックション！'],[G,'（ハックション！ハックション！）']],
+  ch:(m,C)=>[
+   {t:'「お大事に」と言う',r:[[J,'……ありがとうございます。']],e:{z:-4,s:3,f:2}},
+   {t:'自分もくしゃみをする',a:1,r:[['あなた','ハックション！'],[G,'（まだ続くのか）']],e:{z:10,e:6},p:2},
+   {t:'窓を開けて換気する',a:1,r:[['narr','冷たい風が入ってきて、全員が震えた。']],p:4,e:{z:-6,f:4}},
+   {t:'ティッシュを配って回る',a:1,r:[[J,'……ありがとう。でも、席に戻ってください。']],p:5,e:{z:6,e:4,s:2}},
+   {t:'「花粉のせいで、判断が鈍るかもしれません」',r:[[J,'……鈍らないようにします。']],e:{z:5,e:3}}]},
+ {id:'kaben',name:'弁護人の熱弁暴走',where:'court',lines:C=>[[B,'裁判長！ここで、どうしても言わせてください！'],[B,'私は小学生のとき、給食のプリンを取られたことがあり……'],[J,'……事件に関係ありますか。']],
+  ch:(m,C)=>[
+   {t:'「最後まで聞きましょう」',r:[[B,'……その日から、私は弁護士を目指したのです！'],[G,'（パチパチ……）']],p:10,e:{z:8,e:5,f:2},news:'弁護人が法廷で、小学生のころのプリンの思い出を熱く語った。'},
+   {t:'「関係ないので、やめてください」',r:[[B,'……はい。'],[J,'では続けます。']],e:{z:-3,f:4}},
+   {t:'一緒に泣く',a:1,r:[['あなた','（ぐすっ……）'],[B,'わかってくれますか！'],[J,'……時間がかかりますね。']],p:6,e:{z:12,e:8,s:4}},
+   {t:'「そのプリン、取ったのは検察官では？」',r:[[P,'……！？'],[B,'……まさか、お前だったのか！'],[J,'静粛に！']],e:{z:22,e:16},p:4,news:'弁護人と検察官の間で、昔のプリンをめぐる因縁が明らかになった（真偽は不明）。'},
+   {t:'時計を指さす',a:1,r:[[B,'……失礼しました。']],e:{z:-2}}]},
+ {id:'baiseki',name:'陪席裁判官の居眠り',where:'court',lines:C=>[['narr','ふと見ると、裁判長の隣の陪席裁判官が、こっくりこっくりと船をこいでいる。'],[G,'（寝てる……）']],
+  ch:(m,C)=>[
+   {t:'「陪席の方、起きてください」',r:[['左陪席','……は！起きてます！ずっと起きてました！'],[J,'（……後で話があります）']],e:{z:10,e:8,f:4},news:'審理中に、陪席裁判官が居眠りをしていたことが分かった。'},
+   {t:'小声で子守唄を歌う',a:1,r:[['narr','陪席裁判官は、すやすやと深い眠りに落ちた。'],[J,'……何をしているんですか。']],e:{z:18,e:14,f:-8},p:3},
+   {t:'見なかったことにする',a:1,r:[['narr','陪席裁判官は、判決の直前にきっちり目を覚ました。']],e:{z:2}},
+   {t:'木づちの音で起こす',a:1,r:[['narr','コンッ！'],['左陪席','はっ！有罪！……あ、すみません。'],[G,'（えーっ）']],e:{z:20,e:15,f:-4},news:'居眠りから覚めた陪席裁判官が、思わず「有罪」と口走った。'},
+   {t:'「私も少し眠いです」と正直に言う',r:[[J,'……がまんしてください。']],e:{z:6,s:-2,f:-3}}]},
+ {id:'tenpo',name:'出前の誤配達',where:'court',lines:C=>[['narr','ガチャ。扉が開き、出前の配達員が入ってきた。'],['配達員の男性','お待たせしました〜！カツ丼6人前です！'],[J,'……頼んでいません。']],
+  ch:(m,C)=>[
+   {t:'「間違いですよ」と伝える',r:[['配達員の男性','えっ、失礼しました〜！']],e:{z:4,f:2},p:2},
+   {t:'「せっかくなので、いただきましょう」',fx:{k:'bowls',at:'clerk'},r:[[J,'……今は審理中です。'],[G,'（いい匂い……）']],e:{z:20,e:16,s:-5,f:-10},p:6,news:'法廷にカツ丼6人前が誤って届けられ、「いただこう」と言い出す人物まで現れた。'},
+   {t:'「カツ丼は、取り調べで出るものでは」',r:[[P,'今は、出しません。'],[G,'（クスクス）']],e:{z:10,e:8}},
+   {t:'代金を払ってあげる',a:1,fx:{k:'bowls',at:'me'},r:[['配達員の男性','ありがとうございます！'],['narr','カツ丼6人前が、あなたの机に積まれた。']],e:{z:15,e:10},p:3},
+   {t:'被告人にすすめる',a:1,notIn:['defendant'],r:[[D,'……いいんですか？'],[B,'食べちゃだめです！']],e:{z:14,e:10,s:-3,f:-6}}]},
+ {id:'kodomo',name:'社会科見学',where:'court',lines:C=>[['narr','傍聴席に、社会科見学の小学生たちが30人ほど入ってきた。'],['小学生の傍聴人','ねえ、どの人が悪い人？'],['引率の先生','しーっ！']],
+  ch:(m,C)=>[
+   {t:'「悪い人かどうかを、今から決めるんだよ」',r:[['小学生の傍聴人','へぇ〜！'],[J,'……いい説明ですね。']],e:{z:-6,s:4,f:6},news:'社会科見学の小学生に、裁判の意味を分かりやすく説明する場面があった。'},
+   {t:'子どもたちに手を振る',a:1,r:[['小学生の傍聴人','わーい！'],[J,'……審理に集中してください。']],e:{z:12,e:6}},
+   {t:'「あの人です」と被告人を指さす',a:1,notIn:['defendant'],r:[[B,'異議あり！'],[D,'まだ決まってません！'],['小学生の傍聴人','こわ〜い。']],e:{z:18,e:15,s:-6,f:-12}},
+   {t:'「質問がある人？」と聞く',r:[['小学生の傍聴人','はい！裁判長の木づち、さわっていいですか！'],[J,'……だめです。']],p:4,e:{z:10,e:5}},
+   {t:'かっこいいポーズを決める',a:1,r:[['小学生の傍聴人','かっこいい〜！'],[G,'（なにしてんだ）']],e:{z:14,e:10},m:'cheer'}]},
+ {id:'aircon',name:'評議室のエアコン故障',where:'room',lines:C=>[['narr','ゴォォォ……ガタン。評議室のエアコンが止まった。部屋がどんどん暑くなっていく。'],['1番 会社員','あ、暑い……。'],['2番 主婦','早く決めて、外に出ましょうよ。']],
+  ch:(m,C)=>[
+   {t:'「暑さで判断を急ぐのは、よくないです」',r:[['4番 元校長','……その通りだ。'],['3番 大学生','うちわ、作りました。']],e:{z:-4},j:-2,p:4},
+   {t:'「じゃあ、急いで決めましょう」',r:[['5番 料理人','賛成！']],e:{z:4},p:0},
+   {t:'窓を全開にする',a:1,r:[['narr','外から、選挙カーの声が流れこんできた。'],['2番 主婦','……うるさいわね。']],e:{z:8},p:3},
+   {t:'みんなにアイスを配る',a:1,r:[['5番 料理人','気が利くな！'],[J,'……評議中ですよ。']],e:{z:6,e:5},j:4,p:3,news:'評議室のエアコンが故障し、裁判員がアイスを配る場面があった。'},
+   {t:'上着を脱いで、ネクタイを頭に巻く',a:1,r:[['1番 会社員','宴会じゃないんだから。'],[J,'……落ち着いてください。']],e:{z:15,e:10},p:2}]},
+];
+const HAPPEN_AT={defendant:['shoko','shonin','saishu','kekka'],juror:['shinri2','hyogi','vote'],judge:['shoko','shonin','hanketsu']};
+
+/* ---------- 長い審理で入る「補充の審理」 ---------- */
+function longNode(C,mode,nextId){
+  const wl=t=>C.wit.dog?'ワン？':t;
+  if(mode==='defendant') return {lines:[[J,'審理を延長します。裁判所から、被告人に補充の質問をします。'],[J,'この事件の争点は「'+C.issue+'」です。被告人、あなたの考えを聞かせてください。']],choices:[
+    {t:'「'+C.ninpi+'」',r:[[J,'……分かりました。']],e:{s:6},next:nextId},
+    {t:'「'+C.plea2+'」',r:[[P,'今のは、重要な発言ですね。'],[B,'（言わなくていいのに……）']],e:{s:-6,z:8},news:'補充質問で、被告人が思わぬ本音をこぼした。',next:nextId},
+    {t:'「その争点、もう一回言ってください」',r:[[J,'「'+C.issue+'」です。'],['あなた','……むずかしいですね。']],p:4,e:{z:6}},
+    {t:'「裁判長は、どう思いますか」',r:[[J,'……質問しているのは、私です。'],[G,'（逆に聞いた……）']],e:{z:12,e:8,s:-3},news:'被告人が裁判長に「どう思いますか」と逆に質問した。',next:nextId},
+    {t:'目を閉じて、30秒考える',a:1,r:[['narr','……法廷が静まりかえった。'],['あなた','……やっぱり、弁護人に任せます。']],p:6,e:{s:2},next:nextId},
+    {t:'「黙秘します」',r:[[J,'……分かりました。']],e:{s:-2},next:nextId}]};
+  if(mode==='judge') return {lines:[[J,'（判決の前に、もう少し確かめたいことがある……）'],['右陪席','裁判長、審理を続けますか？']],choices:[
+    {t:'「現場検証に行きます」',r:[['narr','法廷の全員で、事件の現場へ向かった。'],[P,'……ここが、問題の場所です。'],[J,'なるほど。よく分かりました。']],p:15,e:{f:15},news:'裁判長は全員を連れて、事件の現場の検証に出かけた。',next:nextId},
+    {t:'「検察官、追加の立証はありますか」',r:[[P,'では、改めて申し上げます。'+C.jur.p]],e:{f:6},next:nextId},
+    {t:'「弁護人、言い残したことは」',r:[[B,C.jur.d]],e:{f:6},next:nextId},
+    {t:'「証人を、もう一度呼んでください」',r:[[W,wl(C.wit.say2)],[J,'……ありがとうございました。']],e:{f:8},p:5,next:nextId},
+    {t:'「陪席の意見を聞かせてください」',r:[['右陪席','私は、争点は「'+C.issue+'」だと思います。'],['左陪席','……むにゃ。'],[J,'（寝てる……）']],e:{f:3,z:8},next:nextId},
+    {t:'「もう十分です」',r:[['右陪席','承知しました。']],next:nextId}]};
+  return {lines:[[J,'評議の前に、裁判員のみなさんから、証人や被告人に質問ができます。'],[J,'質問したい方は、どうぞ。']],choices:[
+    {t:'証人に「'+C.wq2[0].t.replace(/^「|」$/g,'')+'」',r:C.wq2[0].r,f:'m3',e:C.wq2[0].e,next:nextId},
+    {t:'被告人に「本当のところ、どうなんですか」',r:[[D,C.plea2],['あなた','（……なるほど）']],f:'m2',next:nextId},
+    {t:'証人に「'+C.wq[1].t.replace(/^「|」$/g,'')+'」',r:C.wq[1].r,e:{z:6},once:true},
+    {t:'検察官に「自信はありますか」',r:[[P,'……もちろんです。'],[G,'（今、ちょっと間があった）']],e:{z:5},once:true},
+    {t:'「早く評議したいです」',r:[[J,'分かりました。では、評議室へ。']],next:nextId},
+    {t:'手を挙げたまま、何も言わない',a:1,r:[[J,'……質問は？'],['あなた','……忘れました。'],[G,'（えぇ……）']],e:{z:12,e:6},p:3,next:nextId}]};
+}
+
+/* ---------- 場面ごとの「おまけ選択肢」（毎回ランダムに1〜2個） ---------- */
+function bonusPool(C,mode,id){
+  const W_=C.wit.dog?'証人の犬':'証人';
+  const common=[
+    {t:'水を一口飲む',a:1,r:[['narr','……少し落ち着いた。']],e:{z:-3},once:true},
+    {t:'法廷の時計をじっと見る',a:1,r:[[J,'……時間が気になりますか。'],['あなた','少しだけ。']],once:true},
+    {t:'深くため息をつく',a:1,r:[[G,'（今、ため息ついた？）']],e:{z:4},once:true},
+    {t:'「すみません、今どこまで進みましたか」',r:[[J,'……「'+C.title+'」の審理中です。'],[G,'（そこから？）']],e:{z:8,e:4},p:2,once:true},
+    {t:'傍聴席に向かって会釈する',a:1,r:[[G,'（会釈された……）']],e:{z:3},once:true},
+    {t:'メガネを、くいっと上げる',a:1,r:[['narr','……何も起きなかった。']],once:true}
+  ];
+  const D_={
+    shoko:[{t:'「その証拠、写真を撮ってもいいですか」',r:[[J,'法廷での撮影は禁止です。']],e:{z:6,s:-2},once:true},{t:'証拠に向かって拝む',a:1,r:[[P,'……拝まれても、証拠は変わりません。']],e:{z:10,e:6},once:true}],
+    shonin:[{t:'「'+W_+'さん、緊張してますか」',r:[[W,C.wit.dog?'ワン……':'……少し。']],e:{s:2},once:true},{t:W_+'にウインクする',a:1,r:[[W,C.wit.dog?'クゥン？':'……！？'],[P,'異議あり！証人への威圧です！']],e:{z:12,e:8,s:-6},once:true,news:'被告人が証人にウインクし、検察官が異議を申し立てた。'}],
+    saishu:[{t:'「最後に、母に一言いいですか」',r:[[J,'……手短に。'],['あなた','お母さん、ぼく、がんばったよ。'],[G,'（ぐすっ）']],e:{s:5,z:5},once:true},{t:'「三本締めで終わりましょう」',r:[[J,'……締めません。']],e:{z:10,e:8},once:true}],
+  };
+  const J_={
+    shinri:[{t:'被告人の靴下の色をメモする',a:1,r:[['あなた','（左右ちがう……と）']],e:{z:2},once:true},{t:'法廷の天井の高さを目測する',a:1,r:[['あなた','（6メートル……くらい）']],once:true}],
+    hyogi:[{t:'「おやつ休憩にしませんか」',r:[['2番 主婦','あら、いいわね。'],['4番 元校長','評議中だぞ。']],e:{z:6},once:true},{t:'ホワイトボードに図をかく',a:1,r:[['3番 大学生','……それ、何の図ですか。'],['あなた','……事件の流れです。たぶん。']],e:{z:4},j:3,once:true},{t:'「私の祖父の話ですが……」',r:[['1番 会社員','……事件と関係あります？'],['あなた','ないです。']],e:{z:8},once:true}],
+  };
+  const JU={
+    shoko:[{t:'「その証拠、ルーペで見せてください」',r:[[P,'……どうぞ。'],[J,'（よく見えない……）']],e:{f:3},p:3,once:true},{t:'証拠品をうっかり落とす',a:1,r:[['narr','ガシャン！'],[P,'裁判長！？']],e:{f:-6,z:12,e:8},once:true,news:'裁判長が証拠品を落とす場面があった。'}],
+    shonin:[{t:'「'+W_+'、お茶をどうぞ」',r:[[W,C.wit.dog?'ワン！':'……ありがとうございます。']],e:{f:2},once:true},{t:W_+'の服装をほめる',a:1,r:[[W,C.wit.dog?'ワフ！':'えっ……ありがとうございます。'],[P,'……裁判長？']],e:{f:-3,z:6},once:true}],
+    hanketsu:[{t:'判決文の誤字を見つけて直す',a:1,r:[['右陪席','……ありがとうございます。']],e:{f:4},p:3,once:true},{t:'「判決の前に、ドラムロールを」',r:[['書記官','……ダララララ……'],[G,'（やるんだ）']],e:{z:15,e:12,f:-6},once:true,news:'判決の直前、書記官が口でドラムロールを演奏した。'}],
+  };
+  const extra=(mode==='defendant'?D_:mode==='juror'?J_:JU)[id]||[];
+  return [...extra,...extra,...common]; // 場面専用のほうが出やすい
+}
+const BONUS_AT={defendant:['start','kiso','shoko','shoko2','shonin','shonin2','saishu'],juror:['start','shinri','shinri2','hyogi'],judge:['start','kiso','shoko','shoko2','shonin','shonin2','hanketsu']};
+
+/* ---------- 木の組み立て（毎回ちがう形にする） ---------- */
+function buildTreeVaried(C,mode){
+  const T=buildTree(C,mode);
+  const L=caseLen(C);
+  const redirect=(from,to,skip)=>{ for(const [k,n] of Object.entries(T)){ if(skip&&skip.includes(k)) continue; for(const ch of n.choices||[]) if(ch.next===from) ch.next=to; } };
+  // 短い審理：2つ目の証拠を飛ばす
+  if(L===1){
+    if(mode!=='juror'&&T.shoko2){ redirect('shoko2','shonin',['shoko2']); delete T.shoko2; }
+    if(mode==='juror'&&T.shinri&&T.shinri2){ // 審理が短い分、重要な証言は1回目の審理で出る
+      T.shinri.lines=[...(T.shinri.lines||[]),...C.jur.reveal];
+      T.shinri.choices.push({t:C.jur.memo2,a:1,r:[['あなた','（重要！）']],f:'m3',next:'hyogi'});
+      redirect('shinri2','hyogi',['shinri2']); delete T.shinri2;
+    }
+  }
+  // 長い審理：補充の審理を足す
+  if(L===3){
+    const tgt=mode==='defendant'?'saishu':mode==='juror'?'hyogi':'hanketsu';
+    if(T[tgt]){ redirect(tgt,'hoju'); T.hoju=longNode(C,mode,tgt); }
+  }
+  // 法廷ハプニング
+  const nEv=L===1?1:L===2?1+rnd(2):2+rnd(2);
+  const spots=shuffleArr(HAPPEN_AT[mode].filter(k=>k==='kekka'||T[k])).slice(0,nEv);
+  const pool=shuffleArr([...HAPPEN]);
+  const evs=[];
+  spots.forEach((spot,i)=>{
+    const inRoom=mode==='juror'&&spot==='vote';
+    const k=pool.findIndex(h=>h.where==='any'||(inRoom?h.where==='room':h.where==='court')); if(k<0) return;
+    const H=pool.splice(k,1)[0], id='hap'+i;
+    const ch=H.ch(mode,C).filter(c=>!(c.notIn&&c.notIn.includes(mode))).map(c=>({...c,r:remapLines(c.r,mode),next:c.next||spot,hap:H.name,fx:c.fx||H.chfx}));
+    // 1つだけ「何度でも押せる」寄り道を残すと単調なので、全部 next 付きにする
+    redirect(spot,id,[id]);
+    T[id]={lines:remapLines([['narr','―― ハプニング発生：'+H.name+' ――'],...H.lines(C)],mode),choices:shuffleArr(ch),hap:H.name,fx:H.fx};
+    evs.push(H.name);
+  });
+  // おまけ選択肢を足して、順番をまぜる
+  for(const id of BONUS_AT[mode]){
+    const n=T[id]; if(!n||!n.choices) continue;
+    const bp=shuffleArr(bonusPool(C,mode,id)); const used=new Set(); const base=n.choices.length; let add=base<=5?1+rnd(2):base===6?rnd(2):0;
+    for(const b of bp){ if(add<=0) break; if(used.has(b.t)) continue; used.add(b.t); n.choices.splice(rnd(n.choices.length+1),0,{...b,r:remapLines(b.r,mode)}); add--; }
+  }
+  Object.defineProperty(T,'__meta',{value:{len:L,haps:evs},enumerable:false});
+  return T;
+}
 /* =========================================================
    画面デザイン：ランディングページ ＋ 左メニューとタイルの画面
    ========================================================= */
@@ -3164,74 +3830,274 @@ const ADS=[
   ['静粛ゴム印','押すだけで静かになる（気がする）。法廷の必需品。'],['異議ありメガホン','声が3倍。使用は自己責任で。'],['ゴミ箱プリン','名前を書く欄つき。共用冷蔵庫でも安心。'],['RTA用ストップウォッチ','1/100秒まで計れる。判決の速さを競う方に。'],['傍聴席クッション','長い審理もこれで快適。'],['木づち型ペンライト','推しの裁判長を応援しよう。'],['証言台マイク（家庭用）','自宅で証人気分。'],['六法カレンダー','毎日ひとつ、法律の豆知識。'],['柴犬ポチのぬいぐるみ','「ワン」と鳴く。名誉は守られません。']];
 const WEATHER=['法廷周辺：ざわざわ のち 静粛','傍聴席：くもり ときどき どよめき','評議室：ぐるぐる 一時 多数決','証言台：にわか雨（証人の涙）','判決のち：おおむね晴れ','法廷内：異議あり 所により 却下'];
 function fill(s,f){ return s.replace(/\{(\w+)\}/g,(m,k)=>({tt:f.tt,t:f.t,end:f.end,who:f.who,absurd:f.C.absurd.name,court:f.court,title:f.C.title,kind:f.mode==='juror'?'裁判員裁判':'裁判',surprise:pick(['裏切る','くつがえす','さらに上回る'])})[k]??m); }
-function paperTemplate(){
+/* =========================================================
+   翌日の新聞（7種類の新聞 × 組み合わせで作るコメント）
+   ========================================================= */
+const PAPERS={
+  std:{name:'日刊ゴミ箱新聞',sub:'創刊百年　ゴミ箱の良心',w:3},
+  tab:{name:'夕刊ドッカン',sub:'毎日が大事件！',w:3},
+  kid:{name:'ゴミ箱こども新聞',sub:'しょうがくせいのための しんぶん',w:2},
+  pro:{name:'週刊 法曹ジャーナル',sub:'実務家のための専門紙',w:2},
+  gai:{name:'ザ・ゴミバコ・タイムズ 日本語版',sub:'世界が見たニッポン',w:2},
+  gos:{name:'週刊ヒソヒソ',sub:'あの人の“裏の顔”を追え',w:2},
+  loc:{name:'ゴミ箱平原日報',sub:'わがまちの毎日を届けます',w:2}
+};
+const wpick=o=>{ const ks=Object.keys(o); let t=ks.reduce((s,k)=>s+o[k],0)*Math.random(); for(const k of ks){ t-=o[k]; if(t<=0) return k; } return ks[0]; };
+
+/* ---------- 新聞の材料（この裁判で起きたことを集める） ---------- */
+function paperFacts2(){
   const f=paperFacts(), C=f.C;
-  const midashi=fill(pick(HEADS[f.id]||HEADS.tokubetsu),f);
-  const komidashi=fill(pick(KICKERS[f.speed]),f);
-  let body=fill(pick(LEADS),f);
-  S.news.forEach((n,i)=>{ body+=(i?pick(CONNECT):'')+n; });
-  S.events.forEach(ev=>{ body+=pick(CONNECT)+'「'+ev+'」という場面もあった。'; });
-  body+=pick(MODE_PARA[f.mode]);
-  if(f.mode==='judge') body+='裁判長の訴訟指揮には、'+(S.g.f>=60?pick(['「公正だった」と評価する声がある。','法曹関係者からも一定の評価が集まった。']):pick(['「公正さを欠いた」との批判が相次いでいる。','疑問の声が上がっている。']));
-  body+=pick(SPEED_PARA[f.speed])+pick(CLOSE);
-  const lvl=f.es>=60?'hi':f.es>=30?'mid':'lo';
-  const ex=(CASE_EXPERT[C.id]&&Math.random()<0.5)?CASE_EXPERT[C.id]:pick(EXPERTS[lvl]);
-  let pool=[...LETTERS.any,...(f.speed<=1?LETTERS.fast:[]),...(f.speed===3?LETTERS.slow:[]),...(f.es>=50?LETTERS.hot:LETTERS.calm),...(f.mode==='judge'?LETTERS.judge:[]),...(f.mode==='juror'?LETTERS.juror:[]),...(f.dog?LETTERS.dog:[]),...(f.id==='daisansha'?LETTERS.third:[])];
-  const letters=pickN(pool,3);
-  let ed=f.id==='daisansha'||f.mode==='judge'?EDITORIALS[5]:f.speed===0?EDITORIALS[1]:f.es>=60?EDITORIALS[0]:C.cat==='fun'?EDITORIALS[2]:f.mode==='juror'?EDITORIALS[4]:EDITORIALS[3];
-  if(Math.random()<0.3) ed=pick(EDITORIALS);
-  const q=pick(POLLS)[0]; const yes=clamp(Math.round(50+(f.es>=50?-20:15)+(Math.random()*30-15)),5,95);
-  return {midashi,komidashi,honbun:body,yushikisha:{katagaki:ex[0],comment:ex[1]},toushyo:letters.map(l=>({name:l[0],text:l[1]})),
-    shasetsu:{title:ed[0],text:ed[1]},poll:{q,yes,no:100-yes},ad:pick(ADS),weather:pick(WEATHER),gogai:f.speed===0,edition:f.speed===0?'号外':pick(['朝刊','夕刊']),gemini:false};
+  f.D=C.def.name; f.Wn=C.wit.name; f.side=verdictSide(); f.match=f.side&&f.side===C.truth;
+  const T=[];
+  const add=(x,w=1)=>T.push([x,w]);
+  add(f.t+'で終わった審理',1); add('「'+f.end+'」という結論',1); add(f.D+'被告の'+pick(['表情','受け答え','座り方','髪型']),0.6);
+  if(S.repQ>=2) add('同じ質問を'+S.repQ+'回くり返した場面',3);
+  if(S.repJ>=2) add('同じ意見を'+S.repJ+'回言い続けた裁判員',3);
+  if(S.news.some(n=>n.includes('歌'))) add('法廷に響いた歌声',3);
+  if(S.news.some(n=>n.includes('演説'))) add('最終陳述での大演説',2);
+  if(S.flags.has('自白')) add('開廷早々の自白',3);
+  if(S.flags.has('居眠り')) add('居眠りする裁判員',3);
+  if(S.third) add(f.who+'への有罪判決',4);
+  if(S.bribe) add('評議室に置かれたプリン',3);
+  if(S.pen>=10) add('合計'+S.pen+'秒のロスタイム',2);
+  if(S.g.z>=60) add('何度も鳴った木づち',2);
+  if(f.dog) add('証人の柴犬',2);
+  if(S.mode==='judge') add(S.g.f<40?'裁判長の自由すぎる訴訟指揮':S.g.f>=80?'裁判長の落ち着いた訴訟指揮':'裁判長の微妙な訴訟指揮',2);
+  for(const [h,act] of S.hapLog){ add(h+'の騒ぎ',2); add(h+'のときの「'+act+'」',3); }
+  f.topics=T; f.haps=S.hapLog;
+  f.top=()=>{ let t=T.reduce((s,x)=>s+x[1],0)*Math.random(); for(const x of T){ t-=x[1]; if(t<=0) return x[0]; } return T[0][0]; };
+  f.lenName=LEN_NAME[S.len||2];
+  return f;
 }
-async function showPaper(){
+
+/* ---------- コメントの部品 ---------- */
+const Q_OPEN=['正直、','いやあ、','ひとこと言わせてください。','あえて言えば、','率直に申し上げて、','笑い事ではありませんが、','孫に聞かれて困りました。','長年生きてきましたが、','ええと、','新聞を読んで、すぐに筆をとりました。','','',''];
+const Q_BODY=['{x}には、あきれてものも言えません。','{x}が、すべてを物語っています。','{x}だけで、ご飯3杯いけます。','{x}は、教科書に載せるべきです。悪い例として。','{x}を見て、裁判員に選ばれるのが楽しみになりました。','{x}のせいで、今夜は眠れそうにありません。','{x}について、家族会議が開かれました。','{x}を、うちの犬も真剣に見ていました。','{x}こそ、令和の司法の姿です。','{x}は、さすがに想定外でした。','{x}を、来年の文化祭の劇にします。','{x}の件で、職場の朝礼が30分延びました。','{x}に、思わず拍手してしまいました。','{x}について法律の先生に電話したら、先生も笑っていました。','{x}の話題で、商店街の福引きが中止になりました。','{x}を思い出すたびに、お茶を吹き出してしまいます。','{x}。これを見るために税金を払っているのかもしれません。','{x}を、亡くなった祖父にも見せたかった。','{x}を、全国の小学校で上映してほしい。','{x}で、私の中の何かが目覚めました。','{x}について、3時間語れます。','{x}は、正直ちょっとうらやましかった。'];
+const Q_CLOSE=['','','','（怒）','以上です。','知らんけど。','二度とやらないでほしい。','次回作に期待します。','でも嫌いじゃない。','ごちそうさまでした。','反省してください。','ちょっと泣きました。'];
+const Q_WHO=['会社員','学生','主婦','タクシー運転手','元裁判官','パン屋','僧侶','漁師','保育士','プロゲーマー','占い師','落語家','郵便局員','美容師','銭湯の番台','農家','ラーメン店主','引退した探偵','柴犬の飼い主','銀行員','宇宙飛行士志望','書道家','郵便配達員','バス運転手','警備員','元検察官','声優','花屋','整体師','ペンギンの飼育員','魚屋','たこ焼き屋','フリーター','昆虫学者','大家さん'];
+const AGES=['20代','30代','40代','50代','60代','70代','80代'];
+function voice(f){
+  const who=Math.random()<0.08?['小学生','10歳']:[pick(Q_WHO),pick(AGES)];
+  return {name:who.join('・'),text:pick(Q_OPEN)+pick(Q_BODY).replace('{x}',f.top())+pick(Q_CLOSE)};
+}
+const EX_WHO=['法学者（架空大学教授）','元最高裁調査官（架空）','刑事訴訟法の研究者','行動経済学者','スポーツ科学の専門家','天文学者','茶道の家元','気象予報士','鉄道評論家','栄養士','タイムキーパー協会理事','元書記官','時計職人','劇作家','危機管理コンサルタント','ゲームデザイナー','心理学者（架空大学）','司法記者歴30年のベテラン','犬の訓練士','謎の専門家'];
+const EX_FIELD=['刑事手続き','行動経済学','スポーツ科学','天体の運行','茶の湯の作法','気象学','鉄道ダイヤ','栄養学','時間の管理','舞台演出','危機管理','ゲームバランス','群衆心理','犬のしつけ'];
+const EX_JUDGE=['前例がない','きわめて興味深い','看過できない','百年に一度の出来事だ','正直よく分からない','美しいとさえ言える','かなり危うい','見事というほかない','議論の余地が大きい'];
+const EX_END=['今後の議論を待ちたい。','関係者は猛省すべきだ。','私も一度、傍聴してみたい。','次の学会で取り上げる。','これ以上はノーコメントだ。','時代が追いついていないのかもしれない。','孫にも説明できない。'];
+function expert(f){
+  const C=f.C, w=pick(EX_WHO);
+  if(C.cat==='real' && Math.random()<0.55){
+    const ok=f.match;
+    return {katagaki:w,comment:'モデルになった実際の判例（'+C.ref+'）と比べると、今回の結論は'+(f.side?(ok?'判例と同じ方向だ。':'判例とは逆の方向だ。'):'そもそも判断に至っていない。')+pick(['速さはともかく、筋は通っている。','どこで道を踏み外したのか、検証が必要だ。','判例を知っていたのかどうか、聞いてみたい。','百年後の教科書にどう書かれるか楽しみだ。'])};
+  }
+  if(CASE_EXPERT[C.id]&&Math.random()<0.25) return {katagaki:CASE_EXPERT[C.id][0],comment:CASE_EXPERT[C.id][1]};
+  return {katagaki:w,comment:f.top()+'は、'+pick(EX_FIELD)+'の観点から見ても'+pick(EX_JUDGE)+'。'+pick(EX_END)};
+}
+
+/* ---------- 見出し（新聞ごとに口調を変える） ---------- */
+const HEAD2={
+  tab:['{D}被告、{x}で法廷{verb}!!','衝撃!!「{end}」','{tt}裁判、まさかの{t}決着!?','【独占】{x}の真相','号泣、怒号、そして「{end}」','{t}!!　{tt}裁判が{verb}','「{end}」に列島騒然!!'],
+  kid:['さいばんの けっか「{end}」','{tt}じけん、どうなった？','{t}で おわった さいばん','ほうていで「{x}」！？','みんなで かんがえよう　{tt}じけん'],
+  pro:['{tt}事件——{end}（{court}）','審理時間{t}　{modeName}の運用に課題','【速報判例】{tt}事件','{tt}事件にみる手続の課題','実務の現場から　{tt}事件の{t}'],
+  gai:['日本の法廷、{t}で「{end}」','「これがニッポンの裁判だ」——{tt}事件','日本の小さな法廷で、何が起きたのか','{D}氏の裁判、世界が注目','クールジャパンか、カオスジャパンか'],
+  gos:['{D}の“裏の顔”','関係者A氏が明かす「{x}」の舞台裏','本誌だけが知る{tt}裁判の{t}','法廷の“あの人”に直撃！','「{end}」の裏で泣いた人、笑った人'],
+  loc:['地元の法廷に全国の目','{tt}事件、町が沸いた{t}','{court}で「{end}」　商店街は号外配り','わがまちの裁判、また話題に','{x}に町内会がざわつく']
+};
+const VERB=['揺らす','ジャック','大混乱','制圧','炎上','爆走','完全支配'];
+function fill2(s,f){ return fill(s,f).replace(/\{(\w+)\}/g,(m,k)=>({D:f.D,x:f.top(),verb:pick(VERB),issue:f.C.issue,modeName:f.mode==='juror'?'裁判員裁判':f.mode==='judge'?'訴訟指揮':'被告人質問'})[k]??m); }
+
+/* ---------- 本文 ---------- */
+function bodyFor(st,f){
+  const C=f.C; let b='';
+  if(f.id==='juugeki'){ const who=f.mode==='judge'?'審理を指揮していた裁判長':'裁判員の一人'; const v=S.victim||'関係者';
+    return (st==='gai'?'【ゴミ箱平原発】':'')+f.court+'で「'+C.title+'」の審理が開かれていた最中、'+who+'が突然拳銃を取り出し、'+v+'を撃った。'+v+'は死亡した。'+who.replace(/の一人$/,'')+'は、その場で警備員に取り押さえられ、現行犯逮捕された。'
+      +'傍聴席には悲鳴が響き、審理は中止された。関係者によると、逮捕された人物は「早く終わらせたかった」という趣旨の話をしているという。'+(st==='pro'?'法廷警備の在り方が改めて問われる事態となった。':'裁判所は、入口での持ち物検査の見直しを検討している。'); }
+  const evs=[...S.news,...S.events.map(e=>'「'+e+'」という場面もあった。')];
+  const hapTxt=f.haps.map(([h,a])=>pick(['審理の途中には'+h+'が起き、「'+a+'」という対応がとられた。',h+'のハプニングに見舞われたが、'+pick(['「'+a+'」でしのいだ。','「'+a+'」という一幕で、さらに混乱した。']),'さらに'+h+'も発生。'+pick(['法廷は一時騒然となった。','誰も予想しなかった展開だった。'])]));
+  const mix=shuffleArr([...evs,...hapTxt]).slice(0,4);
+  if(st==='kid'){
+    b='きのう、'+f.court+'で「'+f.C.title+'」の さいばんが ありました。';
+    b+='うたがわれたのは '+f.D+'さんです。さいばんでは「'+C.issue+'」が もんだいに なりました。';
+    if(mix.length) b+='さいばんの とちゅうで、'+mix[0]+' ';
+    b+='さいごに「'+f.end+'」という けっかに なりました。かかった じかんは '+f.t+'です。';
+    b+=pick(['みんなは どう おもいますか？','おうちの人と はなしあってみましょう。','さいばんは、ほんとうは もっと しずかな ところです。']);
+    return b;
+  }
+  if(st==='tab'){
+    b=pick(['とんでもない裁判だ！','またしても、あの法廷がやらかした！','前代未聞！　いや前代未聞すぎる！'])+f.court+'で開かれた「'+C.title+'」の裁判は、わずか'+f.t+'で「'+f.end+'」！　';
+    mix.forEach(x=>{ b+=x.replace(/。$/,'！')+' '; });
+    b+=pick(['傍聴席は大興奮、ネットは大炎上！','現場はまさにお祭り騒ぎだった！','本紙記者も、思わず二度見した！'])+'（取材班）';
+    return b;
+  }
+  if(st==='pro'){
+    b=''+f.court+'は、いわゆる「'+C.title+'」について、「'+f.end+'」との判断を示した（審理時間'+f.t+'、審理の区分は「'+f.lenName+'」）。';
+    b+='本件の争点は「'+C.issue+'」である。';
+    if(C.cat==='real') b+='本件のモデルは'+C.ref+'であり、'+(f.side?(f.match?'結論は判例の立場と一致する。':'結論は判例の立場と異なる。'):'本件では実体判断に至っていない。');
+    if(mix.length) b+='なお、手続の過程では、'+mix.slice(0,2).join('')+'';
+    b+=pick(['実務への影響は限定的とみられるが、手続の在り方には検討の余地がある。','迅速な審理と適正手続の両立という古くて新しい問題を提起した事例といえよう。','評釈の公刊が待たれる。']);
+    return b;
+  }
+  if(st==='gai'){
+    b='【ゴミ箱平原発】日本の小さな法廷で、それは起きた。';
+    b+=f.D+'という名の被告人をめぐる「'+C.title+'」の裁判は、わずか'+f.t+'で「'+f.end+'」という結論に達したのだ。';
+    if(mix.length) b+='目撃者によれば、'+mix.slice(0,2).join('');
+    b+='「'+pick(['こんな裁判は、私の国では見たことがない。','ニッポンの司法は、ミステリアスだ。','次は家族を連れて傍聴に来たい。'])+'」と、ある外国人観光客は語った。';
+    b+=pick(['ニッポンの司法は、どこへ向かうのだろうか。','世界は今、この小さな法廷に注目している。','これもまた、日本の文化なのかもしれない。']);
+    return b;
+  }
+  if(st==='gos'){
+    b='「あの日の法廷は、異常でしたよ」――そう声をひそめるのは、現場にいた関係者A氏だ。';
+    b+='「'+C.title+'」の裁判は'+f.t+'で「'+f.end+'」。だが本誌の取材で、その舞台裏が見えてきた。';
+    if(mix.length) b+='A氏によれば、'+mix[0];
+    b+='さらに傍聴人のB子さん（仮名）は「'+f.top()+'のとき、'+pick(['あの人の目が笑っていなかった','検察官が小さくガッツポーズしていた','裁判長がこっそりあくびをしていた','書記官がメモを取るふりをしていた'])+'」と明かす。';
+    b+=pick(['本誌は今後も、この裁判を追い続ける。','真相は、まだ闇の中だ。','次号、さらに衝撃の事実が明らかに！？']);
+    return b;
+  }
+  if(st==='loc'){
+    b='わがまちの'+f.court+'で、「'+C.title+'」の裁判が開かれ、「'+f.end+'」の判決が出た。審理は'+f.t+'。';
+    if(mix.length) b+=mix.slice(0,2).join('');
+    b+='裁判所前の商店街では、'+pick(['判決を祝う「ゴミ箱まんじゅう」が売り出された。','号外を配る町内会長の姿があった。','たこ焼き屋に長い行列ができた。','記念撮影をする観光客でにぎわった。']);
+    b+='町長は「'+pick(['町の名前が全国に広まるのはありがたいが、複雑な気持ちだ。','次は、もう少し静かな裁判でお願いしたい。','観光資源として活用を検討したい。'])+'」とコメントした。';
+    return b;
+  }
+  b=fill(pick(LEADS),f);
+  mix.forEach((n,i)=>{ b+=(i?pick(CONNECT):'')+n; });
+  b+=pick(MODE_PARA[f.mode]);
+  if(f.mode==='judge') b+='裁判長の訴訟指揮には、'+(S.g.f>=60?pick(['「公正だった」と評価する声がある。','法曹関係者からも一定の評価が集まった。']):pick(['「公正さを欠いた」との批判が相次いでいる。','疑問の声が上がっている。']));
+  b+=pick(SPEED_PARA[f.speed])+pick(CLOSE);
+  return b;
+}
+
+/* ---------- 紙面のコーナー ---------- */
+const SENRYU=['静粛に　言うたび増える　ざわめきよ','異議ありと　言ってみたくて　傍聴へ','木づち鳴る　わが家の夕飯　まだかしら','判決を　待つ間にプリン　食べたくなる','証人の　しどろもどろに　親近感','自白して　早く帰りて　昼寝する','評議室　おやつの数で　もめる六人','RTA　判決までの　世界記録','裁判長　くしゃみひとつで　休廷に','黙秘権　夫婦げんかで　使いたい','傍聴席　柴犬だけが　まじめ顔','同じこと　三回聞けば　真実に？','有罪か　無罪か決める　六十秒','起訴状を　読み上げる声　子守唄','判例を　調べた夜は　夢に出る','法廷の　時計ばかりが　気にかかる','停電に　真実までも　見えなくなり','着メロが　演歌で全員　ふりかえる'];
+const URANAI_SIGN=['被告人座','検察官座','弁護人座','証人座','裁判長座','裁判員座','書記官座','傍聴人座','柴犬座'];
+const URANAI_TXT=['思わぬ一言が運命を変える日。','黙っているのが吉。','同じことを3回言うと幸運が。','プリンは冷蔵庫に名前を書いて。','木づちの音に注意。','早めの自白が吉……かも。','時計を見すぎないように。','ネクタイの柄で運気アップ。'];
+const LUCKY=['木づち','六法全書','プリン','傍聴券','ストップウォッチ','付せん','老眼鏡','柴犬のぬいぐるみ','カツ丼'];
+const TEISEI=['昨日の本紙で「{D}被告は終始落ち着いていた」とあったのは「{D}被告は終始落ち着いていなかった」の誤りでした。','昨日の本紙「{tt}事件」の記事で、審理時間を「{t}」としましたが、正しくは「{t}（体感では3時間）」でした。','昨日の本紙で、裁判長の写真として掲載したのは、傍聴席の柴犬でした。おわびして訂正します。','昨日の本紙で「静粛に」とあったのは「静粛にしてください本当に」の誤りでした。','昨日の本紙の見出しで「異議あり」とあったのは、記者の個人的な感想でした。'];
+const BANGUMI=[['19:00','再現ドラマ「{title}」　主演：知らない俳優'],['20:00','緊急特番　{t}の真実'],['21:00','法廷グルメ紀行　裁判所の食堂を食べ尽くす'],['22:00','ドキュメント　ある書記官の一日'],['23:00','深夜の木づちラジオ'],['19:30','クイズ　判決はどっち！？'],['20:45','動物たちの法廷（再）'],['22:30','ニュース　ゴミ箱ウオッチ']];
+const KYUJIN=['急募：静粛係（声の大きい方歓迎）','募集：傍聴席の座布団係','求む：木づちの修理職人','アルバイト：裁判所の時計を見張る人','募集：判決文の誤字を探す人（虫めがね支給）'];
+const TANSHIN=['ゴミ箱市の公園で、プリンの形をした雲が観測された。','市立図書館で「六法全書」の貸し出しが急増している。','裁判所の食堂に新メニュー「判決カレー」が登場した。','近所の小学校で「裁判ごっこ」が流行しているという。','商店街の福引きで、1等の「傍聴券」が出た。','動物園のペンギンが、なぜか一列に並んで行進した。','市内の時計店で、ストップウォッチが売り切れた。'];
+const KOTOBA={'判決':'さいばんで、さいごに きまる こと。','起訴':'けんさつかんが「さいばんで しらべてください」と おねがいする こと。','証人':'じけんについて しっていることを はなす 人。','弁護人':'うたがわれた 人の みかたを する 人。','裁判員':'ふつうの 人の なかから えらばれて、さいばんに さんかする 人。','無罪':'つみは ない、と きまる こと。'};
+function yonkoma(){
+  const L=S.log.filter(l=>l[1]&&l[1].length<=34&&!l[1].startsWith('▶')&&!l[1].startsWith('―'));
+  if(L.length<4) return null;
+  const n=L.length, idx=[0,Math.floor(n*0.35),Math.floor(n*0.7),n-1];
+  return idx.map((i,k)=>['起','承','転','結'][k]+'　'+(L[i][0]?L[i][0]+'「'+L[i][1]+'」':L[i][1]));
+}
+function sections(st,f,base){
+  const E=escapeHtml, C=f.C, sec=[];
+  const box=(h,html,cls='')=>sec.push('<div class="pbox '+cls+'"><h4>'+h+'</h4>'+html+'</div>');
+  const ex=base.yushikisha, letters=base.toushyo, ed=base.shasetsu, poll=base.poll;
+  const pollHtml='<div class="pq">'+E(poll.q)+'</div><div class="pb"><i style="width:'+poll.yes+'%"></i></div><div class="pl"><span>はい '+poll.yes+'%</span><span>いいえ '+poll.no+'%</span></div>';
+  const letHtml=n=>letters.slice(0,n).map(l=>'<div class="lt">'+E(l.text||'')+'（'+E(l.name||'読者')+'）</div>').join('');
+  const build={
+    ex:()=>box(st==='kid'?'せんせいの ひとこと':st==='gos'?'専門家はこう見る':'識者の目','<div>'+E(ex.katagaki||'')+'「'+E(ex.comment||'')+'」</div>'),
+    koe:()=>box(st==='kid'?'みんなの こえ':st==='loc'?'まちの声':st==='gai'?'日本の人々の声':st==='tab'?'街の声!!':'読者の声',letHtml(3)),
+    ed:()=>box(st==='pro'?'巻頭言':st==='tab'?'ドッカン論説':'社説','<b>'+E(ed.title)+'</b><div>'+E(ed.text)+'</div>','ed'),
+    poll:()=>box(st==='kid'?'アンケート':'緊急世論調査',pollHtml,'poll'),
+    senryu:()=>box(st==='kid'?'こども せんりゅう':'法廷川柳',pickN(SENRYU,2).map(s=>'<div class="lt sr">'+E(s)+'<small>（'+E(pick(Q_WHO))+'）</small></div>').join('')),
+    uranai:()=>box('今日の運勢',pickN(URANAI_SIGN,3).map((z,i)=>'<div class="lt">'+(i===0?'1位':i===1?'5位':'12位')+'　'+z+'：'+E(pick(URANAI_TXT))+'（ラッキーアイテム：'+pick(LUCKY)+'）</div>').join('')),
+    teisei:()=>box('おわびと訂正','<div>'+E(fill2(pick(TEISEI),f))+'</div>','small'),
+    tv:()=>box('今夜のテレビ',pickN(BANGUMI,3).sort((a,b)=>a[0]<b[0]?-1:1).map(b=>'<div class="lt"><b>'+b[0]+'</b>　'+E(fill2(b[1],f))+'</div>').join('')),
+    shisu:()=>{ const z=Math.round(S.g.z), e=enjoScore(); const row=(n,v,d)=>'<div class="lt idx">'+n+'<b>'+v+'</b><span class="'+(d>=0?'up':'dn')+'">'+(d>=0?'▲':'▼')+Math.abs(d)+'</span></div>'; box('ゴミ箱指数',row('傍聴席の熱気',z,z-30)+row('炎上指数',e,e-40)+row('静粛度',100-z,30-z)+row('プリン相場',(120+rnd(80))+'円',rnd(21)-10)); },
+    koma:()=>{ const k=yonkoma(); if(k) box(st==='kid'?'4コマ まんが（ことばだけ）':'4コマ劇場「法廷の一日」',k.map(x=>'<div class="lt">'+E(x)+'</div>').join(''),'koma'); },
+    kyujin:()=>box('求人','<div>'+E(pick(KYUJIN))+'</div>','small'),
+    tanshin:()=>box(st==='loc'?'まちの話題':'短信',pickN(TANSHIN,2).map(t=>'<div class="lt">'+E(t)+'</div>').join('')),
+    kotoba:()=>box('ことばの いみ',pickN(Object.entries(KOTOBA),3).map(([k,v])=>'<div class="lt"><b>'+k+'</b>…'+v+'</div>').join('')),
+    gai:()=>box('海外の反応',[0,1].map(()=>'<div class="lt">「'+E(pick(['ニッポンの裁判は速すぎて、まばたきする間に終わった。','私の国でも「'+f.top()+'」を導入すべきだ。','次の旅行は、ゴミ箱平原の裁判所に決めた。','この裁判を見て、日本語を勉強しはじめた。',''+f.D+'は英雄なのか、それとも……？']))+'」（'+pick(['会社員・30代','学生・20代','旅行者・40代','料理人・50代'])+'）</div>').join(''))
+  };
+  const PLAN={
+    std:['ex','koe','ed','poll',pick(['senryu','shisu','tv','koma']),pick(['teisei','tanshin','uranai'])],
+    tab:['koe','shisu','uranai',pick(['koma','tv','senryu']),pick(['ex','poll'])],
+    kid:['kotoba','koe','senryu',pick(['poll','koma','ex'])],
+    pro:['ex','ed',pick(['poll','shisu']),pick(['tanshin','kyujin','teisei'])],
+    gai:['gai','ex','koe',pick(['poll','shisu','tv'])],
+    gos:['koe','ex',pick(['uranai','tv','koma']),pick(['teisei','kyujin'])],
+    loc:['tanshin','koe','senryu',pick(['poll','tv','kyujin','ed'])]
+  }[st];
+  // 毎回、一部をランダムに差しかえる
+  const extras=shuffleArr(['senryu','uranai','teisei','tv','shisu','koma','kyujin','tanshin'].filter(k=>!PLAN.includes(k)));
+  let plan=[...PLAN]; if(Math.random()<0.6&&extras.length) plan.splice(1+rnd(plan.length-1),1,extras[0]);
+  if(f.id==='juugeki') plan=['ex','koe','ed','poll'];
+  [...new Set(plan)].forEach(k=>build[k]&&build[k]());
+  return sec.join('');
+}
+
+/* ---------- テンプレートで記事を作る ---------- */
+function paperTemplate(){
+  const f=paperFacts2(), C=f.C;
+  const w={...Object.fromEntries(Object.entries(PAPERS).map(([k,v])=>[k,v.w]))};
+  if(f.es>=60){ w.tab+=3; w.gos+=2; } if(f.es<25){ w.pro+=2; w.std+=1; }
+  if(f.dog||C.cat==='fun') w.kid+=1; if(f.serious){ w.tab=0.3; w.gos=0.1; w.loc=0.4; w.kid=0; w.pro+=2; } if(C.cat==='real') w.pro+=1; if(S.hapLog.length>=2) w.loc+=1;
+  { const lp=store.get('lastPaper',null); if(lp&&w[lp]) w[lp]=Math.max(0.3,w[lp]-2); }
+  const st=f.id==='juugeki'?pick(['std','std','gai','pro']):wpick(w);
+  const midashi=(st==='std'||f.id==='juugeki')?fill(pick(HEADS[f.id]||HEADS.tokubetsu),f):fill2(pick(HEAD2[st]),f);
+  const komidashi=f.id==='juugeki'?'傍聴人らの目の前で　'+(S.victim||'関係者')+'死亡':st==='kid'?'かかった じかん：'+f.t:st==='tab'?fill2(pick(['審理{t}!!　{x}に絶句','{x}、現場は大パニック','傍聴人「{x}が忘れられない」']),f):fill(pick(KICKERS[f.speed]),f);
+  const body=bodyFor(st,f);
+  const ex=f.id==='juugeki'?(x=>({katagaki:x[0],comment:x[1]}))(pick(JUUGEKI_EX)):expert(f);
+  const lvl=f.es>=60?'hi':f.es>=30?'mid':'lo';
+  const old=[...LETTERS.any,...(f.speed<=1?LETTERS.fast:[]),...(f.speed===3?LETTERS.slow:[]),...(f.es>=50?LETTERS.hot:LETTERS.calm),...(f.mode==='judge'?LETTERS.judge:[]),...(f.dog?LETTERS.dog:[]),...(f.id==='daisansha'?LETTERS.third:[])].map(l=>({name:l[0],text:l[1]}));
+  let letters=[voice(f),voice(f),Math.random()<0.5?pick(old):voice(f)];
+  if(f.id==='juugeki') letters=pickN(JUUGEKI_LET,3).map(l=>({name:l[0],text:l[1]}));
+  const edT=[['速さより確かさを','{x}をどう考えるか。迅速な審理は大切だが、時計ばかり見ていては天秤が傾く。'],['法廷は舞台ではない','{x}に象徴されるように、今回の審理は秩序を欠いた。裁判の重みを、関係者は改めて考えるべきだ。'],['笑いの奥にあるもの','{x}は笑い話として語られるだろう。だが、そこには「{issue}」という真剣な問いが隠れている。'],['市民の目が試される','{x}。この裁判をどう見るかは、私たち一人ひとりに委ねられている。'],['判決のあとで','「{end}」。結論の是非はともかく、{x}をめぐる議論は、しばらく続きそうだ。']];
+  const e0=f.id==='juugeki'?pick(JUUGEKI_ED):pick(edT); const ed=Math.random()<0.6?{title:e0[0],text:fill2(e0[1],f)}:(x=>({title:x[0],text:x[1]}))(f.id==='daisansha'||f.mode==='judge'?EDITORIALS[5]:pick(EDITORIALS));
+  const pq=f.id==='juugeki'?pick(['法廷の警備を強化すべきだと思いますか','裁判所に金属探知機は必要だと思いますか']):pick([...POLLS.map(p=>p[0]),f.top()+'は許されると思いますか','「'+f.end+'」に納得できますか','あなたも'+f.D+'被告と同じことをしますか','この裁判を映画化すべきだと思いますか']);
+  const yes=clamp(Math.round(50+(f.es>=50?-20:15)+(Math.random()*40-20)),3,97);
+  return {style:st,midashi,komidashi,honbun:body,yushikisha:ex,toushyo:letters,shasetsu:ed,poll:{q:pq,yes,no:100-yes},ad:pick(ADS),weather:pick(WEATHER),gogai:f.speed===0||(st==='tab'&&f.es>=70),edition:st==='tab'?'夕刊':st==='pro'||st==='gos'?'第'+(100+rnd(900))+'号':f.speed===0?'号外':pick(['朝刊','夕刊']),gemini:false,_f:f};
+}
+const JUUGEKI_LET=[['会社員・40代','法廷が安全な場所でなくなったら、誰が裁判を信じるのでしょう。'],['元裁判官・70代','半世紀法廷に立ったが、こんなことは一度もなかった。'],['大学生・20代','ゲームの話かと思ったら本当でした。言葉が出ません。'],['主婦・50代','亡くなった方のご家族を思うと、胸が痛みます。'],['警備員・60代','入口の持ち物検査は、もっと厳しくするべきです。'],['弁護士・30代','同業者として、ただただ悲しい。'],['高校教師・40代','「早く終わらせたかった」という動機に、背筋が寒くなりました。'],['タクシー運転手・50代','裁判所の前を通るたびに思い出しそうです。']];
+const JUUGEKI_EX=[['危機管理の専門家','法廷の入口で武器をどう止めるか。警備体制の総点検が必要だ。'],['刑事法学者','動機が「審理を早く終わらせるため」とされる点で、極めて異例の事件だ。'],['元書記官','法廷にいた全員が目撃者になった。心のケアも欠かせない。'],['犯罪心理学者','速さへの執着が、人をここまで追いつめるのかもしれない。']];
+const JUUGEKI_ED=[['法廷の安全を守れ','裁判の場で命が奪われた。司法の根幹が揺らいだと言ってよい。警備の見直しを急ぐべきだ。'],['速さは何のためか','「早く終わらせたかった」。この一言が重い。裁判は競争ではない。'],['犠牲を無駄にするな','法廷で起きた悲劇を、二度と繰り返してはならない。関係者には再発防止の徹底を求めたい。']];
+const PAPER_TONE={std:'硬い全国紙の文体',tab:'「!!」を多用する、大げさで勢いのあるタブロイド夕刊紙の文体',kid:'ひらがなを多めにした、小学生向けのやさしい新聞の文体',pro:'法律家向け専門紙の、乾いた硬い文体（判例評釈ふう）',gai:'外国の新聞を日本語に翻訳したような、少しぎこちない翻訳調',gos:'「関係者A氏」などが出てくる、ひそひそ話ふうの週刊誌の文体',loc:'商店街や町長が出てくる、のんびりした地方紙の文体'};
+async function showPaper(opt){
   const C=S.case;
   if(!S.paper){
     const base=paperTemplate();
     if(hasKey()){
       overlay('<div class="wrap"><div class="loading"><div class="spin"></div>記者が記事を書いています…</div></div>');
       try{
-        const facts=S.news.concat(S.events.map(e=>'出来事：'+e));
-        const prompt=`あなたは架空の新聞「日刊ゴミ箱新聞」の記者です。昨日の裁判について、ゲームのエンディング用の風刺記事を書いてください。毎回、見出しの言い回し・切り口・文体を変えてください。
+        const facts=S.news.concat(S.events.map(e=>'出来事：'+e),S.hapLog.map(([h,a])=>'ハプニング：'+h+'（対応：'+a+'）'));
+        const prompt=`あなたは架空の新聞「${PAPERS[base.style].name}」の記者です。昨日の裁判について、ゲームのエンディング用の風刺記事を書いてください。
+文体：${PAPER_TONE[base.style]}
+切り口：${pick(['いちばん変だった出来事に注目する','審理の速さに注目する','被告人の人柄に注目する','傍聴席の反応に注目する','裁判のあとの町の様子に注目する','実際の判例との違いに注目する'])}。決まり文句は使わず、この裁判だけの具体的な出来事を必ず2つ以上入れること。
 ${caseText(C)}
 法廷：${LV.name}
 プレイヤーの役：${roleText()}
 結末：${endingName()}
-審理時間：${fmtJa(S.total)}（短いほど拙速だと批判される）
+審理時間：${fmtJa(S.total)}（審理の長さ：${LEN_NAME[S.len||2]}）
 炎上度：${enjoScore()}／100（高いほど激しく叩く）
 ${S.mode==='judge'?'裁判長の公正さ：'+Math.round(S.g.f)+'／100\n':''}法廷で起きたこと：
 ${facts.join('\n')||'特に目立った出来事はなし'}
 最後の流れ：
 ${S.log.slice(-8).map(l=>(l[0]?l[0]+'：':'')+l[1]).join('\n')}
 
-ルール：本物の新聞らしい硬い文体で、内容はおもしろく。実在の人物・団体は出さない。人が亡くなった事件では、被害者や遺族をからかわない（批判の矛先は法廷の騒ぎや審理の速さに向ける）。有識者や投書の人は肩書きだけ（例：法学者、会社員・40代）。
+ルール：内容はおもしろく。実在の人物・団体は出さない。人が亡くなった事件では、被害者や遺族をからかわない（批判の矛先は法廷の騒ぎや審理の速さに向ける）。有識者や投書の人は肩書きだけ（例：法学者、パン屋・40代）。投書は3人とも、ちがう出来事について、ちがう口調で書く。
 出力はJSONだけ：
 {"midashi":"見出し（20文字以内）","komidashi":"小見出し（30文字以内）","honbun":"本文（250〜350文字）","yushikisha":{"katagaki":"肩書き","comment":"コメント（80文字以内）"},"toushyo":[{"name":"肩書き・年代","text":"投書（50文字以内）"},{"name":"","text":""},{"name":"","text":""}],"shasetsu":{"title":"社説の題（15文字以内）","text":"社説（100文字前後）"},"poll":{"q":"世論調査の質問（25文字以内）","yes":0から100の数字}}`;
         const r=await askGemini(prompt); if(!r.midashi||!r.honbun) throw new Error('記事の形が崩れていました');
         const yes=clamp(+((r.poll||{}).yes)||base.poll.yes,0,100);
-        S.paper={...base,...r,shasetsu:(r.shasetsu&&r.shasetsu.text)?r.shasetsu:base.shasetsu,poll:(r.poll&&r.poll.q)?{q:r.poll.q,yes,no:100-yes}:base.poll,gemini:true};
+        S.paper={...base,...r,yushikisha:(r.yushikisha&&r.yushikisha.comment)?r.yushikisha:base.yushikisha,toushyo:Array.isArray(r.toushyo)&&r.toushyo.length?r.toushyo:base.toushyo,shasetsu:(r.shasetsu&&r.shasetsu.text)?r.shasetsu:base.shasetsu,poll:(r.poll&&r.poll.q)?{q:r.poll.q,yes,no:100-yes}:base.poll,gemini:true};
       }catch(err){ S.paper=base; S.paper.err=err.message; }
     } else S.paper=base;
+    S.paper.secHtml=sections(S.paper.style,S.paper._f,S.paper);
+    store.set('lastPaper',S.paper.style);
   }
-  const P=S.paper, E=escapeHtml;
-  overlay(`<div class="wrap"><div class="paper">
-    ${P.gogai?'<div class="gogai">号外</div>':''}
-    <div class="np"><h3>日刊ゴミ箱新聞</h3><small>${tomorrow()}<br>${P.edition||'朝刊'}</small></div>
-    <div class="np2"><span>${E(LV.name)}担当</span><span>天気　${E(P.weather||'')}</span></div>
+  const P=S.paper, E=escapeHtml, M=PAPERS[P.style];
+  overlay(`<div class="wrap"><div class="paper st-${P.style}">
+    ${P.gogai?'<div class="gogai">'+(P.style==='tab'?'特報!!':P.style==='kid'?'ごうがい':'号外')+'</div>':''}
+    <div class="np"><h3>${E(M.name)}</h3><small>${tomorrow()}<br>${E(P.edition||'朝刊')}</small></div>
+    <div class="np2"><span>${E(M.sub)}</span><span>天気　${E(P.weather||'')}</span></div>
     <div class="midashi">${E(P.midashi)}</div><div class="komi">${E(P.komidashi||'')}</div>
     <div class="honbun">${E(P.honbun)}</div>
-    <div class="pgrid">
-      ${P.yushikisha?'<div class="pbox"><h4>識者の目</h4><div>'+E(P.yushikisha.katagaki||'')+'「'+E(P.yushikisha.comment||'')+'」</div></div>':''}
-      ${P.poll?'<div class="pbox poll"><h4>緊急世論調査</h4><div class="pq">'+E(P.poll.q)+'</div><div class="pb"><i style="width:'+P.poll.yes+'%"></i></div><div class="pl"><span>はい '+P.poll.yes+'%</span><span>いいえ '+P.poll.no+'%</span></div></div>':''}
-    </div>
-    ${P.shasetsu?'<div class="pbox ed"><h4>社説</h4><b>'+E(P.shasetsu.title)+'</b><div>'+E(P.shasetsu.text)+'</div></div>':''}
-    ${(P.toushyo||[]).length?'<div class="pbox"><h4>読者の声</h4>'+P.toushyo.slice(0,3).map(l=>'<div class="lt">'+E(l.text||'')+'（'+E(l.name||'読者')+'）</div>').join('')+'</div>':''}
+    <div class="pgrid">${P.secHtml}</div>
     <div class="pfoot">${P.ad?'<div class="ad"><small>広告</small><b>'+E(P.ad[0])+'</b><span>'+E(P.ad[1])+'</span></div>':''}<div class="fire">炎上度 ${fires(enjoScore())}</div></div></div>
-    <p class="pnote">${P.err?'Geminiが使えなかったので、いつもの記者が書きました（'+E(P.err)+'）':P.gemini?'この記事はGeminiが書きました':'記事は毎回変わります'}</p>
-    ${realBox()}
-    <button class="btn gold" id="again">もう一度（同じ事件）</button><button class="btn" id="res">結果に戻る</button><button class="btn" id="title">ホームへ</button></div>`);
+    <p class="pnote">${P.err?'Geminiが使えなかったので、いつもの記者が書きました（'+E(P.err)+'）':P.gemini?'この記事はGeminiが書きました':'新聞は7種類。記事もコメントも毎回変わります'}</p>
+    ${opt&&opt.cont?'':realBox()}
+    ${opt&&opt.cont?'<button class="btn gold" id="cont">'+E(opt.label||'つづける')+'</button></div>':'<button class="btn gold" id="res">結果を見る</button><button class="btn" id="again">もう一度（同じ事件）</button><button class="btn" id="title">ホームへ</button></div>'}`);
+  if(opt&&opt.cont){ $('cont').onclick=()=>{ S.paper=null; hideOverlay(); opt.cont(); }; return; }
   const m=S.mode; $('again').onclick=()=>startGame(m,C); $('res').onclick=showResult; $('title').onclick=showHome;
 }
+
 
 /* =========================================================
    モード・結末
@@ -3272,7 +4138,7 @@ function caseText(C){
 let S=null;
 const clock=new THREE.Clock();
 function newState(mode,C){
-  return {mode,case:C,tree:buildTree(C,mode),phase:0,nodeId:null,g:{s:50,z:0,e:0,f:60},flags:new Set(),used:new Set(),events:[],news:[],log:[],
+  return {mode,case:C,tree:buildTreeVaried(C,mode),hapLog:[],phase:0,nodeId:null,g:{s:50,z:0,e:0,f:60},flags:new Set(),used:new Set(),events:[],news:[],log:[],
     acc:0,startedAt:0,running:false,pen:0,splits:[],lastSplit:0,endingId:null,special:'',busy:false,done:false,
     bribe:0,vote:null,verdict:null,jurors:mode==='juror'?JURORS.map(j=>({...j})):null,paper:null,inRoom:false};
 }
@@ -3330,7 +4196,7 @@ function renderHud(){
   if(S.jurors) updateJurorLabels();
 }
 function toast(msg,color){ const t=el('div','toast',msg); if(color) t.style.background=color; $('ui').append(t); setTimeout(()=>t.remove(),1300); }
-function flash(text,cls='',ms=900){ UI.flash.innerHTML=''; const s=el('span',cls,text); UI.flash.append(s); document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake'); return new Promise(r=>setTimeout(()=>{ UI.flash.innerHTML=''; r(); },ms)); }
+function flash(text,cls='',ms=900){ UI.flash.innerHTML=''; const w=el('div','burst '+cls); const s=el('span',cls,text); w.append(s); UI.flash.append(w); document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake'); return new Promise(r=>setTimeout(()=>{ UI.flash.innerHTML=''; r(); },ms)); }
 async function fadeOut(){ UI.fade.classList.add('on'); await sleep(380); }
 async function fadeIn(){ UI.fade.classList.remove('on'); await sleep(200); }
 
@@ -3372,8 +4238,9 @@ function displayName(sp){
 const STANDERS=['検察官','弁護人'];
 async function say(sp,text){
   if(!S) return;
+  if(S.mode==='defendant'&&sp==='D') sp='あなた';
   const narr=sp==='narr';
-  const isGallery=!!(sp&&sp.includes('傍聴')&&!sp.includes('犬'));
+  const isGallery=!!(sp&&/傍聴|配達員|小学生|先生/.test(sp)&&!sp.includes('犬'));
   const isDog=!narr&&isDogSpeaker(sp);
   let a=narr?player():isGallery?GALLERY[Math.floor(Math.random()*GALLERY.length)]:isDog?null:actorFor(sp);
   if(!a && !isDog && !narr) a=ACT['裁判長'];
@@ -3389,7 +4256,9 @@ async function say(sp,text){
   if(text.includes('♪') && a){ a.motion='dance'; a.motionUntil=clock.elapsedTime+3; }
   const nm=narr?'':isGallery?'傍聴席':isDog?(sp==='W'||sp.includes('証人')?displayName('W'):'傍聴席の柴犬'):displayName(sp);
   UI.name.textContent=nm;
-  UI.name.style.color=isDog?'#ffb86b':a&&!narr&&!isGallery?a.col:'#fff';
+  UI.name.style.color='';
+  UI.name.dataset.r=isDog?'dog':isGallery?'gal':!a?'':a.id==='検察官'?'pros':a.id==='弁護人'?'def':a.id==='裁判長'||a.id.includes('陪席')?'judge':a.id==='証人'?'wit':a.id==='被告人'?'defn':a.id==='書記官'?'clerk':/番/.test(a.id)?'jur':'';
+  UI.dialog.dataset.r=narr?'narr':UI.name.dataset.r;
   UI.text.className=narr?'narr':''; UI.text.textContent='';
   UI.next.classList.remove('on');
   show(UI.dialog,true);
@@ -3456,6 +4325,7 @@ async function go(id){
   const n=tree()[id]; S.nodeId=id;
   if(n.phase!=null && n.phase!==S.phase){ setPhase(n.phase); await onPhaseEnter(n.phase); }
   if(n.enter) n.enter();
+  if(n.fx) runFx(n.fx);
   renderHud();
   await sayAll(n.lines);
   if(!S||S.done) return;
@@ -3481,9 +4351,11 @@ async function choose(ch,i){
   if(!ch.a && S.nodeId==='hyogi' && !ch.next) S.lastOpinion=ch.t.replace(/^「|」$/g,'').replace(/。$/,'');
   if(ch.a) await say('narr','▶ '+ch.t); else await say('あなた',ch.t.replace(/^「|」$/g,''));
   if(ch.enter) ch.enter();
+  if(ch.fx) await runFx(ch.fx);
   const r=typeof ch.r==='function'?ch.r(S):ch.r;
   applyEffects(ch.e,typeof ch.j==='function'?ch.j(S):ch.j);
   if(ch.f) S.flags.add(ch.f);
+  if(ch.hap) S.hapLog.push([ch.hap,ch.t.replace(/^「|」$/g,'')]);
   if(ch.news && !S.news.includes(ch.news)) S.news.push(ch.news);
   if(ch.p){ S.pen+=ch.p; toast('+'+ch.p+'秒'); SFX.penalty(); }
   if(ch.bribe){ S.bribe++; if(puddings) puddings.visible=true; }
@@ -3772,21 +4644,22 @@ async function finish(forced){
   // 記録
   const C=S.case;
   const bk='best3_'+S.mode+'_'+C.id; const prev=store.get(bk,null);
-  S.newRecord=prev==null||t<prev; if(S.newRecord) store.set(bk,t); S.prevBest=prev;
+  const chained=(S.chain&&S.chain.length)||C.chainCase;
+  S.newRecord=!chained&&(prev==null||t<prev); if(S.newRecord) store.set(bk,t); S.prevBest=chained?null:prev;
   const lvBefore=unlockedLevel(), wasNew=!store.get('zukan3',{})['case_'+C.id];
-  const zk=store.get('zukan3',{}); zk[S.mode+'_'+S.endingId]=true; zk['case_'+C.id]=true; store.set('zukan3',zk);
-  S.firstClear=wasNew; const lvAfter=unlockedLevel(); if(lvAfter>lvBefore){ S.levelUp=lvAfter; store.set('courtLv',lvAfter); }
+  const zk=store.get('zukan3',{}); zk[S.mode+'_'+S.endingId]=true; if(!C.chainCase&&!['tobo','tobo_fail','nigeta','houki','isekai','juugeki'].includes(S.endingId)) zk['case_'+C.id]=true; store.set('zukan3',zk);
+  S.firstClear=wasNew&&!!store.get('zukan3',{})['case_'+C.id]; const lvAfter=unlockedLevel(); if(lvAfter>lvBefore){ S.levelUp=lvAfter; store.set('courtLv',lvAfter); }
   show(UI.dialog,false);
   UI.verdict.innerHTML='<div class="lab">判　決</div><div class="res">'+escapeHtml(endingName())+'</div><div class="tm">'+fmt(S.total)+'</div>';
   show(UI.verdict,true); SFX.verdict();
   await Promise.race([sleep(2600),new Promise(r=>{ tapWait=r; })]); tapWait=null;
   show(UI.verdict,false);
   if(S.newRecord) SFX.record();
-  showResult();
+  if(C.chainCase) showPaper(); else showResult();
 }
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function enjoScore(){
-  let v=S.g.e+S.g.z*.4+(S.news.length+S.events.length)*6+(S.total<60000?15:0);
+  let v=S.g.e+S.g.z*.4+(S.news.length+S.events.length)*6+(S.hapLog?S.hapLog.length*4:0)+(S.total<60000?15:0);
   if(['taitei','kainin','tokubetsu','dangai','zendai','haki','daisansha'].includes(S.endingId)) v+=15;
   return clamp(Math.round(v),0,100);
 }
@@ -3820,6 +4693,7 @@ function showResult(){
     <div class="rec">${S.newRecord?'🏆 この事件の自己ベスト更新！':(S.prevBest!=null?'自己ベスト：'+fmt(S.prevBest):'')}</div>
     ${S.levelUp!=null?'<div class="lvup"><div class="lt">🎉 法廷が昇格しました！</div><b>'+LEVELS[S.levelUp].name+'</b><small>'+LEVELS[S.levelUp].desc+'</small></div>':''}
     ${courtProgress(S.firstClear?'✅ 新しい事件を解決！　':'')}
+    ${S.chain&&S.chain.length?'<div class="box chainbox"><b>ここまでの経緯</b>'+S.chain.map((c,i)=>'<div>'+(i+1)+'. '+escapeHtml(c.title)+'（'+MODES[c.mode]+'）→ '+escapeHtml(c.what)+'</div>').join('')+'<div>'+(S.chain.length+1)+'. '+escapeHtml(C.title)+'（'+MODES[S.mode]+'）→ '+escapeHtml(endingName())+'</div></div>':''}
     <div class="box"><table class="sp">${S.splits.map(s=>'<tr><td>'+s[0]+'</td><td>'+fmt(s[1])+'</td></tr>').join('')}${S.pen?'<tr><td>うち罰則</td><td>+'+S.pen+'秒</td></tr>':''}</table>
     <div class="enjo">炎上度 ${fires(es)} <small style="color:var(--dim)">${es}</small></div></div>
     ${realBox()}
@@ -3836,18 +4710,22 @@ function showResult(){
    開始
    ========================================================= */
 function resetCast(){
-  for(const a of Object.values(ACT)){ setSpot(a,{p:a.home.p,ry:a.home.ry},true); a.standTemp=false; a.talking=false; a.motion='idle'; a.motionUntil=0; a.lookYaw=0; if(a.label) a.label.visible=false; }
+  for(const a of Object.values(ACT)){ setSpot(a,{p:a.home.p,ry:a.home.ry},true); a.standTemp=false; a.talking=false; a.motion='idle'; a.motionUntil=0; a.lookYaw=0; a.dead=false; a.deadK=0; if(a.chaosHidden){ a.g.visible=true; a.chaosHidden=false; } a.diveHome=null; a.g.rotation.x=0; a.g.rotation.z=0; if(a.label) a.label.visible=false; }
   if(puddings) puddings.visible=false;
 }
-async function startGame(mode,C){
-  ac(); hideOverlay();
+async function startGame(mode,C,carry){
+  ac(); hideOverlay(); UI.fade.classList.remove('on');
   const want=Math.min(store.get('courtLv',unlockedLevel()),unlockedLevel()); if(want!==LV_I) applyLevel(want);
-  setupCase(C); resetCast();
+  if(typeof setJudgeLook==='function') setJudgeLook(carry&&carry.judgeH||null);
+  setupCase(C); resetCast(); if(!carry) clearFx();
   S=newState(mode,C); curSpeaker=null;
+  S.chain=carry?carry.chain:[]; S.judgeH=carry?carry.judgeH||null:null; if(carry){ S.acc=carry.total; S.lastSplit=carry.total; S.splits.push(['（前の裁判まで）',carry.total]); }
   inGameUI(true); show(UI.dialog,false); renderHud();
   camWide('court',2.5);
-  await showCard(LV.name+'　｜　'+(C.cat==='real'?'実際の判例がモデル':'荒唐無稽な事件')+'　｜　罪名：'+C.charge,C.title,1700);
+  S.len=S.tree.__meta.len;
+  await showCard(LV.name+'　｜　'+(C.cat==='real'?'実際の判例がモデル':'荒唐無稽な事件')+'　｜　罪名：'+C.charge+'　｜　審理：'+LEN_NAME[S.len],C.title,1700);
   await phaseCard(0);
+  if(carry) await showCard('つづき：'+carry.chain[carry.chain.length-1].what+(carry.news?'　｜　'+carry.news:''),MODES[mode]+'として、裁判は続く',1600);
   resumeT();
   await go('start');
 }
@@ -3870,6 +4748,7 @@ function frame(){
   const ms=S?nowMs():Date.now()%3600000;
   if(clockHands){ clockHands.s.rotation.z=-(ms/1000%60)/60*Math.PI*2; clockHands.m.rotation.z=-(ms/60000%60)/60*Math.PI*2; }
   if(S) $('timer').textContent=fmt(nowMs());
+  if(typeof updateFx==='function') updateFx(dt,t);
   renderer.render(scene,camera);
 }
 function boot(){
@@ -3882,6 +4761,252 @@ function boot(){
   const b=$('boot'); b.style.opacity=0; setTimeout(()=>b.style.display='none',600);
 }
 boot();
+
+/* =========================================================
+   ⚡ 暴れる（いつでも使える自由行動）
+   ・撃つ（裁判員・裁判長のみ）→ そのまま被告人として次の裁判へ
+   ・逃げる／途中退出
+   ・役を乗っ取る、異世界へ転移、ミュージカル化 …などの意味不明な行動
+   ========================================================= */
+Object.assign(ENDINGS,{
+  juugeki:{name:'法廷で発砲・逮捕',modes:['juror','judge']},
+  tobo:{name:'逃亡成功（指名手配）',modes:['defendant']},
+  tobo_fail:{name:'逃走失敗',modes:['defendant']},
+  nigeta:{name:'評議から逃亡',modes:['juror']},
+  houki:{name:'裁判長が逃亡',modes:['judge']},
+  isekai:{name:'異世界へ転移',modes:['defendant','juror','judge']}
+});
+Object.assign(HEADS,{
+  juugeki:['法廷に銃声　審理中に発砲','前代未聞　裁判の途中で発砲事件','「タイムを縮めたかった」法廷で発砲','{tt}事件の審理中、法廷が凍りつく'],
+  tobo:['被告人、法廷から逃走','逃げ足{t}　被告人いまだ行方不明','指名手配　{tt}事件の被告人','「待ちなさい」届かず　被告人が裏口から'],
+  tobo_fail:['逃走わずか数歩　被告人を確保','法廷から逃げた被告人、柴犬に捕まる','逃げようとして転倒　{tt}事件'],
+  nigeta:['裁判員、評議を放り出して逃走','「もう無理」裁判員が法廷から逃げ出す','5人で評議　1人は行方不明'],
+  houki:['裁判長、判決を言わずに逃亡','法廷に裁判長がいない','「判決は？」置き去りの法廷'],
+  isekai:['法廷で光に包まれ、1人が消えた','{tt}事件、異世界へ持ち越し','「転移しました」前代未聞の閉廷']
+});
+SFX.bang=function(){ noise(0.4,0.9,900,0,0.5); tone(80,0.35,'sawtooth',0.3,0,-50); noise(1.2,0.08,300,0.25,0.4); };
+
+const SHOOT_T={
+  bengo:{act:'弁護人',name:'弁護人'},
+  kensatsu:{act:'検察官',name:'検察官'},
+  shonin:{act:'証人',name:'証人'},
+  shoki:{act:'書記官',name:'書記官'},
+  saibancho:{act:'裁判長',name:'裁判長'},
+  hikoku:{act:'被告人',name:'被告人'}
+};
+const VICTIM=(k,C)=>k==='shonin'?'証人の'+C.wit.name+'さん':k==='hikoku'?'被告人の'+C.def.name+'さん':SHOOT_T[k].name;
+
+/* ---------- 裁判長の見た目を変える ---------- */
+let JUDGE_KEY='default';
+const JUDGE_FACES=[
+  {hair:'bun',hairC:'#d8d2c8',eyes:'sleepy',brows:'worried',mouth:'smile',acc:['glasses'],heads:3.3},
+  {hair:'spiky',hairC:'#1d1714',eyes:'sharp',brows:'angry',mouth:'fang',acc:[],heads:3.4},
+  {hair:'long',hairC:'#7a2a3a',eyes:'sparkle',brows:'normal',mouth:'smile',acc:[],heads:3.2},
+  {hair:'mohawk',hairC:'#e0b030',eyes:'round',brows:'angry',mouth:'grin',acc:['glasses'],heads:3.3},
+  {hair:'none',hairC:'#77716b',eyes:'dot',brows:'normal',mouth:'flat',acc:[],heads:3.5},
+  {hair:'curly',hairC:'#5a8ad0',eyes:'wink',brows:'normal',mouth:'cat',acc:['headphones'],heads:3.2},
+  {hair:'twintail',hairC:'#f08cc0',eyes:'sparkle',brows:'normal',mouth:'grin',acc:[],heads:3.0}
+];
+const ROBES=[{topC:'#1b1a20',botC:'#1b1a20'},{topC:'#3a1a4a',botC:'#2a1236'},{topC:'#5a0f14',botC:'#3a0a0e'},{topC:'#0f2a4a',botC:'#0a1a30'},{topC:'#e8e2d6',botC:'#c8c0b0'}];
+function randomJudgeH(){ return {...pick(JUDGE_FACES),...pick(ROBES)}; }
+function lookOf(a){ const H=a.rig.H||{}; const o={}; for(const k of ['heads','skin','hair','hairC','eyes','eyeC','brows','mouth','acc','hat','hatC']) if(H[k]!=null) o[k]=JSON.parse(JSON.stringify(H[k])); o.acc=(o.acc||[]).filter(x=>x==='glasses'||x==='headphones'); return o; }
+function setJudgeLook(H){
+  const key=H?JSON.stringify(H):'default'; if(key===JUDGE_KEY) return; JUDGE_KEY=key;
+  const d=CAST_DEF.find(x=>x.id==='裁判長'), old=ACT['裁判長'], room=old.roomSpot;
+  const a=rebuildRole('裁判長',{...d.H,...(H||{}),...JUDGE,...(H&&H.topC?{topC:H.topC,botC:H.botC}:{}),blush:false},{p:old.home.p,ry:old.home.ry},d.col,d.voice);
+  a.rig.root.scale.setScalar(1.06); if(room) a.roomSpot=room;
+}
+
+/* ---------- 銃撃のあとの事件を作る ---------- */
+function chainCase(prev,key,mode,n){
+  const T=SHOOT_T[key], victim=VICTIM(key,prev);
+  const was=mode==='judge'?'裁判長':'裁判員';
+  const H=JSON.parse(JSON.stringify(player().rig.H||{}));
+  const nm=mode==='judge'?pick(['木槌サバク','鬼瓦タダス','判田キメル']):pick(['六番ミナミ','陪審ススム','評木ギロン']);
+  const lb=key==='bengo';
+  return {id:'chain_'+key+'_'+n,cat:'fun',serious:1,chainCase:true,len:2,
+    title:'法廷銃撃事件'+(n>1?'（'+n+'件目）':''),charge:'殺人',era:'令和',
+    def:{name:nm,nick:'法廷のスナイパー',H},
+    wit:{name:'田中',role:'傍聴していた会社員',H:{hair:'short',hairC:'#2b211c',eyes:'round',eyeC:'#3a2618',brows:'worried',mouth:'flat',top:'jacket',topC:'#4a5a7a',accC:'#ffffff',bottom:'pants',botC:'#2a2a30',shoes:'boots',shoeC:'#1d1d1d',acc:['glasses']},
+      intro:'証人は、事件の日に傍聴席にいた田中さんです。',say:'「'+prev.title+'」の審理の途中でした。'+was+'が急に拳銃を出して……。',say2:'撃つ前に「タイムを縮める」とつぶやいていました。'},
+    summary:'このゲームの中で、あなた自身が起こした事件。「'+prev.title+'」の審理で'+was+'を務めていた被告人は、法廷で突然拳銃を取り出し、'+victim+'を撃った。'+victim+'は亡くなった。法廷にいた全員が、その瞬間を見ている。',
+    issue:'被告人は、なぜ法廷で引き金を引いたのか',
+    kiso:'被告人は、'+LV.name+'の法廷において、殺意をもって拳銃で'+victim+'を撃ち、死亡させたものである。罪名、殺人。',
+    deny:'撃っていません',admit:'撃ちました',
+    defClaim:(lb?'前の弁護人に代わって、私が弁護します。……正直、こわいです。':'')+'弁護側は、被告人に殺意はなかったと主張します！……たぶん。',
+    ninpi:'あれは……RTAの近道のつもりでした。',plea2:'早く終わらせたかったんです。それだけです。',
+    ev:[{p:'甲第1号証、法廷の防犯カメラの映像です。被告人が引き金を引く瞬間が、はっきり映っています。',
+         c:[{t:'「画質が粗いですね」',r:[[P,'4Kです。']],e:{s:-5,z:8}},{t:'「その映像、何回見ても同じですか」',r:[[P,'同じです。'],[G,'（何を期待してるんだ）']],e:{s:-6,z:10,e:8}}],
+         obj:'異議あり！……いえ、やっぱりありません。',objOk:false},
+        {p:'甲第2号証、拳銃です。被告人の指紋が付いています。',
+         c:[{t:'「どこで手に入れたか、覚えていません」',r:[[J,'……記録します。']],e:{s:-4}},{t:'拳銃に向かって謝る',a:1,r:[[J,'……謝る相手が違います。'],[G,'（シーン……）']],e:{s:-3,z:6}}],
+         obj:'異議あり！指紋は、誰の手にもあります！',objOk:false}],
+    wq:[{t:'「本当に、被告人が撃ちましたか」',r:[[W,'はい。目の前で。']]},{t:'「その日の昼ごはんは」',r:[[W,'……カツ丼です。']]}],
+    wq2:[{t:'「被告人は、撃つ前に何か言っていましたか」',r:[[W,'「タイムを縮める」と……。'],[G,'（ざわっ）']],e:{s:-10,z:10},news:'目撃者が「被告人は撃つ前に『タイムを縮める』とつぶやいた」と証言した。'},
+         {t:'「見間違いでは？」',r:[[W,'法廷の全員が見ています。'],[J,'……そうですね。']],e:{s:-8,z:6}}],
+    final:{t:'「申し訳ありませんでした」',r:[[J,'……分かりました。']]},
+    speech:'時間との戦いが、私を狂わせたのです！',song:'♪タ〜イム〜を〜ち〜ぢ〜め〜て〜……',
+    jur:{p:'被告人は、法廷で拳銃を撃ち、'+victim+'を死なせました。全員が見ています。',d:'被告人は、正気ではなかったのかもしれません。',w:'目の前で撃ちました。',
+      memos:[{t:'「全員が目撃」をメモする',f:'m2',me:'（全員見ている……と）'},{t:'「正気ではなかった？」をメモする',f:'m1',me:'（正気……？）'}],
+      reveal:[[P,'証人、被告人は撃つ前に何と。'],[W,'「タイムを縮める」と。']],memo2:'「タイムを縮める」をメモする',open:'さすがに、有罪でしょう。',
+      args:[{t:'「全員が見ています」',if:['m2','m3'],r:[['4番 元校長','議論の余地はない。']],j:24},{t:'「タイムのためなんて、ひどすぎる」',if:'m3',r:[['2番 主婦','信じられないわ。']],j:20},{t:'「正気ではなかったのかも」',if:'m1',r:[['3番 大学生','……それでも。']],j:-8},{t:'「一応、無罪の可能性も考えましょう」',r:[['1番 会社員','どこに？']],j:-4}]},
+    pWin:{name:'殺人で有罪（無期懲役）',tag:'有罪',line:'被告人を無期懲役に処する。'},
+    dWin:{name:'無罪（なぜか）',tag:'無罪',line:'被告人は無罪。……なぜそうなったのか、誰にも説明できない。'},
+    truth:'p',note:'このゲームの中で、あなた自身が起こした架空の事件です。法廷にいた全員が目撃していました。',
+    hint:'法廷の全員が見ています。言い逃れは、むずかしいでしょう。',
+    absurd:{name:'被告人を一生、法廷の掃除係にする',line:'被告人は、この法廷の掃除係を一生務めること。'}};
+}
+
+/* ---------- 続けて次の裁判へ（タイマーは引きつぐ） ---------- */
+async function chainTo(mode,C,label,extra){
+  const carry={total:S.total&&S.done?S.total:nowMs(),chain:[...(S.chain||[]),{title:S.case.title,mode:S.mode,what:label}],...(extra||{})};
+  if(carry.judgeH===undefined) carry.judgeH=S.judgeH||null;
+  pauseT(); S.done=true;
+  await fadeOut(); await startGame(mode,C,carry);
+}
+
+/* ---------- 行動の実行 ---------- */
+async function chaosLines(lines,e,p,news){
+  lines=[...(lines||[])]; if(lines.length>1&&!Array.isArray(lines[0])&&Array.isArray(lines[1])&&lines[1][0]==='narr'){ const t=lines[0]; lines[0]=lines[1]; lines[1]=t; }
+  for(const l of lines||[]){ if(!S) return; if(!Array.isArray(l)){ await runFx(l); continue; } const sp=S.mode==='judge'&&l[0]===J?'右陪席':l[0]; await say(sp,l[1]); }
+  applyEffects(e||{});
+  if(p){ S.pen+=p; toast('+'+p+'秒'); SFX.penalty(); }
+  if(news && !S.news.includes(news)) S.news.push(news);
+}
+async function doShoot(key){
+  const C=S.case, T=SHOOT_T[key], a=ACT[T.act], judge=S.mode==='judge';
+  const victim=VICTIM(key,C); S.victim=victim;
+  await say('narr','▶ なぜか持っていた拳銃を取り出し、'+victim+'に向けて引き金を引いた。');
+  SFX.bang(); runFx('gun'); camActor(a,9); a.dead=true; a.talking=false;
+  await flash('バン！！','',800);
+  { const ry=a.g.rotation.y, f=V3(Math.sin(ry),0,Math.cos(ry)); const look=a.g.position.clone().add(V3(-Math.cos(ry)*0.55,0.2,Math.sin(ry)*0.55)); camTo(look.clone().addScaledVector(f,1.6).add(V3(0,2.2,0)),look,6); }
+  await sleep(1600);
+  react(GALLERY,'surprise',5); if(DOG){ DOG.motion='bark'; DOG.until=clock.elapsedTime+3; SFX.bark(); }
+  await sayAll([[G,'きゃあああああ！'],[judge||key==='saibancho'?'右陪席':J,'警備員！確保！確保ー！'],['narr','あなたは、駆けつけた警備員にあっという間に取り押さえられた。'],['narr',victim+'は、そのまま動かなくなった。']]);
+  S.news.push(LV.name+'で審理中、'+(judge?'裁判長':'裁判員')+'が突然拳銃を取り出し、'+victim+'を撃つ事件が起きた。');
+  S.g.e=100;
+  const n=(S.chain||[]).filter(c=>c.what==='銃撃').length+1;
+  await showCard('現行犯逮捕','翌日の新聞は――',1500);
+  S.endingId='juugeki'; S.total=nowMs(); pauseT();
+  await new Promise(res=>showPaper({cont:res,label:'被告人として法廷へ'}));
+  const newJudge=(key==='saibancho'||judge)?randomJudgeH():null;
+  await chainTo('defendant',chainCase(C,key,S.mode,n),'銃撃',{judgeH:newJudge,news:key==='saibancho'||judge?'新しい裁判長が着任':''});
+}
+async function doEscape(){
+  const me=player(), m=S.mode;
+  await say('narr','▶ 全力で出口へ走りだした！');
+  walkTo(me,{p:V3(LV.hw-1,0,LV.rear-1.2),ry:0},false,1.6);
+  react(GALLERY,'surprise',2);
+  if(m==='defendant'){
+    await sayAll([[J,'待ちなさい！'],[B,'えっ、ちょっと！'],[G,'（逃げたーっ！）']]);
+    if(Math.random()<0.45){ await say('narr','あなたは裁判所の裏口から外へ飛び出し、そのまま夜の街へ消えた。'); S.news.push('被告人が審理の途中で法廷から逃走し、行方が分からなくなっている。'); await finish('tobo'); }
+    else { if(DOG){ DOG.motion='bark'; DOG.until=clock.elapsedTime+2; SFX.bark(); } await sayAll([['narr','……出口の前で、傍聴席の柴犬に飛びつかれて転んだ。'],[J,'確保！']]); S.news.push('法廷から逃げようとした被告人は、傍聴席の柴犬に飛びつかれて取り押さえられた。'); await finish('tobo_fail'); }
+  } else if(m==='juror'){
+    await sayAll([['1番 会社員','えっ、どこ行くの！？'],[J,'裁判員の方！戻ってください！'],['narr','あなたは振り返らなかった。']]);
+    S.news.push('評議の途中で、裁判員の一人が法廷から走って逃げ出した。'); await finish('nigeta');
+  } else {
+    await sayAll([[P,'裁判長！？'],['右陪席','判決は……判決はどうするんですか！'],['narr','あなたは法服をひるがえし、廊下の向こうへ消えた。']]);
+    S.news.push('裁判長が審理の途中で法廷から逃げ出し、判決は言い渡されなかった。'); await finish('houki');
+  }
+}
+async function doQuit(){
+  pauseT(); S.done=true; hideChoices(); inGameUI(false); resetCast(); clearFx(); camWide('court',2); showHome();
+}
+
+
+/* =========================================================
+   行動リスト（カテゴリ別。返ってくるセリフは毎回ランダム）
+   v: 返事のパターン（どれか1つが選ばれる）
+   ========================================================= */
+const CHAOS_CATS=[['atk','🔫','攻撃'],['run','🏃','逃げる'],['take','👑','乗っ取り'],['prank','😈','いたずら'],['deal','🤝','取引'],['wtf','🌀','意味不明']];
+const csay=lines=>chaosLines(lines);
+const CHAOS=[
+ // ---- 攻撃（命は奪わない） ----
+ {cat:'atk',t:'消しゴムを投げる',d:'誰かに当たる。何かが起きる',v:[[{k:'eraser',to:'検察官'},['narr','▶ 消しゴムを投げた。'],[P,'いたっ！……裁判長、今の見ましたか！'],[J,'見ました。']],[{k:'eraser',to:'弁護人'},['narr','▶ 消しゴムを投げた。'],[B,'……私に投げてどうするんですか。味方ですよ。']],[{k:'eraser',to:'dog'},['narr','▶ 消しゴムを投げた。……柴犬がくわえて持ってきた。'],['柴犬','ワン！']]],e:{z:12,e:8,s:-4,f:-6},p:2},
+ {cat:'atk',t:'水鉄砲で検察官を撃つ',d:'びしょぬれ。命に別状なし',v:[[{k:'water',to:'検察官'},['narr','▶ 水鉄砲を撃った。ピュッ。'],[P,'……書類がぬれました。'],[G,'（クスクス）']],[{k:'water',to:'検察官'},['narr','▶ 水鉄砲を撃った。'],[P,'冷たっ！……異議あり！'],[J,'何に対する異議ですか。']]],e:{z:16,e:12,s:-5,f:-8},p:3,news:'法廷で検察官が水鉄砲で撃たれた。けが人はいない。'},
+ {cat:'atk',t:'紙飛行機を飛ばす',d:'どこに着陸するかは運しだい',v:[[{k:'plane',to:'裁判長',stick:1},['narr','▶ 紙飛行機は、裁判長の頭に着陸した。'],[J,'……誰ですか。']],[{k:'plane',to:'back'},['narr','▶ 紙飛行機は、傍聴席を一周して、あなたの手元に戻ってきた。'],[G,'（おおー）']],[{k:'plane',to:'検察官',txt:'無罪'},['narr','▶ 紙飛行機には「無罪」と書いてあった。'],[P,'……証拠として提出しますか？']]],e:{z:10,e:6},p:2},
+ {cat:'atk',t:'パイを顔に投げる',d:'クリームまみれの法廷',v:[[{k:'pie',to:'弁護人'},['narr','▶ どこからか出したパイを投げた！'],[B,'……前が見えません。'],[J,'静粛に！']],[{k:'pie',to:'検察官'},['narr','▶ パイは、検察官の顔に命中した。'],[P,'……クリーム、おいしいですね。'],[G,'（えーっ）']]],e:{z:24,e:20,s:-8,f:-12},p:4,news:'審理中、法廷でパイが投げられた。'},
+ // ---- 逃げる ----
+ {cat:'run',t:'トイレに行くふりをして帰る',room:true,d:'成功すれば、こっそり帰宅',v:[[['あなた','すみません、トイレに……。'],[J,'どうぞ。……戻ってきてくださいね。'],['narr','あなたは、戻らなかった。']]],run:async(a)=>{ await csay(pick(a.v)); S.news.push('「トイレに行く」と言って席を立った人物が、そのまま帰宅していた。'); await finish(S.mode==='defendant'?'tobo':S.mode==='juror'?'nigeta':'houki'); }},
+ {cat:'run',t:'変装して傍聴席にまぎれる',d:'メガネと付けヒゲで別人に',v:[[{k:'disguise'},['narr','▶ 付けヒゲとメガネで変装した。'],[J,'……あの、ヒゲ、取れかけていますよ。'],[G,'（バレてる）']],[{k:'disguise'},['narr','▶ 付けヒゲとメガネで変装した。'],['柴犬','ワン！ワンワン！'],['narr','柴犬にだけは、すぐにバレた。']]],e:{z:18,e:14,s:-6,f:-10},p:6,news:'変装して傍聴席にまぎれこもうとした人物がいた。'},
+ // ---- 乗っ取り ----
+ {cat:'take',t:'裁判長の席を乗っ取る',d:'あなたが新しい裁判長に（見た目も変わる）',modes:['defendant','juror'],run:async()=>{ await csay([['narr','▶ 裁判長の席まで歩いていき、そのまま座った。'],[J,'……え？'],['あなた','今日から、私が裁判長です。'],[G,'（えええええ）']]); S.news.push('審理中に'+(S.mode==='juror'?'裁判員':'被告人')+'が裁判長の席を乗っ取った。'); await chainTo('judge',S.case,'裁判長を乗っ取り',{judgeH:{...lookOf(player()),...pick(ROBES)}}); }},
+ {cat:'take',t:'被告人と入れ替わる',d:'服を交換。あなたが被告人に',modes:['juror','judge'],run:async()=>{ await csay([['narr','▶ 被告人の席へ行き、服を交換した。'],[D,'……これで、いいんですか？'],['あなた','いいんです。']]); S.news.push('審理中に、被告人と服を交換して入れ替わる人物が現れた。'); const C=S.case; await chainTo('defendant',{...C,def:{...C.def,H:{...C.def.H,...lookOf(player())}}},'被告人と入れ替わり',S.mode==='judge'?{judgeH:randomJudgeH()}:{}); }},
+ {cat:'take',t:'裁判員席に座ってしまう',d:'あなたが6番の裁判員に',modes:['defendant','judge'],run:async()=>{ await csay([['narr','▶ 何食わぬ顔で、6番の裁判員席に座った。'],['5番 料理人','……あんた、さっきまで別の席にいなかった？'],['あなた','気のせいです。']]); await chainTo('juror',S.case,'裁判員席に移動',S.mode==='judge'?{judgeH:randomJudgeH()}:{}); }},
+ {cat:'take',t:'弁護人をクビにして自分で弁護する',d:'心証は大きく動く',modes:['defendant'],v:[[['あなた','弁護人、あなたはクビです。'],[B,'えっ……！？'],['あなた','私の弁護は、私がします。'],[J,'……認めます。']],[['あなた','弁護人、今までありがとう。'],[B,'……まだ何もしていませんけど。']]],e:{z:14,e:12,s:-6},p:2,news:'被告人が法廷で弁護人を「クビ」にした。'},
+ {cat:'take',t:'検察官のふりをする',d:'バッジは折り紙',v:[[['あなた','本日の検察官を務めます、私です。'],[P,'……検察官は私です。'],[J,'座ってください。']],[['narr','▶ 折り紙のバッジをつけて、検察官の席に立った。'],[P,'……それ、ツルですよね。']]],e:{z:14,e:10,s:-4,f:-8},p:3},
+ // ---- いたずら ----
+ {cat:'prank',t:'裁判長の木づちを盗む',d:'「静粛に」が言えなくなる',modes:['defendant','juror'],v:[[{k:'hammer'},['narr','▶ すきを見て、裁判長の木づちを盗んだ。'],[J,'……私の木づちが、ない。'],[J,'（手で机をたたく）静粛に……。'],[G,'（ペチッ）']],[{k:'hammer',toy:1},['narr','▶ 木づちをピコピコハンマーにすりかえた。'],[J,'静粛に！（ピコッ）'],[G,'（ブフッ）']]],e:{z:22,e:18,s:-6},p:3,news:'審理中に裁判長の木づちがすりかえられた。'},
+ {cat:'prank',t:'証言台にブーブークッションを置く',d:'証人が座ると……',v:[[{k:'cushion',at:'stand'},['narr','▶ 証言台にこっそりクッションを置いた。'],[W,'……ブー。'],[G,'（ブハッ）'],[J,'静粛に！']],[{k:'cushion',at:'judge'},['narr','▶ クッションを置いた。……座ったのは裁判長だった。'],[J,'ブー。……誰ですか。']]],e:{z:22,e:16,f:-8,s:-4},p:2,news:'法廷の証言台に、ブーブークッションが仕かけられていた。'},
+ {cat:'prank',t:'検察官の書類を紙ふぶきにする',d:'お祝いムード',v:[[{k:'confetti'},['narr','▶ 書類を細かくちぎって、空にまいた。'],[P,'……それ、起訴状の原本です。'],[G,'（パチパチ）']],[{k:'confetti'},['narr','▶ 紙ふぶきが舞った。'],[J,'……おめでとうございます。いえ、何がですか。']]],e:{z:18,e:14,s:-6,f:-10},p:5},
+ {cat:'prank',t:'柴犬を弁護人に任命する',d:'ワン',v:[[{k:'dogTo',to:'lawyer'},['narr','▶ 傍聴席の柴犬を、弁護人に任命した。'],['柴犬','ワン！'],[B,'……私の立場は？'],[J,'認めません。']],[{k:'dogTo',to:'lawyer'},['narr','▶ 柴犬を弁護人席に座らせた。'],['柴犬','ワン！（異議あり）'],[P,'……今のは、異議ですか？']]],e:{z:20,e:16,f:-6},p:3,news:'傍聴席の柴犬を「弁護人に任命する」と言い出した人物がいた。'},
+ {cat:'prank',t:'全員を起立させる',d:'なぜか従ってしまう',v:[[['あなた','みなさん、起立！'],{k:'stand'},[G,'（えっ、えっ）'],['narr','なぜか全員が立ち上がった。'],[J,'……着席してください。']],[['あなた','起立！礼！着席！'],{k:'stand'},[G,'（つい、やってしまった……）']]],e:{z:12,e:6},p:2},
+ {cat:'prank',t:'ピザを注文する',d:'30分のロス',v:[[['narr','▶ スマホでピザを注文した。'],['narr','しばらくして――'],['配達員の男性','ピザ、お待たせしました〜！'],{k:'pizza'},[P,'……誰ですか、頼んだのは。']],[['narr','▶ ピザを注文した。'],['配達員の男性','お届けです！……あれ、ここ裁判所？'],[J,'持って帰ってください。']]],e:{z:18,e:14,f:-8},p:15,news:'法廷にピザが届けられた。注文したのは審理の当事者だった。'},
+ // ---- 取引 ----
+ {cat:'deal',t:'プリンで裁判長を買収する',d:'失敗すると大炎上',modes:['defendant','juror'],run:async()=>{ if(puddings) puddings.visible=true; if(Math.random()<0.25){ await chaosLines([['narr','▶ 裁判長に、そっとプリンを差し出した。'],[J,'……これは。'],[J,'（もぐもぐ）……何も見ていません。'],[P,'裁判長！？']],{z:20,e:25,s:15},0,'裁判長が被告人側からプリンを受け取っていた疑いが浮上した。'); } else { await chaosLines([['narr','▶ 裁判長に、そっとプリンを差し出した。'],[J,'……今、何をしましたか。'],[P,'買収です！'],[J,'記録に残します。']],{z:20,e:22,s:-15},5,'裁判長をプリンで買収しようとした人物がいた。'); } }},
+ {cat:'deal',t:'検察官と司法取引する',d:'カツ丼をおごるので……',v:[[['あなた','検察官、カツ丼をおごるので、手を引いてもらえませんか。'],[P,'……大盛りですか？'],[J,'取引は認めません！']],[['あなた','取引しましょう。'],[P,'何を出せますか。'],['あなた','……肩たたき券です。'],[P,'……。']]],e:{z:14,e:12,s:-4,f:-8},p:3,news:'法廷で、カツ丼をめぐる「司法取引」が持ちかけられた。'},
+ {cat:'deal',t:'傍聴席の多数決で判決を決める',d:'いきなり結末へ',run:async()=>{ await csay([['あなた','判決は、傍聴席のみなさんの多数決で決めましょう！'],[J,'そんなことは……'],[G,'（はーい！賛成のひとー！）']]); const yes=Math.random()<0.5; await csay([['narr','……開票の結果、'+(yes?'「有罪」':'「無罪」')+'が多数となった。'],[G,'（わあああ）']]); S.special='傍聴席の多数決で'+(yes?'有罪':'無罪'); S.news.push('判決が、傍聴席の挙手による多数決で決められた。'); await finish('tokubetsu'); }},
+ {cat:'deal',t:'裁判長にじゃんけん勝負を挑む',room:true,d:'勝てば、たぶん無罪',modes:['defendant','juror'],run:async()=>{ await csay([['あなた','裁判長、じゃんけんで決めましょう！'],[J,'……一回だけですよ。'],['narr','じゃん、けん――']]); const w=Math.random()<0.4; await flash(w?'勝ち！':'負け……',w?'gold':'blue',800); if(w){ S.special='じゃんけんで無罪'; S.news.push('判決がじゃんけんで決まった。'); await csay([[J,'……負けました。無罪です。'],[P,'そんな！']]); await finish('tokubetsu'); } else { await chaosLines([[J,'私の勝ちです。審理を続けます。'],[G,'（続けるんだ）']],{z:10,e:10,s:-5},3); } }},
+ // ---- 意味不明 ----
+ {cat:'wtf',t:'裁判をミュージカルにする',d:'全員が歌って踊る',run:async()=>{ for(const a of Object.values(ACT)) if(a.g.visible&&!a.dead){ a.motion='dance'; a.motionUntil=clock.elapsedTime+6; } await chaosLines(pick([[['あなた','♪さあ〜みんな〜歌いましょう〜'],[P,'♪き〜そじょう〜を〜よ〜みあげ〜ます〜'],[B,'♪い〜ぎ〜あ〜り〜'],[J,'♪せ〜い〜しゅ〜く〜に〜……はっ！']],[['あなた','♪法廷〜それは〜愛の〜舞台〜'],[W,'♪わたしは〜見た〜'],[G,'♪見た〜見た〜'],[J,'♪……判決は〜あとで〜']]]),{z:35,e:28,f:-15},6,'審理が突然ミュージカルになり、裁判長まで歌い出した。'); }},
+ {cat:'wtf',t:'異世界へ転移する',room:true,d:'すぐ結末へ',run:async()=>{ await csay([['narr','▶ 目を閉じて、強く念じた。'],['narr','……足元に魔法陣が光り、あなたは光に包まれた。'],{k:'portal'},[G,'（消えた！？）'],[J,'……閉廷します。']]); S.news.push('審理中、法廷にいた一人がまばゆい光に包まれて姿を消した。'); await finish('isekai'); }},
+ {cat:'wtf',t:'タイムマシンで開廷前に戻る',room:true,d:'最初から。タイマーは戻らない（+30秒）',run:async()=>{ await say('narr','▶ ポケットのタイムマシン（電子レンジ）のボタンを押した。'); await flash('チーン','gold',700); await say('narr','時間は戻った。……タイマー以外は。'); S.pen+=30; await chainTo(S.mode,S.case,'タイムマシン'); }},
+ {cat:'wtf',t:'宇宙最高裁に上告する',room:true,d:'すぐ結末へ',run:async()=>{ await csay([['あなた','この件は、宇宙最高裁に上告します！'],[J,'……まだ判決が出ていません。'],['narr','空から光の柱が降りてきた。']]); S.special='宇宙最高裁に移送'; S.news.push('判決前にもかかわらず「宇宙最高裁への上告」が宣言され、空から光が差した。'); await finish('tokubetsu'); }},
+ {cat:'wtf',t:'傍聴席にダイブする',d:'観客の上を運ばれる',run:async()=>{ react(GALLERY,'cheer',3); await runFx('dive'); await chaosLines(pick([[['narr','▶ 柵を飛びこえ、傍聴席にダイブした！'],[G,'（うおおおお！）'],['narr','あなたは観客の手の上を運ばれていく。'],[J,'戻りなさい！']],[['narr','▶ 傍聴席にダイブした！'],['narr','……誰も受け止めてくれなかった。'],[G,'（よけちゃった）']]]),{z:28,e:22,s:-8,f:-12},5,'審理中、法廷から傍聴席へダイブする人物が現れた。'); await runFx('diveBack'); }},
+ {cat:'wtf',t:'六法全書を最初から朗読する',d:'公正さ↑ ただし20秒のロス',v:[[['あなた','憲法前文。日本国民は、正当に選挙された国会における代表者を通じて行動し……'],['narr','……（長い長い朗読が続いた）'],[J,'もう十分です。']]],e:{f:10,s:3,z:5},p:20},
+ {cat:'wtf',t:'法廷で筋トレを始める',d:'腕立て100回',v:[[['narr','▶ 床に手をついて、腕立て伏せを始めた。'],['あなた','いち、に、さん……'],[B,'……何をしているんですか。'],['あなた','体を鍛えれば、心証も鍛えられます。']],[['narr','▶ スクワットを始めた。'],['5番 料理人','……いいフォームだ。'],[J,'座ってください。']]],e:{z:14,e:8},p:5},
+ {cat:'wtf',t:'法廷で天気予報をする',d:'あしたは晴れ',v:[[['あなた','法廷の天気です。午後から、ところにより「異議あり」でしょう。'],[J,'……傘は必要ですか。'],['あなた','念のため。']],[['あなた','今日の判決予報。有罪の確率は、50%です。'],[P,'……当たりそうで腹が立つ。']]],e:{z:12,e:8},p:2},
+ {cat:'wtf',t:'全員の名前をわざと間違える',d:'みんな少しずつ傷つく',v:[[['あなた','ありがとう、検察官の山田さん。'],[P,'……違います。'],['あなた','弁護人の山田さんも。'],[B,'違います。']],[['あなた','裁判長の……ポチさん。'],[J,'……違います。'],['柴犬','ワン？']]],e:{z:14,e:8,s:-3,f:-4},p:2},
+ {cat:'wtf',t:'記者会見を開く',d:'カメラのフラッシュが光る',run:async()=>{ react(GALLERY,'surprise',2); await chaosLines([['あなた','えー、本日はお集まりいただき……'],{k:'flashes'},[G,'（パシャパシャパシャ）'],[J,'ここは法廷です。']],{z:18,e:20},4,'審理の途中で、法廷で「記者会見」が始まった。'); }},
+ {cat:'wtf',t:'全員にプリンを配る',d:'場がなごむ（ざわめき↓）',run:async()=>{ await chaosLines([['narr','▶ 全員にプリンを配った。'],{k:'pudding'},[G,'（おいしい……）'],[J,'……いただきます。いえ、審理中です。']],{z:-15,e:6},4,'法廷で全員にプリンが配られ、場が和んだ。'); }},
+ {cat:'wtf',t:'自分の銅像を建てると宣言する',d:'法廷の前に',v:[[['あなた','この裁判が終わったら、法廷の前に私の銅像を建てます。'],[J,'……許可しません。'],[G,'（何の記念に？）']]],e:{z:12,e:12},p:2},
+ {cat:'wtf',t:'窓から「真犯人は別にいる！」と叫ぶ',room:true,d:'ときどき当たる',run:async()=>{ await chaosLines([['あなた','真犯人は、別にいるーーっ！'],['narr','向かいのビルの人が、窓を閉めた。'],[J,'静粛に。']],{z:15,e:12,s:S.case.truth==='d'?6:-4},2,'法廷の窓から「真犯人は別にいる」と叫ぶ人物がいた。'); }}
+];
+function effBadges(a){
+  if(a.run&&!a.e) return a.d?'':'';
+  const e=a.e||{}, b=[];
+  if(e.z) b.push(e.z>0?'ざわ↑':'ざわ↓'); if(e.e) b.push(e.e>0?'炎上↑':'炎上↓');
+  if(S.mode==='defendant'&&e.s) b.push(e.s>0?'心証↑':'心証↓'); if(S.mode==='judge'&&e.f) b.push(e.f>0?'公正↑':'公正↓');
+  if(a.p) b.push('+'+a.p+'秒');
+  return b.map(x=>'<i class="'+(/↑/.test(x)&&!/ざわ|炎上/.test(x)?'g':/↓/.test(x)&&/心証|公正/.test(x)?'r':'')+'">'+x+'</i>').join('');
+}
+
+const ROOM_SP=new Set(['narr','あなた',J,'右陪席','左陪席','1番 会社員','2番 主婦','3番 大学生','4番 元校長','5番 料理人']);
+function roomOK(a){ if(a.room!=null) return a.room; if(!a.v) return false; return a.v.every(v=>v.every(l=>!Array.isArray(l)?!['eraser','water','pie','plane','cushion','dogTo','hammer','pizza','stand'].includes(l.k):ROOM_SP.has(l[0]))); }
+/* ---------- パネル ---------- */
+let CHAOS_TAB='atk';
+function chaosOK(){ return S&&!S.done&&!S.busy&&!UI.choices.classList.contains('hide'); }
+function openChaos(tab){
+  if(!chaosOK()){ toast('今は動けない'); return; }
+  if(tab) CHAOS_TAB=tab;
+  const m=S.mode, C=S.case;
+  const acts=CHAOS.map((a,i)=>[a,i]).filter(([a])=>a.cat===CHAOS_TAB&&(!a.modes||a.modes.includes(m))&&(!S.inRoom||roomOK(a)));
+  let body='';
+  if(CHAOS_TAB==='atk'){
+    const tg=Object.entries(SHOOT_T).filter(([k,v])=>!(k==='shonin'&&C.wit.dog)&&!(k==='saibancho'&&m==='judge')&&ACT[v.act]&&!ACT[v.act].dead);
+    body+=m==='defendant'?'<div class="chx dis">🔫 拳銃で撃つ<small>被告人は持ち物検査ずみ。武器はありません</small></div>'
+      :S.inRoom?'<div class="chx dis">🔫 拳銃で撃つ<small>評議室には、撃つ相手がいません</small></div>'
+      :'<div class="chwarn">🔫 拳銃で撃つ<small>撃つと逮捕され、号外が出て、あなたが被告人の裁判が始まります</small></div><div class="chrow">'+tg.map(([k,v])=>'<button class="chx red" data-shoot="'+k+'">'+(k==='shonin'?'証人':v.name)+'</button>').join('')+'</div><div class="chlab">そのほかの攻撃（命は奪いません）</div>';
+  }
+  if(CHAOS_TAB==='run') body+='<button class="chx big" id="chRun"><b>🏃 '+(m==='defendant'?'全力で逃げる':m==='juror'?'評議から逃げる':'法廷から逃げる')+'</b><small>'+(m==='defendant'?'成功すれば逃亡、失敗すれば柴犬に捕まる':'すぐ結末へ')+'</small></button><button class="chx big" id="chQuit"><b>🚪 途中退出</b><small>ゲームをやめてホームへ（記録は残りません）</small></button>';
+  body+='<div class="chlist">'+acts.map(([a,i])=>'<button class="chx item" data-ci="'+i+'"><b>'+escapeHtml(a.t)+'</b><small>'+escapeHtml(a.d||'')+'</small><span class="bd">'+effBadges(a)+'</span></button>').join('')+'</div>';
+  overlay(`<div class="chaos"><div class="chhead"><b>⚡ 暴れる<small>　好きな行動をえらぶ（タイマーは止まりません）</small></b><button class="chx sm" id="chClose">✕</button></div>
+    <div class="chtabs">${CHAOS_CATS.map(([k,ic,n])=>'<button class="'+(k===CHAOS_TAB?'on':'')+'" data-tab="'+k+'"><span>'+ic+'</span>'+n+'</button>').join('')}</div>
+    <div class="chbody">${body}</div></div>`,false);
+  const close=()=>{ UI.ov.onclick=null; hideOverlay(); };
+  $('chClose').onclick=close;
+  UI.ov.onclick=e=>{ if(e.target===UI.ov) close(); };
+  UI.ov.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ SFX.ok(); openChaos(b.dataset.tab); });
+  const go=async fn=>{ close(); UI.ov.onclick=null; if(!chaosOK()) return; S.busy=true; hideChoices(); try{ await fn(); } finally{ if(S) S.busy=false; }
+    if(S&&!S.done&&UI.choices.classList.contains('hide')){ if(S.g.z>=100){ await flash('退場！','',900); await finish(badEnd()); return; } if(S.mode==='judge'&&S.g.f<=0){ await finish('dangai'); return; } showChoices(); } };
+  if($('chRun')) $('chRun').onclick=()=>go(doEscape);
+  if($('chQuit')) $('chQuit').onclick=()=>{ UI.ov.onclick=null; overlay(`<div class="chaos"><div class="chhead"><b>途中退出しますか？</b></div><p class="chnote" style="text-align:left">この裁判の記録は残りません。</p><div class="chrow"><button class="chx red" id="qYes">退出する</button><button class="chx" id="qNo">続ける</button></div></div>`,false); $('qYes').onclick=()=>{ hideOverlay(); doQuit(); }; $('qNo').onclick=close; };
+  UI.ov.querySelectorAll('[data-shoot]').forEach(b=>b.onclick=()=>go(()=>doShoot(b.dataset.shoot)));
+  UI.ov.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{ const a=CHAOS[+b.dataset.ci]; go(async()=>{ if(a.run) await a.run(a); else await chaosLines(pick(a.v),a.e,a.p,a.news); }); });
+}
+{ const b=el('button','chaosFab'); b.id='chaosBtn'; b.innerHTML='<span>⚡</span><b>暴れる</b>'; b.addEventListener('pointerdown',e=>e.stopPropagation()); b.onclick=e=>{ e.stopPropagation(); SFX.ok(); openChaos(); }; $('ui').append(b); }
+
+new MutationObserver(()=>{ const on=!UI.choices.classList.contains('hide')&&S&&!S.done; $('chaosBtn').classList.toggle('on',!!on); if(on&&!store.get('chaosHint',false)){ store.set('chaosHint',true); toast('⚡「暴れる」で、何でもできます','#b42318'); } }).observe(UI.choices,{attributes:true,attributeFilter:['class']});
 
 </script>
 </body>
